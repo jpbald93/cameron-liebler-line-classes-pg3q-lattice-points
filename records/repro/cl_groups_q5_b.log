@@ -1,0 +1,18 @@
+PG(3,5): |PGL| = 29016000000, |PGammaL| = 29016000000; primes [5, 3]
+order 5, 1 fixed points, 1 fixed lines: 32 point orbits, 162 line orbits, lattice rank 31, parameters are multiples of 1; setup 1 s
+   x=10: 50 invariant classes, 2 up to PGammaL: stabiliser 1920 (not self-dual); stabiliser 1920 (not self-dual)
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 11, 12, 13]; 2 s
+order 5, 6 fixed points, 6 fixed lines: 36 point orbits, 166 line orbits, lattice rank 35, parameters are multiples of 1; setup 1 s
+   x=13: 400 invariant classes, 4 up to PGammaL: stabiliser 15600 (not self-dual); stabiliser 600 (not self-dual); stabiliser 600 (not self-dual); stabiliser 15600 (not self-dual)
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; 22 s
+order 5, 6 fixed points, 31 fixed lines: 36 point orbits, 186 line orbits, lattice rank 35, parameters are multiples of 1; setup 1 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 1 s
+order 5, 31 fixed points, 56 fixed lines: 56 point orbits, 206 line orbits, lattice rank 55, parameters are multiples of 1; setup 1 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 12 s
+order 3, 0 fixed points, 26 fixed lines: 52 point orbits, 286 line orbits, lattice rank 51, parameters are multiples of 1; setup 5 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 5 s
+order 3, 6 fixed points, 2 fixed lines: 56 point orbits, 270 line orbits, lattice rank 55, parameters are multiples of 1; setup 4 s
+   x=10: 960 invariant classes, 2 up to PGammaL: stabiliser 1920 (not self-dual); stabiliser 1920 (not self-dual)
+   x=12: 1920 invariant classes, 1 up to PGammaL: stabiliser 93
+   x=13: 4560 invariant classes, 6 up to PGammaL: stabiliser 15600 (not self-dual); stabiliser 600 (not self-dual); stabiliser 600 (not self-dual); stabiliser 15600 (not self-dual); stabiliser 93 (not self-dual); stabiliser 93 (not self-dual)
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 11]; 241 s

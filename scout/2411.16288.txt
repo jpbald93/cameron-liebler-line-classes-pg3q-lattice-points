@@ -1,0 +1,1412 @@
+                                            A Survey of Cameron-Liebler Sets and Low
+                                          Degree Boolean Functions in Grassmann Graphs
+                                                                             Ferdinand Ihringer
+arXiv:2411.16288v2 [math.CO] 4 Jun 2025
+
+
+
+
+                                                                               August 17, 2025
+
+
+                                                                                     Abstract
+                                                    We survey results for Cameron-Liebler sets and low degree Boolean
+                                                 functions for Hamming graphs, Johnson graphs and Grassmann graphs
+                                                 from the point of view of association schemes. This survey covers selected
+                                                 results in finite geometry, Boolean function analysis, design theory, coding
+                                                 theory, and cryptography.
+
+
+                                          1      Introduction
+                                          We survey Cameron-Liebler sets and low degree Boolean functions in hyper-
+                                          cube, Johnson graph and Grassmann graph. Going back to work by Cameron
+                                          and Liebler in 1982 on permutation groups [17], the study of Cameron-Liebler
+                                          sets and antidesigns in finite geometries has been a particularly flourishing topic
+                                          in recent years. The seemingly unrelated Fourier analytic study of Boolean
+                                          functions on the hypercube {0, 1}n is a fundamental topic in theoretical com-
+                                          puter science which emerged in the 1990s. Recently, Boolean function analysis
+                                          expanded from the study of the hypercube towards the investigation of more
+                                          algebraic structures such as the subspace lattice of a finite vector space or bi-
+                                          linear forms over finite fields. Most notably, the remarkable proof of the 2-to-2
+                                          Games Conjecture by Khot, Muli and Safra [79] has been obtained by the study
+                                          of expansion properties of Grassmann graphs. Thus, both fields converge, but
+                                          due to different traditions the exchange of ideas remains low. One reason for
+                                          this is the lack of mutual intelligibility of publications in all the involved areas.
+                                          We hope that this survey helps with amending this situation.1
+                                              Our aim is a survey of selected results written from a perspective of associ-
+                                          ation schemes and Delsarte theory. This provides a reasonably uniform frame-
+                                          work which most researchers in finite geometry, spectral graph theory, finite
+                                          group theory, coding theory and design theory are familiar with. For readers
+                                          coming from Boolean function analysis and closely related areas in theoretical
+                                          computer science, the advantage is that most things are phrased in terms of
+                                          linear algebra and we can mostly avoid the vast specific terminology of areas
+                                          such as finite geometry or Delsarte-style coding theory. We will also mention
+                                          some parallel developments in cryptography to clarify some precedence.
+                                              This survey focusses on three structures: the hypercube {0, 1}n , the Johnson
+                                          graph of m-sets of {1, . . . , n} (or slice of the hypercube), and the Grassmann
+                                              1 And if not, then at least it summarizes all the aspects of the area which the author enjoys.
+
+
+
+
+                                                                                          1
+graph of m-spaces in V (n, q) (where V (n, q) denotes the n-dimensional vector
+space over GF(q), the field with q elements). At the end we will also mention
+some other recent developments in permutation groups as well as other finite
+geometries such as bilinear forms and affine spaces.
+
+
+2     Preliminaries
+The main difficulty of the surveyed subject is that it spans several communities,
+each of them using their own notation. Thus, we start by surveying several
+perspectives on the topic.
+
+2.1    Spectral Graph Theory
+A graph Γ = (X, ∼) has vertex set X and an adjacency relation ∼. For us, all
+graphs are finite and simple.
+    Let v = |X|. Say that Γ is k-regular if each vertex is adjacent to exactly k
+vertices. Denote the adjacency matrix of Γ by A. Write λ1 ≥ λ2 ≥ . . . ≥ λv
+for the spectrum of a symmetric matrix A. Let u1 , . . . , uv be a corresponding
+orthogonal basis of eigenvectors. Let V (λ) denote the eigenspace   P of λ. We
+denote the idempotent projection onto V (λ) by E(λ), so E(λ) = λj =λ uj uTj .
+Clearly, rank(E(λ)) = dim(V (λ)) and
+                                    X
+                            A=               λE(λ).
+                                 λ∈{λ1 ,...,λv }
+
+
+   For a subset Y ⊆ X, we write fY for the characteristic function (or: char-
+acteristic vector ) of Y . That is, fY (S) = 1 if S ∈ Y and fY (S) = 0 otherwise.
+There is some easy, but useful arithmetic. Consider a subspace W of Cv with
+the all-ones vector j in W .
+
+ (i) If fY ∈ W , then fX\Y ∈ W .
+ (ii) If Y and Z disjoint and fY , fZ ∈ W , then fY ∪Z = fY + fZ ∈ W .
+(iii) If Z ⊆ Y and fY , fZ ∈ W , then fY \Z = fY − fZ ∈ W .
+In particular, if one intends to classify sets Y with fY ∈ W (as we want to),
+then it suffices to execute this classification up to these three operations.
+   We will survey the following graphs.
+Example 2.1 (Hamming Graph). Let X = {0, . . . , q − 1}n . Say that x ∼ y if x
+and y have Hamming distance 1. Then (X, ∼) is the Hamming graph H(n, q).
+The case q = 2 is known as the hypercube.  It has n + 1 distinct eigenvalues
+θj = q(n − j) − d with dim(V (θj )) = dj (q − 1)j , where 0 ≤ j ≤ n, see [12,
+Th. 9.2.1].
+
+Example 2.2 (Johnson Graph). Write [n] for {1, . . . , n} and [n]
+                                                                  
+                                                               m for all m-sets
+in [n]. Let X = [n]
+                    
+                  m . Say that x ∼ y if |x \ y| = 1. Then (X, ∼) is the Johnson
+graph J(n, m) or the slice (of the hypercube). For n ≥ 2m, it has
+                                                                m +n1distinct
+eigenvalues θj = (m − j)(n − m − j) − j with dim(V (θj )) = nj − j−1     , where
+0 ≤ j ≤ n, see [12, Th. 9.1.2].
+
+
+                                         2
+Example V  2.3 (Grassmann Graph). For q a prime power, put V = V (n, q).
+Write m      for the set of all m-spaces in V and define the Gaussian coefficient
+                                 n     n    V 
+(or: q-binomial coefficient) by m    q
+                                       = m   = m     . Note that
+
+                                 (q n − 1) · · · (q n−m+1 − 1)
+                            
+                            n
+                               =                               .
+                            m        (q m − 1) · · · (q − 1)
+            V
+              
+Let X = m       . Say that x ∼ y if dim(x ∩ y) = m − 1. Then (X, ∼) is the
+Grassmann graph Jq (n, m)orn−m−j   j graph. For n ≥ 2m, it nhas
+                                q-Johnson                           m+1distinct
+eigenvalues θj = q j+1 m−j
+                        1        1    − 1 with dim(V (θj )) = j − j−1 n
+                                                                         , where
+0 ≤ j ≤ n, see [12, Th. 9.1.2].
+
+2.2     Association Schemes
+Let X be a finite set. A symmetric m-class association scheme is a pair (X, R)
+such that
+  (i) R = {R0 , R1 , . . . , Rm } is a partition of X × X;
+ (ii) R0 = {(x, x) : x ∈ X};
+(iii) for each i, 0 ≤ i ≤ m, Ri = RiT .
+(iv) there are numbers pkij such that for any (x, y) ∈ Rk the number of z ∈ X
+     with (x, z) ∈ Ri and (z, y) ∈ Rj is pkij .
+
+Note that (iii) implies pkij = pkji . Delsarte’s PhD thesis is a good introduction
+to the topic [32].
+    Let Ai denote the adjacency matrix of the graph Γi = (X, Ri ). Observe that
+Γi is regular of degree ki := p0ii . Let J denote the all-ones matrix and I the
+identity matrix. The properties (i)–(iv) above translate to
+       m
+       X                                                                  m
+                                                                          X
+              Ai = J,          A0 = I,      Ai = ATi ,         A i Aj =         pkij Ak .
+        i=0                                                               k=0
+
+As pkij = pkji , Ai Aj = Aj Ai . Thus, the Ai generate a (m + 1)-dimensional com-
+mutative algebra A. Hence, we can diagonalize the Ai simultaneously (over C).
+We obtain a decomposition of Cv into m + 1 (maximal common) eigenspaces
+V0 , V1 , . . . , Vn of dimensions f0 , f1 , . . . , fm . As J ∈ A, one eigenspace has di-
+mension 1 and is spanned by the all-ones vector j. By convention, V0 = ⟨j⟩ and
+f0 = 1. Let Ej be the idempotent projection onto the j-th eigenspace Vj . This
+is a basis of minimal idempotents of A. We have
+                  m
+                  X
+                        Ej = I,                    E0 = v −1 J.
+                  j=0
+
+
+There exist constants Pji and Qij such that
+
+                         m
+                         X                                     m
+                                                               X
+                 Ai =          Pji Ej ,            Ej = v −1         Qij Ai .
+                         j=0                                   i=1
+
+
+
+                                            3
+Note that the Pji are the eigenvalues of Ai . A useful equality is
+
+                                  fi Pij = kj Qji .
+
+   For a non-empty subset Y ⊆ X of size y with characteristic vector fY , define
+the inner distribution a of Y by
+                                          1 T
+                                  ai =     f Ai fY .
+                                          y Y
+
+Delsarte’s linear programming (LP) bound states that
+                                          v T
+                             (aQ)j =       f Ej fY ≥ 0                          (1)
+                                          y Y
+
+for all j ∈ {0, 1, . . . , m}, see Proposition 2.3.2 in [12]. The inequality follows
+from the fact that Ej is positive semidefinite. It is known as MacWilliams
+transform of the vector a. It implies that we can check if fY is orthogonal to
+an eigenspace Vj by looking at the (m + 1)×(m + 1)-matrix Q (instead of the
+usually much larger (v × v)-matrix Ej ).
+                      P 2 1/2
+    Define ∥f ∥ =          fi     as the 2-norm for vectors, not the (normalized) 2-
+                1
+                  P 2 1/2
+norm ∥f ∥2 = v          fi      as used in Boolean function analysis. We distinguish
+both by writing ∥ · ∥ and ∥ · ∥2 , respectively. Then
+                                          m
+                                          X
+                            |Y | · ai =         Pji ∥Ej fY ∥2 .                 (2)
+                                          j=0
+
+Hence, we can investigate expansion (as in expander-mixing lemma or expander
+graph) for all graphs in an association scheme using the (m + 1) × (m + 1)-
+matrices.
+    Two important classes of association schemes are metric and cometric as-
+sociation schemes. An association scheme is metric if there exists an ordering
+of the Ai and polynomials pi of degree i such that Ai = pi (A1 ). An associa-
+tion scheme is cometric if there exists an ordering of the Ej and polynomials
+qj of degree j such that Ej = qj (E1 ) (here multiplication is ◦, the Hadamard
+product). Metric association schemes are also known as distance-regular graphs
+or P -polynomial association schemes. Cometric association schemes are also
+known as Q-polynomial association schemes. All our three main examples be-
+long to association schemes which are metric and cometric.
+Example 2.4 (Hamming Scheme). Let X = {0, . . . , q − 1}n . Say that (x, y) ∈
+Ri if x and y have Hamming distance i. This defines the n-class Hamming
+scheme, see [12, §9.2]. Particularly, (X, R1 ) is the Hamming graph H(n, q).
+Formulas for the Pji ’s are given by the Krawtchouk polynomials, see [32, p. 39].
+
+Example 2.5 (Johnson Scheme). Let n − m ≥ m. Let X = [n]
+                                                                     
+                                                                    m . Say that
+(x, y) ∈ Ri if |x \ y| = i. This defines the Johnson scheme J(n, m), an m-class
+association scheme, see [12, §9.1]. In particular, (X, R1 ) is the Johnson graph
+J(n, m) and (X, Rm ) is the Kneser graph. Formulas for the Pji ’s are given by
+the Eberlein polynomials, see Delsarte [32, p. 48].
+
+
+
+                                            4
+Example      2.6 (Grassmann Scheme). Let n ≥ m and V = V (n, q). Let X =
+ V
+   
+ m   . Say that  (x, y) ∈ Ri if dim(x ∩ y) = m − i. This defines the Grassmann
+scheme Jq (n, m) (also: q-Johnson scheme), an m-class association scheme, see
+[12, §9.3]. In particular, (X, R1 ) is the Grassmann graph Jq (n, m). Formulas
+for the Pji ’s are given by the q-Eberlein polynomials, see Delsarte [33].
+    All formulas for the Pji for these examples which are known to the author
+can be found in [11].                              P
+    Another useful way of determining if fY ∈ j∈J Vj for some subset J of
+{0, . . . , m} is design-orthogonality. Let Y be a subset of X. Suppose that Z
+is a family of subsets of X such that |Y ∩ Z| = |Y|X|  |·|Z|
+                                                             for all Z ∈ Z. Note
+          T
+that fY fZ = |Y ∩ Z|. Then for all 1 ≤ j ≤ m, Ej fY = 0 or Ej fZ = 0. For
+example, take the Johnson scheme J(n, m). There X = [n]
+                                                                  
+                                                                m . Recall that a
+d-(n, m, λ) design Z is a subset of X such that any d-set of [n] lies in precisely
+λ elements of Z. Suppose that Z is a family of d-(n, m, λ) designs and that
+|Y ∩ Z| = |Y|X|   |·|Z|
+                        for all Z ∈ Z. Then Y and Z are design-orthogonal. In
+particular, Y is an antidesign. Indeed, if a non-trivial d-(n, m, λ) design Z
+exists, then for all images of Z under the automorphism group, the fZ span
+V0 + Vd+1 + · · · + Vm in the canonical ordering of the eigenspaces of J(n, m).
+Hence, fY ∈ V0 + V1 + · · · + Vd . More generally, we can replace fY and fZ by
+functions f ∈ V0 + V1 + · · · + Vd and g ∈ V0 + Vd+1 + · · · + Vm and everything
+said remains true. In particular,
+
+                                         f T j · gT j
+                                fT g =                .                       (3)
+                                             |X|
+
+If m divides n, then there exists a partition of [n], respectively, V (n, q) into
+m-sets, respectively, m-spaces. In the vector space case, this is a spread. For a
+fixed J(n, m) or Jq (n, m), let Z denote the set of all such partitions. Then the
+fZ with Z ∈ Z span V0 + V2 + · · · + Vm . Cameron-Liebler sets are often defined
+as those Y such that |Y ∩ Z| = |Y | · |Z|/|X| for all Z ∈ Z. See [31] for J(n, m)
+and [10] for Jq (n, m).
+    Also see Ito [76] for a treatment of the topic of design-orthogonality from
+the point of view of coset geometries.
+
+2.3    Graded Posets
+Let (X , ⊆) be a graded poset of rank n. That is, a partially ordered set with a
+rank function. Let Xi denote all elements of X of rank i. Let D be a subset of X .
+For D ∈ Xi , define xD : X → {0, 1} as the (Boolean) function with xD (S) = 1
+if D ⊆ S and xD (S) = 0 otherwise.
+    Now only consider xP with P ∈ X1 . Then for any f : X → C, f can be
+written as a multivariate polynomial with xP as variables and degree at most
+n. For instance,
+                                                           
+                X             Y                 Y
+                    f (S)           xP              1 − xP  .
+               S∈X         P ∈X1 :P ⊆S           P ∈X1 :P ⊈S
+
+
+We say that f has degree d if d is the minimum degree of such a polynomial. If
+
+
+                                         5
+D ∈ Xd , then xD has degree d as
+                                            Y
+                                 xD =                 xP .
+                                        P ∈X1 :P ⊈D
+
+If we consider f : xm → C, then deg(f ) ≤ m. This can be seen by considering
+                            X            Y
+                                f (S)         xP .
+                              S∈Xm         P ∈X1 :P ⊈S
+
+    In several examples of metric association schemes, there is a metric ordering
+of relations such that (x, y) ∈ R1 if and only if x and y have minimal distance in
+X restricted to X (usually, either distance 1 if X = X or distance 2 if X is one
+layer of X ). Similarly, there is often a cometric ordering such that f is a degree
+d function if and only if f ∈ V0 + V1 + . . . + Vd , but not f ∈ V0 + V1 + . . . + Vd−1 .
+See also [33, 96].
+    In the literature on cometric association schemes, what we call degree is
+usually referred to as dual degree. For instance, see [13]. For sets Y, Z ⊆ X,
+let fY and fZ be the corresponding Boolean functions, that is, from now on we
+identify characteristic vectors and Boolean functions.
+  (i) We have deg(fY ) = deg(1 − fY ).
+ (ii) If Y and Z disjoint, then fY + fZ is Boolean with degree at most max(
+      deg(fY ), deg(fZ )).
+(iii) If Z ⊆ Y , then fY − fZ is Boolean with degree at most max(deg(fY ),
+      deg(fZ )).
+Example 2.7 (Hamming Graph). There are (at least) two natural choices for a
+poset associated with the Hamming graph. The first one is very natural for q = 2
+if we identify {0, 1}n with the subset poset of [n]. Namely, X = {0, . . . , q − 1}n
+and we say that x ⊆ y if xi = yi for all i with xi ̸= 0. Here, for the Hamming
+scheme, X = X .
+    The second choice is that X is the set of all words of length n out of {0, . . . , q−
+1} ∪ {·} and we say that x ⊆ y if xi = yi for all i with xi ̸= ·. This is called the
+Hamming lattice. For the Hamming scheme, X = Xn .
+Example 2.8 (Johnson Graph). Let X be all subsets of [n]. Then X = Xm
+for the Johnson scheme J(n, m).
+Example 2.9 (Grassmann Graph). Let X be all subspaces of V (n, q), the
+subspace lattice of V (n, q). Then X = Xm for the Grassmann scheme Jq (n, m).
+   Suppose that Y is a subset of vertices in any of the three examples. Then
+deg(fY ) ≤ d if and only if fY ∈ V0 + V1 + . . . + Vd in the usual cometric ordering.
+Similarly, distance in the poset corresponds naturally to distance in the graph.
+   Suppose that we are in the Johnson graph or the Grassmann graph. If
+deg(f ) ≤ d, then we can write f as
+                                       X
+                                 f=          cD xD
+                                        D∈Xd
+
+for uniquely determined constants cD . Hence, we only need to consider Xd ×Xm
+in this case.
+
+
+                                           6
+2.4     Equitable Partitions
+The concept of equitable partition is also related. For instance, they often corre-
+spond to the extremal examples in spectral bounds, see [72] and our discussion in
+§2.6. Let Γ be a graph of order v with vertex set X. For A, B sets of vertices of Γ,
+let E(A, B) denote the set of edges of Γ in A×B. Now let X = {X1 , X2 , . . . , Xν }
+be a partition of the vertex set X. Let eij be the average number of edges from
+Xi to Xj , that is eij = |E(Xi , Xj )|/|Xi |. The matrix E = (eij ) of order ν is the
+quotient matrix of the partition. Let µ1 ≥ µ2 ≥ . . . ≥ µν be the eigenvalues of
+E.
+Theorem 2.10. We have λj ≥ µj ≥ λv−ν+j for all 1 ≤ j ≤ ν.
+    If for all i, j each vertex x ∈ Xi has exactly eij neighbors in Xj , then the
+partition is an equitable partition. Other words for equitable partition include
+perfect coloring, regular partition, and, for ν = 2, (often) regular set or (in parts
+of finite geometry) intriguing set. We have the following characterization of
+equality:
+Theorem 2.11. Suppose that X is equitable. Then there exist 1 ≤ i1 ≤ . . . ≤
+iν ≤ v such that λij = µj . Furthermore, fXi lies in V (λi1 ) + · · · + V (λiν ).
+
+    The most interesting case for us is that of equitable bipartitions, that is,
+ν = 2. For example, take (the distance-1-graph on) the hypercube. As µ1 is
+the degree for a regular graph, µ1 = n. The eigenvalues of the hypercube are
+n, n − 2, . . . , −n + 2, −n. If µ2 ≥ n − 2d, then fXi has degree at most d.
+    Special cases of equitable partitions often get rediscovered and are investi-
+gated from various points of views, so many names for relatively similar things
+exist. For instance, finite geometry alone uses Cameron-Liebler set, tight set,
+m-ovoid, hemisystem and intriguing set for particular equitable partitions. De-
+sign theory has design and antidesign [96]. Coding theory has completely regular
+codes, see [32, 85, 66]. In our three families, Boolean degree 1 functions corre-
+spond to completely regular strength 0 codes of covering radius 1 (but there is
+no such correspondence for larger degree). Latin squares have k-plexes. A more
+recent example is the notion of graphical design and extremal graphical design,
+for instance, see [68, 98, 110]. Finally, let us mention that there is vast literature
+on equitable partitions themselves. For instance, equitable partitions of graphs
+of degree at most 5 are classified [24].
+
+2.5     Tactical Decompositions
+Let X and Y be finite sets and let I ∈ X × Y . Call the elements of X points,
+the elements of Y blocks, and I an incidence relation. If (x, y) ∈ I, then x and
+y are incident. We write x I y.
+   Let X = {X1 , X2 , . . . , Xs } be a partition of X and let Y = {Y1 , Y2 , . . . , Yt }
+be a partition of Y . Then (X , Y) is a tactical decomposition (or: generalized
+orbit) if the following holds:
+   1. For x ∈ Xi , the number of y ∈ Yj with x I y only depends on j.
+
+   2. For y ∈ Yi , the number of x ∈ Xj with x I y only depends on i.
+
+
+
+                                            7
+Define a (bipartite) graph Γ = (X ∪ Y, ∼) where x ∼ y if x I y. Hence, a tactical
+decomposition is an equitable partition of a bipartite incidence graph.
+    Many examples for tactical decomposition come from finite groups. In this
+context Block’s lemma [9] is important as it shows (under certain assumptions)
+for the group case that s ≤ t. We use the formulation given by Vanhove [107].
+Lemma 2.12 (Block’s Lemma). Let G be a group acting on two finite sets X
+and Y , with respective sizes n and m. Let O1 , . . . , Os , respectively P1 , . . . , Pt
+be the orbits of the action on X, respectively Y . Suppose that R ⊆ X × Y is a
+G-invariant relation and call B = (bij ) the n × m matrix of this relation, i.e.
+bij = 1 if and only if xi Ryj and bij = 0 otherwise.
+  (i) The vectors B T fOi , i = 1, . . . , s, are linear combinations of the vectors
+      fPj .
+
+ (ii) If B has full row rank, then s ≤ t. If s = t, then all vectors fPj are linear
+      combinations of the vectors B T fOi , hence fPj ∈ Im(B T ).
+   Under the conditions of Lemma 2.12(ii), groups can be used to construct low
+degree Boolean functions. In particular, it applies to Grassmann graphs due to
+a result by Kantor [77]. More generally, most of the examples in §5.1 were
+found by assuming a group action and investigating the corresponding tactical
+decomposition with computational tools such as integer linear programming
+(ILP) solvers and group theoretic methods.
+
+2.6    Erdős-Ko-Rado Theorems & Hoffman’s Ratio Bound
+Let us briefly mention the Erdős-Ko-Rado (EKR) theorem [44]. The EKR
+theorem for sets states that a family Y of pairwise intersecting elements of [n]
+                                                                                 
+                                                                               m ,
+                                   n−1
+                                       
+2 ≤ m ≤ n/2, has size at most m−1        . For m < n/2 equality occurs if and only
+if Y consists
+           V of all m-sets containing   some fixed element. Essentially the same
+holds for m    , V = V (n, q). This can be seen using Delsarte’s LP bound or,
+more famously, the well-known Hoffman’s Ratio Bound which bounds the size
+of a coclique (or: independent set, stable set) of a graph.
+Theorem 2.13 (Hoffman’s Ratio Bound). Let A be the adjacency matrix of a
+graph Γ of order v with degree k and smallest eigenvalue λ. Suppose that Y is
+                               v
+a coclique of Γ. Then |Y | ≤ 1−k/λ . If equality holds, then fY ∈ ⟨j⟩ + V (λ).
+                                                                        n−1
+                                                                            
+    It has been observed by Lovász [84] that this implies |Y | ≤ m−1         for an
+intersecting family in J(n, m) (i.e., a coclique of Γm ). For n > 2m, equality
+implies that fY ∈   V0 + V1 , so deg(fY ) ≤ 1. Similarly, Frankl and Wilson did
+                  n−1
+show that |Y | ≤ m−1     for an intersecting family in Jq (n, m) [58]. Similarly, for
+n ≥ 2m, equality implies fY ∈ V0 + V1 , that is, deg(fY ) ≤ 1. See [67] for a
+unified treatment. In general, there has been a fruitful interaction between the
+theory of intersecting families and low degree Boolean functions going back to
+the work by Friedgut [59], and Dinur and Friedgut [38].
+
+
+
+
+                                           8
+3     The Hypercube
+The most basic question for any graded poset under consideration is the classifi-
+cation of the degree 1 Boolean functions.2 For the hypercube, this is trivial and
+                                                    − xi : Say, f : {0, 1}n → {0, 1}
+one sees that the only examples are 0, 1, xi , and 1P
+is not the constant function. Write f (x) = c + ci xi . Clearly, c, c1 , . . . , cn ∈
+{0, 1} by considering the elements x of {0, 1}n with weight at most 1. As we
+can always replace f by 1 − f , assume that f (0) = 0 or, equivalently, c = 0. By
+considering the elements of {0, 1}n of weight 2, we see that at most one ci can
+be equal to 1. In general, the spectral analysis on the hypercube is easy as it
+possesses an orthogonal basis corresponding to the well-known Walsh-Hadamard
+transform.
+    The approximate case is more interesting for degree 1. It is known as the
+Friedgut-Kalai-Naor (FKN) Theorem [60]. In line    P with the       usual notation in
+                                                 1
+Boolean function analysis, we write ∥f ∥22 = |X|     x∈X   f (x)2
+                                                                  .  We say that f is
+ε-close to g if ∥f − g∥22 < ε. One possible formulation is as follows, see also [93,
+§2.6].
+Theorem 3.1 (FKN Theorem). Suppose that f : {0, 1}n → {0, 1} is ε-close to
+g for some degree 1 function g : {0, 1}n → R. Then f is O(ε)-close to 0, 1, xi ,
+or 1 − xi for some i ∈ [n].
+    Here and in the following asymptotics with big-O-notation are always with
+respect to n. For instance, read ∥f − g∥22 = O(ε) as lim supn→∞ ∥f − g∥22 ≤ Cε
+for some constant C. Note that ∥f − g∥22 = Pr(f ̸= g) if f and g are Boolean.
+    This survey aims to state everything in the theory of association schemes,
+so let us rephrase the FKN theorem accordingly. This will give a better idea
+about how an “FKN theorem for an association scheme” should look like. Recall
+that E0 and E1 are idempotent matrices which project onto V0 = ⟨j⟩ and V1 ,
+respectively.
+Theorem 3.2 (FKN Theorem, alternative). Suppose that Y ⊆ {0, 1}n has
+∥(E0 + E1 )fY ∥22 ≥ 1 − ε. Then either |Y |/2n = O(ε) or 1 − |Y |/2n = O(ε) holds,
+or there exists an i ∈ {1, . . . , n} such that |Y ∆{z ∈ {0, 1}n : i ∈ z}|/2n = O(ε)
+or |Y ∆{z ∈ {0, 1}n : i ∈/ z}|/2n = O(ε).
+    A set Y is called a ℓ-junta if fY depends on at most ℓ coordinates of its input.
+That is, there exists a set L = {c1 , . . . , cℓ } ⊆ [n] and a function g : {0, 1}ℓ →
+{0, 1} such that fY (x1 , . . . , xn ) = g(xc1 , . . . , xcℓ ). Theorem 3.2 states that an
+almost degree 1 Boolean function is close to a 1-junta (also called a dictator ).
+The term essential variable is also used [102]. Boolean degree d functions have
+been first characterized as juntas by Nisan and Szegedy in 1994 [92]. The
+same result has been rediscovered by Tarannikov, Korolev, Botev in 2001 [104,
+Theorem 6].
+Theorem 3.3 (Nisan-Szegedy Theorem). Suppose that Y ⊆ {0, 1}n has deg(fY )
+≤ d. Then fY depends on at most d2d−1 coordinates, i.e., is a d2d−1 -junta.
+   Is this bound tight? For d = 2 it is. A complete classification of Boolean
+degree 2 functions was to our knowledge first given by Carlet et al. in [18]. The
+   2 The term affine Boolean function is maybe a less clumsy. Here we avoid it due to the
+
+potential confusion with affine spaces.
+
+
+                                            9
+following description is due to Yuval Filmus. We do not give complements:
+
+       0, x, x AND y = xy, x XOR y = x + y − xy, xy + (1 − x)z,
+       Ind(x=y=z) = xy + xz + yx − x − y − z + 1,
+       Ind(x≤y≤z≤w OR x≥y≥z≥w).
+
+Here Ind is the indicator function.
+    For d = 3, the correct answer is 10, not 12 as suggested by Theorem 3.3.
+The degree 3 case has been classified by Kirienko (computationally) in [103] and
+Zverev (humanly) in [111]. The extremal examples belong to a general family
+of Boolean degree d functions due to Tarannikov from 2000 [102] which depends
+on 3 · 2d−1 − 2 coordinates. The same construction has been rediscovered in
+2020 by Chiarelli, Hatami, and Saks [19]. Put
+
+               H2 (x1 , x2 , x3 , x4 ) = x1 ⊕ x2 ⊕ (x1 ⊕ x3 )(x2 ⊕ x4 ).
+
+This is an example for d = 2. Now define Hd recursively by
+
+       Hd (x1 , x2 , y, z) = x1 ⊕ (x1 ⊕ x2 ⊕ 1)Hd−1 (y) ⊕ (x1 ⊕ x2 )Hd−1 (z).
+
+Tarannikov gives the construction in terms of resilient functions. This is equiv-
+alent with the notation of essential variables, see the remark after Proposition
+6.23 in [93] or the introduction of [83]. Another relevant terms is that of a
+correlation-immune function.
+    For d ≥ 4, exact values are unknown.
+    For the upper bound, a breakthrough occured with the recent result by
+Chiarelli, Hatami, and Saks who did show an upper bound of O(2d ) for the
+number of essential variables [19]. The current best upper bound is due to
+Wellens [109]. We obtain the following state of the art:
+
+Theorem 3.4. Suppose that Y ⊆ {0, 1}n has deg(fY ) = d and fY depends on
+the maximum number of coordinates (for that d). Then fY depends on at least
+3 · 2d−1 − 2 and at most 8.788 · 2d−1 coordinates.
+   Lastly, one can ask what happens when a function is close to degree d. This
+question got answered by Kindler and Safra in [81].
+
+3.1    The p-biased Hypercube
+The p-biased hypercube is a hypercube {0, 1}n with a distribution where each
+coordinate is 1 with probability
+                           P        p. Hence,
+                                       P        for x ∈ {0, 1}n , we have a measure
+µp defined by µp (x) = p     xi
+                                (1 − p)  (1−xi )
+                                                 . For p = 21 we have the classical
+hypercube. Expanding Boolean function analysis to the p-biased setting has
+been very fruitful in the last years, but it is outside the scope of this document.
+There are an FKN theorem [49, 52] and a Kindler-Safra-type theorem are known
+[37]. The utility of the p-biased hypercube is that it can give a good model for
+more complex structures. For instance, for p = min( m               m
+                                                            n , 1 − n ), the p-biased
+hypercube and J(n, m) behave similarly.
+    Recently, Tanaka and Tokushige suggested a p-biased measure for V (n, q) in
+the context of Erdős-Ko-Rado type results for vector spaces [101].
+
+
+
+                                          10
+3.2     The General Hamming Scheme
+Consider the Hamming graph H(n, q) with q > 2. A FKN theorem due to Alon,
+Dinur, Friedgut and Sudakov can be found in Lemma 2.4 in [2]. One can show
+that Theorem 3.4 implies that a Boolean degree d function on H(n, q) depends
+on at most 4.394 · 2⌈log2 q⌉d variables. Recently, Valyuzhenich did show an upper
+       dq d+1
+bound 4(q−1)  for q ̸= 2s [106].
+
+
+4     The Johnson Scheme
+A Boolean degree d function of the hypercube is, restricted to words of weight m,
+also a Boolean degree d function of the Johnson scheme J(n, m). Any Boolean
+function on J(n, m) has degree at most min(m, n − m). Thus, one requires at
+least min(m, n − m) > d for a classification. For d = 1, this has been done many
+times. For instance, it is a special case of more general results by Meyerowitz
+[90]. Short proofs limited to the degree 1 case can be found in [49, 54].
+
+Theorem 4.1. Let m, n − m ≥ 2. Suppose that Y ⊆ [n]
+                                                              
+                                                            m has deg(fY ) ≤ 1.
+Then Y or its complement is one of the following:
+    1. the empty set (that is, f = 0),
+    2. the set of all m-sets which contain a fixed element i (that is, f = xi ).
+    Recall that the FKN theorem for the hypercube says that if a Boolean func-
+tion is ε-close to degree 1, then it is O(ε)-close to a Boolean degree 1 function.
+For the Johnson scheme, we cannot hope for such a result. Say, for m = 2 and n
+large, x1 + x2 is close to degree 1 on the Johnson scheme, while it is not on the
+hypercube. Filmus gives an FKN Theorem for the Johnson scheme [49]. Again,
+we will state the theorem in two formulations.
+Theorem 4.2 (FKN Theorem for the slice). Let m, n − m ≥ 2 and put p =
+min(m/n, 1 − m/n). Suppose that f : [n]
+                                       
+                                     m   → {0, 1} is ε-close to g for some
+                      [n]
+                         
+degree 1 function g : m → R. Then either f or 1 − f is O(ε)-close to
+
+                    xi1 + · · · + xit or 1 − (xi1 + · · · + xit )
+                                                             √
+for some set I = {i1 , . . . , it } of size at most max(1, O( ε/p)).
+   It can be checked that the two functions in the statement are O(ε)-close to
+being Boolean. Thus, the theorem is tight. Let us also state a version of the
+theorem using sets.
+Theorem 4.3 (FKN Theorem for the Johnson scheme). Let m, n − m ≥ 2 and
+put p = min(m/n, 1 − m/n). Suppose that Y ⊆ [n]
+                                                                           2
+                                                  m has ∥fY − (E0 +√E1 )fY ∥2 ≥
+1 − ε. Then there exists an I ⊆ {1, . . . , n} with |I| = max(1, O( ε/p)) such
+            |Y ∆{z ∈ [n]                   n                      [n]
+                                                                   
+that either           m : |z ∩ I| ≥ 1}|/ m = O(ε) or |Y ∆{z ∈ m : |z ∩ I| =
+      n
+        
+0}|/ m    = O(ε).
+    For m = 3, equitable partitions of degree 2 are classified in [45, 61].
+    Let γ(d) denote the maximum number of relevant coordinates for a Boolean
+degree d function on the hypercube. The main results of [53, 55, 57] show the
+following.
+
+
+                                         11
+Theorem 4.4. There exist a constant C and functions ξ, n0 : [d] → R such
+that the following holds. Suppose that Y ⊆ [n]
+                                              
+                                            m with deg(fY ) ≤ d.
+
+    1. If C d ≤ m ≤ n − C d , then fY depends on at most γ(d) coordinates.
+    2. If n − m ≥ n0 (d) and m ≥ 2d, then fY depends on at most γ(d) coordi-
+       nates.
+    3. If n ≥ 2m and m ≥ 2d, then fY depends on at most ξ(d) coordinates.
+   It is also shown in [53] that for every positive integer m, where d ≤ m ≤
+2d − 1, and any positive integer ℓ, there exists a n ≥ 2m and a Y ⊆ [n]
+                                                                        
+                                                                      m such
+that fY depends on ℓ coordinates. To see this, take some integer e such that
+ℓ ≤ de. Consider the function g defined by
+                                  e Y
+                                  X d
+                             g=             x(d−1)i+j .
+                                  i=1 j=1
+
+It is clear that deg(g) ≤ d and that it depends on at least de coordinates for
+n ≥ 2de. The condition m ≤ 2d − 1 guarantees that g is Boolean. Written
+differently, we have g = fY for
+                 e                                                    
+                [         [n]
+           Y =       y∈        : {(d − 1)i + 1, . . . , (d − 1)i + d} ⊆ y .
+                i=1
+                          m
+
+In Theorem 4.4(2), γ(d) and ξ(d) are not the same. We have γ(2) ≤ 4 by the
+Nisan-Szegedy theorem (and, indeed, equality), but [28, §3] gives an examples
+for (n, m) = (8, 4) which depends on 5 coordinates, so ξ(2) ≥ 5 > 4 = γ(2):
+identify J(8, 4) with the elements of {0, 1}8 with Hamming weight 4 and take
+all elements which start with one of
+
+                       11000, 01100, 00110, 00011, 10001,
+                       11100, 01110, 00111, 10011, 11001.
+
+This construction generalizes to J(2m, m) for all m ≥ 4, see Construction 3 in
+[108]. A variant of the Kindler-Safra theorem for J(n, m) due to Keller and
+Klein can be found in [78].
+   In [80] it is shown by Kiermaier, Mannaert and Wassermann that
+                                                
+                             n     n−1           n−d
+                      gcd       ,        ,...,
+                            m     m−1            m−d
+
+divides |Y |.
+   The spectral analysis on the Johnson scheme J(n, m) is much helped by
+the existence of a “nice” orthogonal basis. This basis has been described by
+Srinivasan in [97] as well as by Filmus in [50]. See also [56].
+
+
+5     The Grassmann Scheme
+In the Grassmann scheme Jq (n, m), Boolean degree 1 functions are traditionally
+considered in the projective space PG(n − 1, q) and are called Cameron-Liebler
+
+
+                                       12
+sets (or Cameron-Liebler (m−1)-space classes and Cameron-Liebler line classes
+for m = 2). Considering the very easy classification of Boolean degree 1 func-
+tions on the hypercube and in the Johnson scheme J(n, m), it is tempting to
+assume that for n ≥ 2m ≥ 4, the situation
+                                 V      in the Grassmann scheme is similar.
+That is, for V = V (n, q), if Y ⊆ m  q
+                                       with deg(fY ) ≤ 1, then Y is one of the
+obvious, say, trivial examples:
+   (I) The empty set.
+  (II) All m-spaces through a fixed 1-space P .
+
+(III) All m-spaces in a fixed hyperplane H of V .
+ (IV) The union of the previous two examples when P ⊈ H.
+  (V) The complement of any of the examples (I) to (IV).
+    Surprisingly, the classification question is one of the oldest ones in this survey
+as it goes back to work by Cameron and Liebler from 1982 [17]. Consider a
+subgroup G of PΓL(n, q) acting on the 1-spaces and 2-spaces of V (n, q). Then
+Lemma 2.12 shows that G has at least as many orbits on 2-spaces as on 1-spaces.
+Examples (I)–(V) arise as orbits of such groups G. Are there any more examples
+which arise as orbits in this way? In 2008, Bamberg and Penttila did confirm
+the conjecture, that is, there are no additional examples for such groups [4].
+    Cameron and Liebler also relaxed their group theoretic question about G to
+a combinatorial question, limited to Jq (4, 2). Here one asks, in the language of
+this survey, about the Boolean degree 1 functions of Jq (4, 2). They suggested
+that the list (I)–(V) is complete. This turned out to be false. We will survey
+various constructions in the next section.
+    A relevant portion of the literature on Jq (4, 2) uses projective notation and
+the Klein correspondence between buildings of type A3 and D3 . We refer the
+reader to Section 4.6 of [8] for a geometric point of view of the Klein correspon-
+dence and to Chapter 12 of [105] for an algebraic one. The recent survey by
+Gavrilyuk and Zinoviev on completely regular codes in J(n, m) and Jq (n, m)
+covers the degree 1 case [66].
+
+5.1     Exceptional Degree 1 Examples
+Only in Jq (4, 2) non-trivial example for Boolean degree 1 function/Cameron-
+Liebler sets are known. As all the descriptions are in terms of projective
+geometry, we will call 1-spaces points and 2-spaces lines. There are 42 =
+                                                                               
+
+(q 2 + 1)(q 2 + q + 1) lines. Examples necessarily have size x(q 2 + q + 1) for some
+integer x, where 1 ≤ x ≤ q 2 + 1, see Equation (4) in §5.3.3. By taking com-
+                                            2
+plements, we can always guarantee x ≤ q 2+1 . There are no established naming
+conventions for the various families, so we make some up for the convenience
+of the reader.3 The group in the table is a known subgroup of the the auto-
+morphism group of the example. Usually, some modularity condition on q is
+necessary.
+   3 If a construction can be clearly attributed to three or fewer authors, then we name them
+
+after them. Otherwise, we tried to pick a descriptive name.
+
+
+
+
+                                             13
+        q           x           group                              name                   ref
+                  q 2 +1
+     odd             2
+                                O− (4, q)                          Bruen-Drudge           §5.1.1
+                  q 2 +1
+     odd             2
+                                pt.-stab. in O− (4, q)             derived Bruen-Drudge §5.1.2
+                    2
+                  q +1
+     odd             2
+                                q 2 (q + 1)                        derived Bruen-Drudge §5.1.2
+                  q 2 +1
+  1 (mod 4)          2
+                                P GL(2, q)                         Cossidente-Pavese      §5.1.3
+      4            7            stab. of cone over hyperoval       Govaerts-Penttila      §5.1.4
+      5            10           stab. of a sp. cap                 Gavrilyuk-Metsch       §5.1.5
+                  q 2 −1
+ 5, 9 (mod 12)       2
+                                (C(q 2 + q + 1) ⋊ C( q−1
+                                                      4
+                                                         )) ⋊ C(3) Affine I               §5.1.6
+                 (q+1)2
+  2 (mod 3)          3
+                                C(q 2 + q + 1) ⋊ C(3)              Affine II              §5.1.7
+     27           336           (C(q 2 + q + 1) ⋊ C(2)) ⋊ C(9)     Rodgers’ Sporadic I    §5.1.8
+     32           495           C(q 2 + q + 1) ⋊ C(15)             Rodgers’ Sporadic II   §5.1.8
+
+
+5.1.1       The Bruen-Drudge Family
+                                                         2
+This family requires q odd and has x = q 2+1 . It has been described by Drudge
+for q = 3 [39] and later in general by Bruen and Drudge [15]. The stabilizer of
+the example is the finite simple group of type O+ (4, q).
+    The example has a concise description: Recall that the finite field GF(q)
+of odd order q has (q − 1)/2 non-zero squares and (q − 1)/2 nonsquares. Let
+Q(x) = ξx21 + x22 + x23 + x4 where ξ is some non-square. Then the discriminant
+disc(Q) of Q equals ξ. It can be checked that there are q 2 + 1 points ⟨x⟩ with
+Q(x) = 0, q(q 2 + 1)/2 with Q(x) a non-zero square, and q(q 2 + 1)/2 with Q(x)
+a non-square. For each subspace S, we can consider disc|S (Q), the discriminant
+of Q restricted to S. Then we have the following census of lines:
+               2
+  (i) There q 2+1 lines L with disc|L (Q) a non-zero square.
+                  
+
+                   2
+ (ii) There are q 2+1 lines L with disc|L (Q) a non-square.
+                      
+
+                        2
+(iii) There are (q +1)(q+1)
+                     2        lines with disc|L (Q) = 0 and Q(x) either 0 or a
+      non-zero square for all points ⟨x⟩ on L.
+                        2
+(iv) There are (q +1)(q+1)
+                     2      lines with disc|L (Q) = 0 and Q(x) either 0 or a
+     non-square for all points ⟨x⟩ on L.
+                            2
+Any union of size q 2+1 (q 2 + q + 1) gives an example, that is, (i) and (iii), (i)
+and (iv), (ii) and (iii), (ii) and (iv).
+
+5.1.2       Derived Bruen-Drudge Families
+                                                             2
+There are several more families with x = q 2+1 which are obtained by modifying
+the Bruen-Drudge family locally. All of them require q odd. One family has
+been described by Cossidente and Pavese [20] and, independently, by Gavrilyuk,
+Matkin and Penttila [62] admitting the stabilizer of a point in O− (4, q), one other
+family by Cossidente and Pavese [21] admitting a subgroup of order q 2 (q + 1).
+Furthermore, Remark 3.16 in [21] notes that there are 1, 3, 5 additional examples
+for q = 7, 9, 11, respectively.
+
+5.1.3       The Cossidente-Pavese Family
+                                      2
+One last family with x = q 2+1 . It requires q ≡ 1 (mod 4), admits P GL(2, q) as
+a stabilizer, and has been described by Cossidente and Pavese [22]. Francesco
+
+
+                                                   14
+Pavese also informed the author that there are sporadic examples for q =
+13, 25, 41 known which admit C(q−1)/2 × P GL(2, q) as group.
+
+5.1.4    The Govaerts-Penttila Example
+This example requires q = 4 and has x = 7. It has been described by Govaerts
+and Penttila [69]. This is the only known example for which q is an even power
+of 2.
+    It has a very concise description: Fix a projective plane π (that is, a 3-space).
+In π, take a hyperoval H, that is, a set of q + 2 points with no three collinear.
+Pick a point P not in π. Let C denote the cone with vertex P and base H. Then
+the set consists of the following is an Boolean degree 1 function with x = 7:
+  (i) The q + 2 = 6 lines in C.
+
+ (ii) The (q+2)(q−1)·(q+1)(q−1)
+                    2           = 135 lines which meet C in precisely two points
+      and are disjoint from H.
+
+(iii) The q(q−1)
+             2   = 6 lines in V (4, q) which are disjoint from H.
+
+5.1.5    The Gavrilyuk-Metsch Example
+This example requires q = 5 and has x = 10. It is described by Gavrilyuk and
+Metsch [64]. It uses a cap of 20 points which has been constructed in [1]. For
+q = 5, this is the unique example with x = 10.
+
+5.1.6    Affine Family I
+                                                                                    2
+This family requires q ≡ 5 (mod 12) or q ≡ 9 (mod 12) and has x = q 2−1 .
+Small examples for this family have been first discovered by Rodgers in his PhD
+thesis [94]. Descriptions of the infinite family are due to De Beule, Demeyer,
+Metsch and Rodgers [25] as well as Feng, Momihara and Xiang [48].
+   We call a family affine if it has the property that all their elements are not
+                                                                 2
+contained in a fixed (hyper)plane π. In particular, for x = q 2−1 , we can add
+                                                        2
+all the lines in π to obtain a family with x = q 2+1 . This also makes them
+non-trivial examples for Cameron-Liebler sets in affine spaces, see [34, 36] and
+§6.2.
+    For q ≡ 9 (mod 12), the family belongs to an affine two-intersection set with
+parameters ( 12 (32e − 3e ), 12 (32e + 3e )). That is, there exists a set of points P not
+in π such that any line not in π intersects P in one of these two numbers. The
+one type of lines corresponds to the lines in the family.
+
+5.1.7    Affine Family II
+                                                               2
+This family requires q ≡ 2 (mod 3) and has x = (q+1)   3   . Small examples for
+this family have been first discovered by Rodgers [94]. The infinite family has
+been described [47] by Feng, Momihara, Rodgers, Xiang and Zou. The family
+includes the only infinite family for q an odd power of 2.
+
+
+
+
+                                           15
+5.1.8   Rodgers’ Sporadic Affine Examples
+In §4.3 of [94], Rodgers describes one sporadic example with (q, x) = (27, 336)
+and two sporadic examples with (q, x) = (32, 495).
+
+5.2     Classification Results for Degree 1
+We have seen that in Jq (4, 2) a classification of Boolean degree 1 functions is
+hopeless. The general question of the classification of Boolean degree 1 function
+for Jq (n, m) is surely (at least for m = 2) implicit in the work by Cameron
+and Liebler from 1982. The case for general n and m = 2 has been intensively
+investigated by Drudge in his PhD thesis [39] in 1998, while the case for general
+m found a more explicit treatment in the late 2010s [10, 54, 95].
+    The crucial ingredient for several of the classification results is the use of
+design-orthogonality together with the following weighted design in Jq (4, 2) due
+to Gavrilyuk and Mogilnykh [65]. For a point P and a hyperplane H, define
+gP,H : V (4,q)
+             
+           2    → {−(q − 1), 0, 1} by
+                                 
+                                 
+                                 1              if P ⊆ L ⊈ H,
+                                 
+                                 1              if P ⊈ L ⊆ H,
+                      gP,H (L) =
+                                 
+                                 
+                                 −(q − 1)       if P ⊆ L ⊆ H,
+                                  0              otherwise.
+                                 
+
+                    T
+One verifies that gP,H j = q 2 + 1. A line L contains q + 1 points P1 , . . . , Pq+1 and
+lies on q + 1 planes H1 , . . . , Hq+1 . By Equation (3), fYT gPi ,Hj = x for a Boolean
+degree 1 function fY of size x(q 2 + q + 1). Hence,
+
+                    x =|{L ∈ Y : P ⊆ L}| + |{L ∈ Y : L ⊆ H}|
+                        − (q + 1)|{L ∈ Y : P ⊆ L ⊆ H}|.
+
+For a fixed line L, let tij denote the number of elements of Y in Pi and Hj (dis-
+tinct from L). Together with the fact that {Y, X \Y } is an equitable bipartition,
+the possible values of tij (called pattern) are very restricted, see [64].
+    The combined work by Drudge [39], by Gavrilyuk, Matkin and Mogilnykh
+[63, 65, 86], and by Filmus and the author [54] gives a complete classification
+result for small q:
+Theorem 5.1. Let q ∈ {2, 3, 4, 5}. Suppose that Y is a family of m-spaces of
+V (n, q) with deg(fY ) ≤ 1. If Y is not trivial, then (n, m) = (4, 2).
+
+    This result is based on a complete classification of the non-trivial Boolean
+degree 1 functions in Jq (4, 2) and then showing that these do not extend to
+Jq (5, 2). Recently, the author showed in [73] that for |n − 2m| sufficiently large,
+the same classification results holds.
+Theorem 5.2. Let min(n − m, m) ≥ 2. Then there exists a function c(q) such
+that the following holds: Suppose that Y is a family of m-spaces of V (n, q) with
+deg(fY ) ≤ 1 and |n − 2m| ≥ c(q). Then Y is trivial.
+    The constant c(q) depends on vector space Ramsey numbers (which exist, see
+[70]). For most parameters these implicitly depends on the repeated application
+
+
+                                          16
+of the Hales-Jewett theorem. Thus, the c(q) given by the proof is very large. By
+Theorem 5.1, we know c(2) = 0 and c(3) = c(4) = c(5) = 1. For small n, there
+is a plenitude of results which restrict the possible sizes of non-trivial examples.
+     Let us now summarize what is known for small n. The best investigated case
+is Jq (4, 2). Recall that here any Y with deg(fY ) ≤ 1 has |Y | = x(q 2 + q + 1)
+for some integer x. If Y is one of the trivial examples, then x ∈ {0, 1, 2, q 2 −
+                                                                             2
+1, q 2 , q 2 + 1} and we can without loss of generality assume that x ≤ q 2+1 (as
+we can always consider the complement of Y ). Here results by Metsch [87, 88]
+and Metsch and Gavrilyuk [64] show the that non-trivial examples are very
+restricted in terms of their possible sizes. We summarize these in the following
+statement.
+Theorem 5.3. Suppose that Y is a family of 2-spaces of V (4, q) of size x(q 2 +
+q + 1) with deg(fY ) ≤ 1. If 2 < x, then the following holds:
+  1. We have x ≥ q + 1.
+                  p
+  2. We have x > q 3 q/2 − 23 q.
+  3. The equation
+                            
+                            x
+                               + ℓ(ℓ − x) ≡ 0     (mod q + 1)
+                            2
+
+      has an integer solution in ℓ.
+    In the general case, the first bounds on x were found by Rodgers, Storme,
+and Vansweevelt [95] for n = 2m and by Blokhuis, De Boeck, and D’haeseleer
+[10] for general n. The currently best known conditions on the sizes, which the
+author is aware of, are summarized in the following theorem:
+                                                                          n−1 
+Theorem 5.4. Suppose that Y is a family of m-spaces of V (n, q) of size x m−1
+with deg(fY ) ≤ 1. If Y is non-trivial, then the following holds:
+
+  1. If (n, m) = (6, 3), then x ≥ 31 q.
+                                   p
+  2. If n = 2m and m ≥ 3, then x > 3 q/2.
+
+  3. If n = 2m, m ≥ 3, and q ≥ q0 for some universal constant q0 , then
+     x ≥ 15 q.
+  4. If n ≥ 3m − 1 and m ≥ 2, then x > 18 q n−3m+2 .
+
+  5. If n ≥ 3m + 1 and m ≥ 2, then
+                                   1               5    1
+                              x ≥ (√
+                                   8
+                                       + o(1))q n− 2 m+ 2 .
+                                     2
+
+Proof. The first claim is Theorem 1.3 in [89]. The second claim is Theorem 6.7
+in [95]. The third claim is Theorem 1.4 in [89] (with the minor improvement
+from Theorem 1.8 in [74]). The fourth claim is Theorem 5.1 in [73]. The fifth
+claim is Theorem 3.6 in [29].
+
+
+
+
+                                          17
+     There are also general modular conditions which can be found in [26, 29].
+Note that these are less strong than the results for (n, m) = (4, 2).
+     A particular special case are two-intersection sets. A two-intersection set
+is a family of 1-spaces P such that any m-space contains either precisely α or
+precisely β elements of P. There are many examples for such sets for (n, m) =
+(3, 2), but already for (n, m) = (4, 2) only trivial constructions are known: P
+is the empty set (α = β = 0), all the 1-spaces (α = β = q + 1), a hyperplane
+(α = 1, β = q + 1), or the complement of a hyperplane (α = 0, β = q). If there
+is a non-trivial example for n ≥ 4 and m = 2, then q must be an odd square.
+The first open case is (n, m, q) = (4, 2, 9). The work by Tallini Scafati from the
+1970s discusses this in detail [99, 100].4 There is a close connection to so-called
+two-weight codes, see Theorem 12.5 in [16].
+     If Y is the set of all m-spaces which contain precisely α elements of P, then
+deg(fY ) ≤ 1. Here Theorem 5.2 implies that there are no non-trivial examples
+if |n − 2m| ≥ c(q). See [73, §4].
+
+5.3     Results Beyond Degree 1
+The results beyond the degree 1 case are sparse.
+
+5.3.1    The Khot-Minzer-Safra Theorem
+Let us start with the most prominent result, the recent proof of the 2-to-2
+Games Conjecture by Khot, Minzer, and Safra [79]. Loosely speaking, the
+Unique Games Conjecture states that it is hard to approximate a certain type
+of NP-complete problem and is an important conjecture in complexity theory.
+The 2-to-2 Games Conjecture is a weaker version and its proof has been a great
+breakthrough in theoretical computer science. We refer to Boaz Barak’s blog
+post [6] for an excellent summary.
+                               V 
+    Put V = V (n, 2) and X = m      . For Y ⊆ X, an r-space R and an s-space S,
+let Y (R, S) denote the set of all elements y of Y with R ⊆ y ⊆ S. Informally,
+the main result by Khot, Minzer, and Safra is as follows: If Y has significant
+weight on low degree, then there exist R, S such that Y (R, S) is a significant
+proportion of X(R, S). Formally, define Φ(Y ) by Φ(Y ) = |E(Y,Y     )|
+                                                              k·|Y | , where k is
+the degree of Jq (n, m).
+
+Theorem 5.5 (Khot-Minzer-Safra). For all α ∈ (0, 1) there exists a ε > 0 and
+an integer t ≥ 0 such that for all m ≥ m0 (α) and all n ≥ n0 (m, α), the following
+holds. Suppose that Y is a family of m-spaces in V (n, 2) with Φ(Y ) ≤ α. Then
+there exist subspace R, S with dim(R) + codim(S) ≤ t and
+
+                                      |Y (R, S)|
+                                                 ≥ ε.
+                                      |X(R, S)|
+
+    Recall that the distinct eigenvalues θj of J2 (n, m) are:
+
+      θj = Pj1 = 2j+1 (2m−j − 1)(2n−m−j − 1) − (2j − 1) ≈ 2n−j for j ≪ n.
+  4 In particular, the problem of the existence of a two-intersecting with respect to lines in
+
+PG(3, 9) has been open for more than five decades. This deserves a footnote.
+
+
+
+
+                                             18
+Using these eigenvalues in Equation (2) we see that Φ(Y ) ≤ α for some constant
+                      Pd(α)                                               1
+α is equivalent with     j=0 Ej fY /∥fY ∥ ≥ β(α). For instance, for α = 2 , we
+can take d(α) = 1 and β(α) = 1 + o(1). Hence, their result does indeed describe
+the structure of families Y with a significant weight on low degree.
+
+5.3.2    Degree 2
+The degree 2 in Jq (n, m) has been investigated for small dimension n in [28]. In
+contrast to Theorem 4.4(2), but similar to the behavior for degree 1 in Jq (4, 2),
+n − m, m ≥ 2d does not seem to suffice for an FKN-type result. The authors
+provide the following example in Section 5.2 for (n, m) = (8, 4) which is rem-
+iniscent of the Bruen-Drudge example for degree 1. The construction goes as
+follows. Define a quadratic form Q by
+           Q(x) = x21 + αx1 x2 + βx22 + x23 + x24 + x25 + x26 + x27 + x28
+such that 1 + αx + βx2 is irreducible over GF(q). There are six types of 4-spaces
+with respect to Q. Take for Y a union of the three types with a radical of
+dimension at least 2. Then deg(fY ) = 2.
+    Many non-trivial degree 2 examples for (n, m) = (6, 3) can be found in [28].
+As for J(n, m), a Nisan-Szegedy type theorem (in a narrow sense) in Jq (n, m)
+is impossible for m < 2d.
+
+5.3.3    Divisibility Conditions
+Kiermaier, Mannaert and Wassermann recently investigated divisibility condi-
+tions for the general case. Let Y be a family of m-spaces of V (n, q) such that
+deg(fY ) ≤ d. Then Theorem 4.7 in [80] shows that
+                                                        
+                                n      n−1                n−d
+                        gcd         ,             ,...,                        (4)
+                                m     m−1                m−d
+                                                                  n−1 
+divides |Y |. For n even and d = 2, this implies that |Y | = x m−1       for some
+                                                                  n−d 
+integer x. For instance, Lemma 4.11 in [80] shows that |Y | = x m−d for some
+integer x if m − i | n − i for all i ∈ {0, . . . , d − 1}.
+
+
+6       Other Structures
+Let us mention some further results in some other structures.
+
+6.1     Permutation Groups
+Affine Boolean functions in the symmetric group Sym(n) have been classified
+in [40]. FKN theorems for Sym(n) can be found in [41, 42, 51]. While a Nisan-
+Szegedy type theorem does not hold in the sense that there is a junta, it has
+been shown in [23] that a constant depth decision tree suffices to decide the
+value of Boolean degree d function on Sym(n). An approximate version of this
+result holds too. The different complexity measures discussed in [23] also give
+inspiration for how classification results might need to be phrased.
+    The more general setting of Cameron-Liebler sets (or Boolean degree 1 func-
+tions) of permutation groups has been recently investigated in [35].
+
+
+                                        19
+6.2     Bilinear Forms, Affine Spaces, Polar Spaces
+Bilinear forms [12, §9.5], affine spaces, and polar spaces [12, §9.4] all share the
+property that they are closely related to Grassmannians.
+
+6.2.1   Bilinear Forms
+The bilinear forms graph Γ can be seen as an induced subgraph of the Grassmann
+graph Jq (n, m): Fix a (n − m)-space S. The induced subgraph of Jq (n, m) on
+all m-spaces disjoint from S is the bilinear forms graph, see [12, §9.5]. Barak,
+Kothari, and Steuer give a proof of the 2-to-2 games conjecture using Γ with
+q = 2 instead of J2 (n, m) [7]. In [54] it is shown that the restriction of the
+Bruen-Drudge example (see 5.1.1) to Γ is also non-trivial (in some sense). In
+[3] equitable partitions for (q, m) = (2, 2) are studied. Bounds on the possible
+sizes of degree 1 examples are given in [71, 75]. One central important property
+of the hypercube and the Johnson graph, which helps with the investigation of
+low degree Boolean functions, is hypercontractivity. Unlike for the Grassmann
+scheme, hypercontractivity results exists for the bilinear forms scheme, see [43,
+46].
+
+6.2.2   Affine Spaces
+The affine case of Cameron-Liebler sets/Boolean degree 1 functions has been
+investigated in [26, 27, 34, 36] and an asymptotic classification is implied by
+[73]. Classification results in the affine setting are strictly easier as any Boolean
+degree d function on the affine V (n − 1, q) is a Boolean degree d function on
+V (n, q). The modular condition in Theorem 5.3 generalizes to affine spaces for
+m = 2 [26]. Here it reads
+
+                                q n−3 − 1
+                     x(x − 1)             ≡0   (mod 2(q + 1)),
+                                   q−1
+where x only depends on the size of Y . The affine case also has applications
+in property testing. For instance, Theorem 2.4 in [82] is a weak type of FKN
+theorem which is used for testing Reed-Muller codes. A similar application for
+degree d functions can be found in Theorem 1.1 in [91].
+    Note that there are two natural ways of defining degree in the affine lattice
+by considering the dual. We are not aware of any investigations of low degree
+Boolean functions for the dual.
+
+6.2.3   Polar Spaces
+Let σ be a non-degenerate, reflexive sesquilinear form on V (n, q). A classical
+polar space consists of the subspaces of V (n, q) which vanish on σ, that is, the
+isotropic subspaces with respect to σ. For m ≥ 2, this gives us all the classifica-
+tion problems as for bilinear forms and affine spaces on an induced subgraph of
+Jq (n, m). See [30] for an investigation for maximal isotropic subspaces and [54]
+for 2 ≤ m ≪ n. Note that at least in the case of maximal isotropic subspaces the
+term Cameron-Liebler class does not correspond to a degree 1 function in this
+context: the former is defined using design-orthogonality with so-called spreads,
+while degree 1 is defined as in this survey.
+
+
+                                         20
+   As for affine spaces, there are two choices for the degree: Either 1-spaces or
+maximal isotropic subspaces have rank 1. The above discusses the former. For
+the latter and m = 1, the corresponding families are called tight sets. FKN-type
+and Nisan-Szegedy-type theorems are surely a very challenging problem due to
+the amount of examples known. See [5] as starting point. An up-to date survey
+can be found in Chapter 2 in [14].
+
+Acknowledgements The author thanks Yuval Filmus, Alexander Gavrilyuk,
+Jonathan Mannaert, Dor Minzer, Francesco Pavese, Morgan Rodgers, and Yuriy
+Tarannikov for discussing topics related to this survey. We also thank the anony-
+mous reviewer for carefully reading this manuscript.
+
+
+References
+ [1] V. Abatangelo, G. Korchmaros & B. Larato, Classification of maximal caps in
+     PG(3, 5) different from elliptic quadrics, J. Geom. 57(1–2) (1996) 9–19.
+ [2] N. Alon, I. Dinur, E. Friedgut & B. Sudakov, Graph Products, Fourier Analysis
+     and Spectral Techniques, Geom. Funct. Anal. 14 (2004) 913–940.
+ [3] R. A. Bailey, P. J. Cameron, A. L. Gavrilyuk & S. V. Goryainov, Equitable par-
+     titions of Latin-square graphs, J. Combin. Des. 27(3) (2018) 142–160.
+ [4] J. Bamberg & T. Penttila, Overgroups of Cyclic Sylow Subgroups of Linear
+     Groups, Comm. Algebra 36(7) (2008) 2503–2543.
+ [5] J. Bamberg, S. Kelly, M. Law & T. Penttila, Tight sets and m-ovoids of finite
+     polar spaces, J. Combin. Theory Ser. A 114(7) (2007) 1293–1314.
+ [6] B. Barak, Unique Games Conjecture – halfway there?,
+    https://windowsontheory.org/2018/01/10/unique-games-conjecture-halfway-there/,
+    accessed: 31 October 2024.
+ [7] B. Barak, P. K. Kothari & D.Steurer, Small-Set Expansion in Shortcode Graph
+     and the 2-to-2 Conjecture, In 10th Innovations in Theoretical Computer Sci-
+     ence Conference (ITCS 2019). Leibniz International Proceedings in Informatics
+     (LIPIcs), Volume 124, pp. 9:1-9:12, Schloss Dagstuhl – Leibniz-Zentrum für In-
+     formatik (2019).
+ [8] A. Beutelspacher & U. Rosenbaum, Projective Geometry: From Foundations to
+     Applications, Cambridge University Press, 1998.
+ [9] R. E. Block, On the orbits of collineation groups, Math. Z. 96 (1967) 33–49.
+[10] A. Blokhuis, M. De Boeck & J. D’haeseleer, Cameron-Liebler sets of k-spaces,
+     Des. Codes Cryptogr. 87 (2019) 1839–1856.
+[11] A. E. Brouwer, S.M. Cioabă, F. Ihringer & M. McGinnis, The smallest eigenval-
+     ues of Hamming graphs, Johnson graphs and other distance-regular-graphs with
+     classical parameters, J. Combin. Theory Ser. B 133 (2018), 88–121.
+[12] A. E. Brouwer, A. M. Cohen & A. Neumaier, Distance-regular graphs, Springer,
+     Heidelberg, 1989.
+[13] A. E. Brouwer, C. D. Godsil, J. H. Koolen & W. J. Martin, Width and dual width
+     of subsets in polynomial association schemes, J. Combin. Th. (A) 102(2) (2003)
+     255–271.
+[14] A. E. Brouwer and H. Van Maldeghem. Strongly Regular Graphs. Cambridge
+     Univ. Press, 2022.
+
+
+
+                                         21
+[15] A. A. Bruen & K. Drudge, The construction of Cameron-Liebler line classes in
+     PG(3, q), Finite Fields Appl. 5(1) (1999) 35–45.
+[16] R. Calderbank & W. M. Kantor, The Geometry of Two-Weight Codes, Bull.
+     London Math. Soc. 18 (1986) 97–122.
+[17] P. J. Cameron & R. A. Liebler, Tactical decompositions and orbits of projective
+     groups, Linear Algebra Appl. 46 (1982) 91–102.
+[18] P. Camion, C. Carlet, P. Charpin & N. Sendrier, On Correlation-immune func-
+     tions, In: Feigenbaum, J. (eds), Advances in Cryptology – CRYPTO ’91.
+     CRYPTO 1991. Lecture Notes in Comput. Sci., vol 576. Springer, Berlin, Heidel-
+     berg.
+[19] J. Chiarelli, P. Hatami & M. Saks, An Asymptotically Tight Bound on the Num-
+     ber of Relevant Variables in a Bounded Degree Boolean Function, Combinatorica
+     40(2) (2020) 237–244.
+[20] A. Cossidente & F. Pavese, Intriguing sets of quadrics in PG(5, q), Adv. Geom.
+     17 (2017) 339–345.
+[21] A. Cossidente & F. Pavese, New Cameron-Liebler line-classes with parameter
+     q 2 +1
+        2
+            , J. Algebr. Comb. 49 (2018) 193–208.
+[22] A. Cossidente & F. Pavese, Cameron-Liebler line classes of PG(3, q) admitting
+     P GL(2, q), J. Combin. Theory Ser. A 167 (2019) 104–120.
+[23] N. Dafni, Y. Filmus, N. Lifshitz, N. Lindzey & M. Vinyals, Complexity mea-
+     sures on symmetric group and beyond, 12th Innovations in Theoretical Computer
+     Science Conference (ITCS 2021), 2021.
+[24] J.R.C. Damasco & D. Frettlöh, Perfect colourings of regular graphs, Contemp.
+     Math. 764 (2021) 43–56.
+[25] J. De Beule, J. Demeyer, K. Metsch & M. Rodgers, A new family of tight sets in
+     Q+ (5, q), Des. Codes Cryptogr. 78(3) (2016) 655–678.
+[26] J. De Beule & J. Mannaert, A modular equality for Cameron-Liebler line classes
+     in projective and affine spaces of odd dimension, Finite Fields Appl. 82 (2022)
+     102047.
+[27] J. De Beule, J. Mannaert & L. Storme, Cameron-Liebler k-sets in subspaces and
+     non-existence conditions, Des. Codes Cryptogr. 90 (2022) 633–651.
+[28] J. De Beule, J. D’haeseleer, F. Ihringer & J. Mannaert, Degree 2 Boolean Func-
+     tions on Grassmann Graphs, Electron. J. Combin. 30(1) (2023) P1.31.
+[29] J. De Beule, J. Mannaert & L. Storme, On two non-existence results for Cameron-
+     Liebler k-sets in PG(n, q), arXiv:2403.00519 [math.CO] (2024).
+[30] M. De Boeck & J. D’haeseleer, Equivalent definitions for (degree one)
+     Cameron–Liebler classes of generators in finite classical polar spaces, Disc. Math.
+     343(1) (2020) 111642.
+[31] M. De Boeck, L. Storme & A. Svob, The Cameron–Liebler problem for sets, Disc.
+     Math. 339(2) (2016) 470–474.
+[32] P. Delsarte, An Algebraic Approach to the Association Schemes of Coding Theory,
+     Philips research reports: Supplements. N.V. Philips’ Gloeilampenfabrieken, 1973.
+[33] P. Delsarte, Association schemes and t-designs in regular semilattices, J. Combin.
+     Th. (A) 20 (1976) 230–243.
+[34] J. D’haeseleer, F. Ihringer, J. Mannaert & L. Storme, Cameron-Liebler k-sets in
+     AG(n, q), Electron. J. Combin. 28(4) (2021) P4.11.
+[35] J. D’haeseleer, K. Meagher & V. R. T. Pantangi, Cameron–Liebler sets in per-
+     mutation groups, Algebr. Comb. 7(4) (2024) 1157–1182.
+
+
+                                          22
+[36] J. D’haeseleer, J. Mannaert, L. Storme & A. Švob, Cameron-Liebler line classes
+     in AG(3, q), Finite Fields Appl. 67 (2020) 101706.
+[37] I. Dinur, Y. Filmus & P. Harsha, Sparse juntas on the biased hypercube, Theoret-
+     iCS 3 (2024).
+[38] I. Dinur & E. Friedgut, Intersecting families are essentially contained in juntas,
+     Combin. Probab. Comput. 18(1–2) (2009) 107–122.
+[39] K. W. Drudge, Extremal sets in projective and polar spaces, PhD thesis, The
+     University of Western Ontario, 1998.
+[40] D. Ellis, E. Friedgut & H. Pilpel, Intersecting families of permutations, J. Amer.
+     Math. Soc. 24 (2011) 649–682.
+[41] D. Ellis, Y. Filmus & E. Friedgut, A quasi-stability result for dictatorships in Sn ,
+     Combinatorica 35(5) (2015) 573–618.
+[42] D. Ellis, Y. Filmus & E. Friedgut, A stability result for balanced dictatorships in
+     Sn , Random Structures Algorithms 46(3) (2015) 494–530.
+[43] D. Ellis, G. Kindler & N. Lifshitz, An analogue of Bonami’s Lemma for functions
+     on spaces of linear maps, and 2-2 Games, arXiv:2209.04243v1 [math.CO] (2022).
+[44] P. Erdős, C. Ko & R. Rado, Intersection theorems for finite sets, Quart. J. Math.
+     Oxford Ser. (2) 12 (1961) 313–320.
+[45] R. J. Evans, A. L. Gavrilyuk, S. Goryainov & K. Vorob’ev, Equitable 2-partitions
+     of the Johnson graphs J(n, 3), arXiv:2206.15341 [math.CO], 2022.
+[46] S. Evra, G. Kindler & N. Lifshitz, Polynomial Bogolyubov for special linear groups
+     via tensor rank, arXiv:2404.00641v1 [math.CO] (2024).
+[47] T. Feng, K. Momihara, M. Rodgers, Q. Xiang & H. Zou, Cameron-Liebler line
+                                     2
+     classes with parameter x = (q+1)
+                                   3
+                                       , Adv. Math. 385 (2021) 107780.
+[48] T. Feng, K. Momihara & Q. Xiang, Cameron-Liebler line classes with parameter
+          2
+     x = q 2−1 , J. Combin. Theory Ser. A 133 (2015) 307–338.
+[49] Y. Filmus, Friedgut–Kalai–Naor theorem for slices of the Boolean cube, Chic. J.
+     Theoret. Comput. Sci. (2016) 14:1–14:17.
+[50] Y. Filmus, Orthogonal basis for functions over a slice of the Boolean hypercube,
+     Electron. J. Combin. 23(1) (2016) P1.23.
+[51] Y. Filmus, Boolean functions on Sn which are nearly linear, Discrete Anal. (2021)
+     25:1–25:27.
+[52] Y. Filmus, FKN theorems for the biased cube and the slice, Manuscript (2021)
+     https://yuvalfilmus.cs.technion.ac.il/Papers/FKN-Exposition.pdf.
+[53] Y. Filmus, Junta Threshold for Low Degree Boolean Functions on the Slice, Elec-
+     tron. J. Combin. 30(1) (2023) P1.55.
+[54] Y. Filmus & F. Ihringer, Boolean degree 1 functions on some classical association
+     schemes, J. Combin. Theory Ser. A 162 (2019) 241–270.
+[55] Y. Filmus & F. Ihringer, Boolean constant degree functions on the slice are juntas,
+     Disc. Math. 342(12) (2019) 111614.
+[56] Y. Filmus & N. Lindzey, Murali’s basis for the slice, https://yuvalfilmus.cs.
+     technion.ac.il/Manuscripts/Murali.pdf, 2020, accessed: 27 Oct 2024.
+[57] Y. Filmus & A. Vinciguerra, On the restriction threshold for Boolean functions
+     on the slice, Unpublished Note, 2023.
+[58] P. Frankl & R. M. Wilson, The Erdős-Ko-Rado theorem for vector spaces, J.
+     Combin. Theory Ser. A 43(2) (1986) (228–236).
+
+
+                                           23
+[59] E. Friedgut, On the measure of intersecting families, uniqueness and stability,
+     Combinatorica 28(5) (2008) 503–508.
+[60] E. Friedgut, G. Kalai & A. Naor, Boolean functions whose Fourier transform is
+     concentrated on the first two levels, Adv. Appl. Math. 29(3) (2002) 427–437.
+[61] A. L. Gavrilyuk & S. V. Goryainov, On perfect 2-colorings of Johnson graphs
+     J(v, 3), J. Combin. Des. 21(6) (2013) 232–252.
+[62] A. Gavrilyuk, I. Matkin & T. Penttila, Derivation of Cameron–Liebler line
+     classes, Des. Codes Cryptogr. 86(1) (2018) 231–236.
+[63] A. L. Gavrilyuk & I. Matkin, Cameron-Liebler line classes in PG(3, 5), J. Combin.
+     Des. 26(12) (2018) 563–580.
+[64] A. Gavrilyuk & K. Metsch, A modular equality for Cameron-Liebler line classes,
+     J. Comb. Theory A 127 (2014) 224–242.
+[65] A. L. Gavrilyuk & I. Yu. Mogilnykh, Cameron-Liebler line classes in PG(n, 4),
+     Des. Codes Cryptogr. 73(3) (2014) 969–982.
+[66] A. Gavrilyuk & V. A. Zinoviev, Completely Regular Codes in the Johnson Graph,
+     In: Completely Regular Codes in Distance Regular Graphs, CRC Press, 2025.
+[67] C. Godsil & K. Meagher, Erdős-Ko-Rado Theorems: Algebraic Approaches, Cam-
+     bridge studies in advances mathematics, Cambridge University Press, 2016.
+[68] K. Golubev, Graphical designs and extremal combinatorics, Linear Algebra Appl.
+     604 (2020) 490–506.
+[69] P. Govaerts & T. Penttila, Cameron-Liebler line classes in PG(3, 4), Bull. Belg.
+     Math. Soc. Simon Stevin 12(5) (2005) 793–804.
+[70] R. Graham, K. Leeb & B. Rothschild, Ramsey’s theorem for a class of categories,
+     Adv. Math. 8 (1972) 417–433.
+[71] J. Guo, Cameron–Liebler sets in bilinear forms graphs, Des. Codes Cryptogr. 89
+     (2021) 1159–1180.
+[72] W. H. Haemers, Interlacing eigenvalues and graphs, Linear Algebra Appl. 226–
+     228 (1995) 593–616.
+[73] F. Ihringer, The classification of Boolean degree functions in high-dimensional
+     finite vector spaces, Proc. Amer. Math. Soc. 152(12) (2024) 5355–5365.
+[74] F. Ihringer, The Chromatic Number of the q-Kneser Graph for Large q, Elec-
+     tron. J. Combin. 26(1) (2019) P1.50.
+[75] F. Ihringer, Remarks on the Erdős Matching Conjecture for vector spaces, Eu-
+     rop. J. Combinatorics 94 (2021) 103306.
+[76] T. Ito, Designs in a coset geometry: Delsarte theory revisited, Europ. J. Combi-
+     natorics 25(2) (2004) 229–238.
+[77] W. M. Kantor, On Incidence Matrices of Finite Projective and Affine Spaces,
+     Math. Z. 124 (1972) 315–318.
+[78] N. Keller & O. Klein, A structure theorem for almost low-degree functions on the
+     slice, Israel J. Math. 240 (2020) 179–221.
+[79] S. Khot, D. Minzer & M. Safra, Pseudorandom sets in Grassmann graph have
+     near-perfect expansion, Ann. of Math. (2) 198 (2023) 1–92.
+[80] M. Kiermaier, J. Mannaert & A. Wassermann, The degree of functions in the
+     Johnson and q-Johnson schemes, arXiv:2405.07572v1 [math.CO] (2024).
+[81] G. Kindler & S. Safra, Noise-resistant Boolean functions are juntas, Manuscript,
+     2002
+
+
+                                         24
+[82] T. Kaufman & D. Minzer, Improved Optimal Testing Results from Global Hyper-
+     contractivity, arXiv:2202.08688v1 [cs.CC] (2022)
+[83] D. S. Krotov & A. A. Valyuzhenich, On degree-3 and (n − 4)-correlation-immune
+     perfect colorings of n-cubes, Discrete Math. 347 (2024) 114138.
+[84] L. Lovász, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory
+     25(1) (1979) 1–7.
+[85] W. J. Martin, Completely Regular Designs of Strength One, J. Algebraic Combin.
+     3(2) (1994) 177–185.
+[86] I. Matkin, Cameron-Liebler line classes in P G(n, 5), Trudy Inst. Mat. i Mekh.
+     UrO RAN 24(2) (2018) 158–172.
+[87] K. Metsch, The non-existence of Cameron-Liebler line classes with parameter
+     2 < x ≤ q, Bull. Lond. Math. Soc 6 (2010) 991–996.
+[88] K. Metsch, An improved bound on the existence of Cameron-Liebler line classes,
+     J. Comb. Theory A 121 (2014) 89–93.
+[89] K. Metsch, A gap result for Cameron-Liebler k-classes, Discrete Math. 340(6)
+     (2017) 1311–1318.
+[90] A. D. Meyerowitz, Cycle-balanced partitions in distance-regular graphs, J. Combin.
+     Inform. System Sci. 17(1–2) (1992) 39–42.
+[91] D. Minzer & K. Zheng, Optimal Testing of Generalized Reed-Muller Codes in
+     Fewer Queries, arXiv:2304.05598v1 [cs.CC] (2023).
+[92] N. Nisan & M. Szegedy, On the degree of Boolean functions as real polynomials,
+     Comput. Complexity 4(4) (1994) 301–313.
+[93] R. O’Donnell, Analysis of Boolean Functions, Cambridge University Press, 2014.
+[94] M. Rodgers, On Some New Examples of Cameron–Liebler Line Classes, PhD
+     thesis, University of Colorado, Denver (2012).
+[95] M. Rodgers, L. Storme & A. Vansweevelt, Cameron-Liebler k-classes in PG(2k +
+     1, q), Combinatorica 38(3) (2018) 739–757.
+[96] C. Roos, On antidesigns and designs in association schemes, Delft Progress Re-
+     port 7(2) (1982) 98–109.
+[97] M. K. Srinivasan, Symmetric chains, Gelfand–Tsetlin chains, and the Terwilliger
+     algebra of the binary Hamming scheme, J. Algebraic Combin. 34 (2011) 301–322.
+[98] S. Steinerberger, Generalized designs on graphs: Sampling, spectra, symmetries,
+     J. Graph Theory 93(2) (2020) 253–267.
+[99] M. Tallini Scafati, Calotte di tipo (m, n) in uno spazio di Galois Sr,q , Atti Accad.
+     Peloritana Pericolanti Cl. Sci. Fis. Mat. Natur., Rendiconti, Serie 8 (53)(1–2)
+     (1972) 71–81.
+[100] M. Tallini Scafati, Sui k—insiemi di uno spazio di Galois Sr,q a due soli caratteri
+     nella dimensione d, Atti Accad. Peloritana Pericolanti Cl. Sci. Fis. Mat. Natur.,
+     Rendiconti, Serie 8 60(6) (1976) 782–788.
+[101] H. Tanaka & N. Tokushige, Extremal problems for intersecting families of sub-
+     spaces with a measure, arXiv:2404.17385v1 [math.CO] (2024).
+[102] Y. Tarannikov, On resilient Boolean functions with maximal possible nonlinear-
+     ity, Proc. of Indocrypt’2000, Lecture Notes in Computer Science 1977 (2000),
+     19–30.
+[103] Y. V. Tarannikov & D. P. Kirienko, Spectral Analysis of High Order Correlation
+     Immune Function, Proc. of international school-seminar “Synthesis and complex-
+     ity of controlling systems”, Moscow, 2001.
+
+
+                                           25
+[104] Y. Tarannikov, P. Korolev & A. Botev, Autocorrelation Coefficients and Corre-
+     lation Immunity of Boolean Functions, Advances in Cryptology — ASIACRYPT
+     2001, Lecture Notes in Computer Science, vol 2248. Springer, Berlin, Heidelberg.
+[105] D. E. Taylor, The Geometry of the Classical Groups, Heldermann, Berlin, 1992.
+[106] A. Valyuzhenich, An upper bound on the number of relevant variables for Boolean
+     functions on the Hamming graph, arXiv:2404.10418v1 [math.CO] (2024).
+[107] F. Vanhove, Incidence geometry from an algebraic graph theory point of view,
+     PhD thesis, University of Ghent, 2011.
+[108] K. Vorob’ev, Equitable 2-partitions of Johnson graphs with the second eigenvalue,
+     https://arxiv.org/pdf/2003.10956 [math.CO] (2020).
+[109] J. Wellens, Relationships between the number of inputs and other complexity
+     measures of Boolean functions, Discrete Anal. 19 (2022).
+[110] Y. Zhu, Optimal and extremal graphical designs on regular graphs associated with
+     classical parameters, Des. Codes Cryptogr. 91(8) (2023) 2737–2754.
+[111] A. Zverev, On the Structure of the Spectrum Support of Boolean Functions,
+     Boolean Functions, In: Cryptology and Information Security, NATO Sci. Peace
+     Secur. Ser. D Inf. Commun. Secur., Volume 18, 2008.
+
+
+
+
+                                          26
+

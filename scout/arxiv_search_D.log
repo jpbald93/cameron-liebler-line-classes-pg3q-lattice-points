@@ -1,0 +1,36 @@
+== all:"Cameron-Liebler" AND all:"lattice" -> 2
+   2312.03975v3 2023 The classification of Boolean degree $1$ functions in high-dimensional finite vector spaces
+   2405.07572v2 2024 The degree of functions in the Johnson and q-Johnson schemes
+== all:"Cameron-Liebler" AND all:"Smith normal form" -> 0
+== all:"Cameron-Liebler" AND all:"closest vector" -> 0
+== all:"Cameron-Liebler" AND all:"Fincke-Pohst" -> 0
+== all:"incidence matrix" AND all:"Smith normal form" AND all:"projective" -> 1
+   1707.07414v5 2017 Eigenvariety of Nonnegative Symmetric Weakly Irreducible Tensors Associated with Spectral Radius and Its Application to Hypergraphs
+== all:"invariant factors" AND all:"incidence matrices" -> 1
+   0312506v1 2003 The invariant factors of the incidence matrices of points and subspaces in PG(n,q) and AG(n,q)
+== all:"Cameron-Liebler" AND all:"PG(3," -> 12
+   1807.09118v1 2018 Cameron-Liebler line classes of ${\rm PG}(3,q)$ admitting ${\rm PGL}(2,q)$
+   2002.02700v2 2020 Cameron-Liebler line classes in AG(3,q)
+   1712.06176v2 2017 Cameron-Liebler sets of generators in finite classical polar spaces
+   2006.16352v1 2020 Cameron-Liebler line classes
+   1609.03774v2 2016 Derivation of Cameron-Liebler line classes
+   2006.14206v1 2020 Cameron-Liebler Line Classes with parameter $x=\frac{(q+1)^2}{3}$
+   1803.10442v1 2018 Cameron-Liebler line classes in ${\rm PG}(3,5)$
+   1707.01878v1 2017 New Cameron-Liebler line classes with parameter $\frac{q^2+1}{2}$
+   1205.2351v2 2012 A note on Cameron - Liebler line classes in PG(n,4)
+   1409.5634v1 2014 A new family of tight sets in $\mathcal{Q}^{+}(5,q)$
+   1911.04130v1 2019 On tight sets of hyperbolic quadrics
+   2405.07572v2 2024 The degree of functions in the Johnson and q-Johnson schemes
+== all:"Cameron-Liebler" AND all:"congruence" -> 0
+== all:"Cameron-Liebler" AND all:"enumeration" -> 0
+== all:"Smith group" AND all:"incidence" -> 1
+   2310.09227v2 2023 Integer diagonal forms for subset intersection relations
+== all:"cokernel" AND all:"incidence matrix" AND all:"projective" -> 0
+== all:"Reed-Muller" AND all:"line code" -> 0
+== all:"lattice enumeration" AND all:"0/1" -> 1
+   9306028v1 1993 Universal Properties of Self-Avoiding Walks from Two-Dimensional Field Theory
+== all:"Gaussian heuristic" AND all:"lattice points" -> 0
+== all:"Cameron-Liebler" AND all:"integer programming" -> 0
+== all:"Cameron-Liebler" AND all:"class" AND all:"smallest" -> 1
+   2003.12429v2 2020 Cameron-Liebler $k$-sets in $\text{AG}(n,q)$
+== all:"m-ovoids" AND all:"lattice" -> 0

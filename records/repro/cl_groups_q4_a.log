@@ -1,0 +1,12 @@
+PG(3,4): |PGL| = 987033600, |PGammaL| = 1974067200; primes [17, 7, 5]
+order 17, 0 fixed points, 0 fixed lines: 5 point orbits, 21 line orbits, lattice rank 4, parameters are multiples of 17; setup 0 s
+   complete with no class: x in []; 0 s
+order 7, 1 fixed points, 0 fixed lines: 13 point orbits, 51 line orbits, lattice rank 12, parameters are multiples of 1; setup 0 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8]; 0 s
+order 5, 0 fixed points, 2 fixed lines: 17 point orbits, 73 line orbits, lattice rank 16, parameters are multiples of 1; setup 0 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8]; 0 s
+order 5, 0 fixed points, 17 fixed lines: 17 point orbits, 85 line orbits, lattice rank 16, parameters are multiples of 1; setup 0 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8]; 0 s
+order 5, 5 fixed points, 2 fixed lines: 21 point orbits, 73 line orbits, lattice rank 20, parameters are multiples of 1; setup 0 s
+   x=7: 60 invariant classes, 1 up to PGammaL: stabiliser 2160
+   complete with no class: x in [3, 4, 5, 6, 8]; 0 s

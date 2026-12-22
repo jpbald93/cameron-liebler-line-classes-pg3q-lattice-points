@@ -1,0 +1,8 @@
+PG(3,5): |PGL| = 29016000000, |PGammaL| = 29016000000; primes [31, 13]
+order 31, 1 fixed points, 0 fixed lines: 6 point orbits, 26 line orbits, lattice rank 5, parameters are multiples of 1; setup 0 s
+   x=12: 4 invariant classes, 1 up to PGammaL: stabiliser 93
+   x=13: 8 invariant classes, 2 up to PGammaL: stabiliser 93 (not self-dual); stabiliser 93 (not self-dual)
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11]; 0 s
+order 13, 0 fixed points, 0 fixed lines: 12 point orbits, 62 line orbits, lattice rank 11, parameters are multiples of 13; setup 0 s
+   x=13: 24 invariant classes, 2 up to PGammaL: stabiliser 15600 (not self-dual); stabiliser 15600 (not self-dual)
+   complete with no class: x in []; 1 s

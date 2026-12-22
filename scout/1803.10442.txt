@@ -1,0 +1,1016 @@
+                                                                Cameron-Liebler line classes in PG(3, 5)
+
+                                                                           Alexander L. Gavrilyuk
+arXiv:1803.10442v1 [math.CO] 28 Mar 2018
+
+
+
+
+                                                      Center for Math Research and Education, Pusan National University,
+                                                 2, Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan, 46241, Republic of Korea
+                                                                                        and
+                                                               Krasovskii Institute of Mathematics and Mechanics,
+                                                               Kovalevskaya str., 16, Ekaterinburg 620990, Russia
+                                                                    e-mail: alexander.gavriliouk@gmail.com
+
+                                                                                      Ilia Matkin
+                                                                Faculty of Mathematics, Chelyabinsk State University,
+                                                                  Kashirinykh str., 129, Chelyabinsk 454001, Russia
+                                                                            e-mail: ilya.matkin@gmail.com
+
+
+                                                                                       March 29, 2018
+
+
+                                                                                           Abstract
+
+                                                    We complete a classification of Cameron-Liebler line classes in PG(3, 5), and show in a
+                                                 uniform way all non-existence results for those in PG(3, q), q ≤ 5.
+
+
+
+                                           1    Introduction
+
+                                           Let PG(n, q) denote the n-dimensional projective space over the finite field Fq with q elements. Let
+                                           A be the point-line incidence matrix of PG(n, q), i.e., the rows of A are indexed by the set of points
+                                           of PG(n, q), its columns are indexed by the set of lines, and (A)p,ℓ = 1 if p ∈ ℓ, and (A)p,ℓ = 0
+                                           otherwise. We consider A as a matrix over Q, and let R(A) denote the row space of A.
+
+                                           A set L of lines of PG(n, q) is called a Cameron-Liebler line class [8], [22] if its characteristic vector
+                                           χL satisfies χL ∈ R(A). In their study [4] of collineation groups of PG(n, q), n ≥ 3, that have
+                                           equally many orbits on lines and on points, Cameron and Liebler showed that the characteristic
+                                           vector of a line orbit of such a group should enjoy this property.
+
+                                           One can see that an empty set of lines, the set Line(H) of all lines in a hyperplane H or, dually,
+                                           the set Star(P ) of all lines through a point P , and Star(P ) ∪ Line(H) provided that P ∈ / H are
+                                           examples of Cameron-Liebler line classes. We call these examples trivial. It was conjectured in [4]
+                                           (cf. [8, Section 6]) that, up to their complements, these are the only Cameron-Liebler line classes.
+
+                                                                                               1
+The conjecture turned out to be wrong in PG(3, q): the first counter example was constructed
+by Drudge [9], and many more non-trivial line classes have been found during the last decade
+[2, 5, 6, 7, 11, 12, 14, 16, 25]. However, its validity in PG(n, q) with n > 3 remains an open
+question.
+
+Cameron-Liebler line classes enjoy a number of properties, which can be taken as their equivalent
+definitions (see [22, 8]). In this paper we will focus on PG(3, q) in which case a Cameron-Liebler
+line class L (with parameter x) can be defined as follows: there exists a non-negative integer x such
+that every spread S of PG(3, q) shares precisely x lines with L, i.e., |S ∩ L| = x. It immediately
+follows from this definition that the complementary set L of lines is a Cameron-Liebler line class
+                                                               2
+with parameter q 2 + 1 − x, so we may further assume x ≤ ⌊ q 2+1 ⌋. For the trivial examples listed
+above, their parameter x is: 0 for the empty set of lines, 1 for Line(H) or Star(P ), and 2 for
+Line(H) ∪ Star(P ), and these are the only line classes with parameter x ≤ 2.
+
+Despite the fact that the conjecture is wrong in PG(3, q), the study of Cameron-Liebler line classes
+in PG(3, q) is still of great interest. We observe that all known non-trivial examples have relatively
+large parameter x ≃ q 2 /2, although the best known lower bound for the parameter x of a non-trivial
+Cameron-Liebler line class is x & q 4/3 , see [20]. Secondly, for given q, one can try to verify the
+conjecture in PG(n, q) for all n > 3 provided that a complete list of Cameron-Liebler line classes in
+PG(3, q) is known, see [8, Section 6.2], [13] (see also [17, 26] for a higher dimensional generalization
+of Cameron-Liebler line classes).
+
+The complete lists of Cameron-Liebler line classes in PG(3, 3) and in PG(3, 4) were obtained in [8]
+and [13], respectively, see also Section 3.3. Up to their complements and a point-plane duality, the
+following non-trivial Cameron-Liebler line classes with parameter x are known to exist in PG(3, 5):
+
+
+   • G with x = 10 constructed in [12];
+   • R with x = 12 constructed in [25] (later generalised in [7], [16] to an infinite family with
+          2
+     x = q 2−1 for q ≡ 5 or 9 (mod 12));
+   • R+ with x = 13 (there exists a plane π0 that is disjoint with R, see [24], and R+ = R ∪
+     Line(π0 ));
+                                                                   2
+   • D with x = 13 (a member of an infinite family with x = q 2+1 constructed in [2]);
+                                                                       2
+   • P with x = 13 (a member of another infinite family with x = q 2+1 independently constructed
+     in [5] and in [11]).
+
+
+Our main result shows that this list is complete.
+
+
+Theorem 1.1 Up to a polarity of PG(3, 5) or taking the complementary set of lines, a non-trivial
+Cameron-Liebler line class in PG(3, 5) is projectively equivalent to one of the following: G, R, R+ ,
+D, P.
+
+
+This theorem can be used to show that all Cameron-Liebler line classes in PG(n, 5), n > 3, are
+trivial, see [18]. We were informed by John Bamberg (a private communication) that he found
+
+                                                    2
+all non-trivial Cameron-Liebler line classes in PG(3, 5) with a stabiliser divisible by an element of
+order 3, 5, 13, or 31. His result coincides with our list.
+
+Given a Cameron-Liebler line class L with parameter x in PG(3, q), one can construct three more
+line classes associated with L: the complementary set of lines L with parameter q 2 + 1 − x, the
+image Lρ of L under a point-plane duality ρ of PG(3, q) (a dual line class) with parameter x, and
+a dual line class to L with parameter q 2 + 1 − x. In what follows, we say that L is unique if any
+Cameron-Liebler line class L′ with parameter x in PG(3, q) is projectively equivalent to (at least)
+one of the line classes L, L, Lρ , Lρ .
+
+The paper is organised as follows. In Section 2, we recall the notion of patterns of lines with
+respect to a Cameron-Liebler line class, which was introduced in [13]. Roughly speaking, given a
+Cameron-Liebler line class L and a line ℓ of PG(3, q), the pattern of ℓ w.r.t. L shows how the lines
+of L interface with the set of plane pencils containing ℓ. The set of all possible patterns may give
+some insight about the structure of a putative line class L, sometimes enough to show its existence
+and uniqueness, or its non-existence, see [7, 11, 13, 12]. Unfortunately, the number of admissible
+patterns quickly grows as q increases, which makes their further “ad-hoc” combinatorial analysis
+very complicated. In Section 3, we show that such an analysis can be reduced to solving a system
+of Diophantine equations, and demonstrate how it works for q ∈ {3, 4, 5} (thereby we prove in a
+uniform way all previously known non-existence results for Cameron-Liebler line classes in PG(3, q)
+with q ≤ 5). In Section 4, we apply this approach to determine all non-trivial Cameron-Liebler
+line classes in PG(3, 5), which shows our main result. In Section 5, we report some computational
+results for q ≥ 7 and discuss further problems.
+
+
+
+2      Patterns and the modular equality
+
+We first recall some basic properties of Cameron-Liebler line classes.
+
+
+Result 2.1 ([4, 22]) Let L be a Cameron-Liebler line class with parameter x in PG(3, q).
+
+
+ (a) |L| = x(q 2 + q + 1).
+
+ (b) For every line ℓ of PG(3, q), the number of lines of L incident to ℓ equals x(q + 1) + (q 2 −
+     1)χL (ℓ).
+
+    (c) For any pair of skew lines ℓ, ℓ′ of PG(3, q), the number of lines of L incident to both ℓ and ℓ′
+        equals x + q(χL (ℓ) + χL (ℓ′ )).
+
+
+Suppose that PG(3, q) contains a Cameron-Liebler line class L with parameter x. Pick a line ℓ of
+PG(3, q). Let π1 , . . . , πq+1 be the q + 1 planes containing ℓ, and P1 , . . . , Pq+1 be the q + 1 points
+on ℓ. We define a square matrix T (ℓ) = (tij ) of size q + 1 with integer entries given by
+
+                       tij := |((Line(Pi ) ∩ Star(πj )) \ {ℓ}) ∩ L|, 1 ≤ i, j ≤ q + 1.
+
+
+                                                     3
+The set consisting of the matrix T , and every matrix obtained from this one by a permutation of
+the rows and a permutation of the columns is called the pattern of ℓ with respect to L. (Note that
+the transpose of T corresponds to the pattern of a line with respect to the image of L under a
+point-plane duality of PG(3, q).) We represent a pattern by one of its matrices. By slight abuse of
+notation we also call each matrix of this set the pattern of ℓ. This concept was introduced in [13]
+where the following result was shown.
+
+
+Result 2.2 ([13]) Let L be a Cameron-Liebler line class with parameter x in PG(3, q). Let ℓ be a
+line of PG(3, q), and T = (tij ) its pattern with respect to L.
+
+ (a) For all k, l ∈ {1, . . . , q + 1}
+                           q+1           q+1           
+                           X             X                  x + (q + 1)tkl      if ℓ ∈
+                                                                                     /L
+                                 til +         tkj =
+                                                       x + (q + 1)(tkl + 1) − 2 if ℓ ∈ L.
+                           i=1           j=1
+
+ (b) tkl + trs = tks + trl for all k, l, r, s ∈ {1, . . . , q + 1}.
+  (c)
+                             q+1             
+                             X                             x(q + x)              if ℓ ∈
+                                                                                      /L
+                                    t2ij =
+                                               q 3 + q 2 + (x − 1)2 + q(x − 1)   if ℓ ∈ L.
+                            i,j=1
+
+
+
+It is known, see [14, Lemma 4.4], that a Cameron-Liebler line class L with parameter x in PG(3, q)
+has the following property. If P is a point and π a plane of PG(3, q) with P ∈ π, then the number
+of lines of L through P plus the number of lines of L in π is congruent to x modulo q + 1 (cf. Result
+2.2(a)). Thus, if n is the number of lines of L in some plane, then every plane has congruent to
+n modulo q + 1 lines of L, and the number of lines of L through any point is congruent to x − n
+modulo q + 1. The following result determines all admissible values for n, and it provides a strong
+necessary existence criterion for Cameron-Liebler line classes in PG(3, q).
+
+
+Result 2.3 ([12]) Suppose L is a Cameron-Liebler line class with parameter x in PG(3, q). Then,
+for every plane and every point of PG(3, q), one has
+                                  
+                                   x
+                                     + n(n − x) ≡ 0 mod q + 1                               (1)
+                                   2
+where n is the number of lines of L in the plane respectively through the point.
+
+Thus, if PG(3, q) has a Cameron-Liebler line class with parameter x, then Eq. (1) has a solution
+for n in the set {0, 1, . . . , q}.
+
+                                                                                                             2
+Result 2.3 rules out roughly at least one half of all possible values of x from the set {0, 1, 2, . . . , ⌊ q 2+1 ⌋}
+(see [12, Section 3]). However, it gives only a necessary but not sufficient criterion for the existence
+of Cameron-Liebler line classes: for example, in PG(3, 5), for x ∈ {4, 5, 6, 8, 9, 10, 12, 13}, Eq. (1)
+has a solution in n, however, line classes with parameter x ∈ {4, 5, 6, 8, 9} do not exist, [12]. The
+proof of their non-existence, which was given in [12], required some ad-hoc combinatorial analysis
+of admissible patterns. In the next section, we show that this result can be obtained within a more
+general approach.
+
+                                                             4
+3     Counting patterns
+
+Suppose that PG(3, q) contains a Cameron-Liebler line class L with parameter x. From the solutions
+of Eq. (1) for n, one can determine all admissible patterns (see Section 3.1), i.e., those square
+matrices of size q + 1 which satisfy (a)-(c) of Result 2.2. Which of them can really appear as the
+patterns of lines with respect to L? How many lines of PG(3, q) may have a given pattern with
+respect to L? It turns out that non-equivalent Cameron-Liebler line classes of PG(3, q) with the
+same parameter x (for example, D, R+ , P described in the introduction) may have different sets
+of patterns, and thus these questions cannot be answered without knowing the structure of L.
+
+On the other hand, it is clear that the set of patterns w.r.t. L being a subset of the set of all
+admissible patterns should satisfy certain compatibility properties. In this section, we derive some
+necessary properties, which can be expressed as a system of Diophantine equations (see Section 3.2).
+Any (non-negative integer) solution of this system describes a possible structure of L (with regards
+to the questions above). Conversely, if the system has no solution, this yields the non-existence of
+Cameron-Liebler line classes with parameter x in PG(3, q). In particular, this shows in a uniform
+way all non-existence results for Cameron-Liebler line classes in PG(3, q) for q ≤ 5 (see Section
+3.3). Unfortunately, the existence of a non-negative integer solution does not necessarily imply the
+existence of L, so further analysis may be needed (see Section 4.1).
+
+
+3.1   Generating weights and patterns
+
+For a line ℓ of PG(3, q), each row (column) sum s of the pattern of ℓ with respect to L is the
+number of lines of L \ {ℓ} through a point (in a plane, respectively) which are incident to ℓ. Then,
+by Result 2.3, the number n := s + χL (ℓ) is a solution of Eq. (1). We call n the weight of a point
+(plane, respectively). For definiteness, suppose that s is the row sum. Then we define:
+
+                     N := {w ∈ {0, 1, . . . , q 2 + q + 1} | w ≡ n mod q + 1},
+                    M := {w ∈ {0, 1, . . . , q 2 + q + 1} | w ≡ x − n     mod q + 1}.
+
+
+By Result 2.3 and the preceding discussion, N and M consist of all admissible weights of points
+and planes with respect to L. (We note that Eq. (1) may admit other solutions, not congruent to
+n or x − n modulo q + 1, i.e., there may exist several sets of admissible weights.) For a weight w,
+denote by nw (by mw ) the number of points (planes, respectively) of weight w.
+
+
+Lemma 3.1 The following holds:
+                           X                   X
+                                        nu =         mw = q 3 + q 2 + q + 1,                     (2)
+                                  u∈N          w∈M
+                             X              X
+                                   unu =         wmw = x(q 2 + q + 1)(q + 1),                    (3)
+                             u∈N           w∈M
+              X                    X
+                   u(u − 1)nu =          w(w − 1)mw = x(q 2 + q + 1)((q + 1)x + q 2 − 1).        (4)
+             u∈N                   w∈M
+
+
+                                                        5
+Proof: Eq. (2) is straightforward (its right-hand side equals the number of points/planes). Recall
+that, by Result 2.1(a), |L| = x(q 2 + q + 1) holds. Every line lies in q + 1 planes and consists of
+q + 1 points, which gives Eq. (3). For Eq. (4), we count the number of pairs of intersecting lines
+of L: by Result 2.1(b), each line of L intersects (q + 1)x + q 2 − 1 other lines of L, while every two
+distinct lines in a plane (on a point) have a point in common.
+
+Observe that, by Result 2.2(b), each pattern is determined by any of its row-column pairs. Let
+T1 , . . . , Tk1 be all admissible patterns for lines of L, and Tk1 +1 , . . . , Tk1 +k0 all admissible patterns
+for lines of L. Let I1 := {1, 2 . . . , k1 } and I0 := {k1 + 1, . . . , k1 + k0 } denote the corresponding sets
+of indices of patterns, and set I := I0 ∪ I1 .
+
+
+3.2    A system of equations
+
+For a pattern Ti , i ∈ I, denote by ci,w (by ri,w ) the numbers of its columns (its rows, resp.) summing
+to w − χI1 (i). We now introduce our main unknowns: let zi , i ∈ I, denote the number of lines
+(from L if i ∈ I1 , or from L if i ∈ I0 ) having pattern Ti .
+
+
+Lemma 3.2 The following holds.
+
+                X                                         X
+                       zi = |L| = x(q 2 + q + 1),                zi = |L| = (q 2 + 1 − x)(q 2 + q + 1).         (5)
+                i∈I1                                      i∈I0
+
+For all w, w′ ∈ M with w 6= w′ and all u, u′ ∈ N with u 6= u′ :
+                    X                               X
+                        ci,w zi = (q 2 + q + 1)mw ,   ri,u zi = (q 2 + q + 1)nu ,                               (6)
+                         i∈I                                         i∈I
+                                       X                             X
+                                              ci,w zi = wmw ,               ri,u zi = wnu ,                     (7)
+                                       i∈I1                          i∈I1
+                X                                                    X
+                       ci,w (ci,w − 1)zi = mw (mw − 1),                     ri,u (ri,u − 1)zi = nu (nu − 1),    (8)
+                 i∈I                                                  i∈I
+                               X                                     X
+                                     ci,w ci,w′ zi = mw mw′ ,               ri,u ri,u′ zi = nu nu′ ,            (9)
+                               i∈I                                    i∈I
+                            w + u − x X                w+u−x X
+                        q+1−              ci,w ri,u zi =         cj,w rj,u zj .                                (10)
+                               q+1                        q+1
+                                                   i∈I1                                   j∈I0
+
+
+
+Proof: Eq. (5) is straightforward. Each of Eqs. (6)-(9) is obtained by double counting, and we
+prove only its left part, as the right one follows by a point-plane duality. For Eq. (6) (Eq. (7)) we
+count the number of pairs (ℓ, π) where ℓ is a line (a line of L, respectively) in a plane π of weight
+w. For Eq. (8) (Eq. (9)) we count the number of pairs of different planes of the same weight w (of
+different weights w, w′ , respectively).
+
+
+
+                                                                 6
+Finally, in order to obtain Eq. (10) we count the number of pairs of concurrent lines (ℓ1 , ℓ2 ) with
+ℓ1 ∈ L, ℓ2 ∈ L and ℓ1 , ℓ2 ∈ Star(P ) ∩ Line(π) where a plane π has weight w and a point P has
+weight u. By Result 2.2(a), such a pencil Star(P ) ∩ Line(π) contains precisely (w + u − x)/(q + 1)
+lines from L. The lemma is proved.
+
+
+3.3   Computational aspects and results
+
+In this section, we discuss solving the system of (Diophantine) equations (2)-(10) with respect to
+the unknowns mw for all w ∈ M , nu for all u ∈ N , and zi for all i ∈ I. Note that this system is
+not linear with respect to mw and nu . The system of equations (5)-(10)       is linear with respect to
+the |I| unknowns zi , and it consists of at most 2 + 4(|M | + |N |) + |M |    |N |
+                                                                                 
+                                                                       2    +  2    + |M ||N | equations,
+however, it appears to be hard to determine its rank (even calculating the precise values of |M |, |N |
+can be very tedious, see [12, Section 3]), as its coefficients depend on the structure of all patterns.
+
+We consider the following approach to solving Eqs. (2)-(10). First, we regard the system of Eqs.
+(5)-(10) as a system of linear equations with respect to the unknowns zi (so that its left-hand side
+consists of linear combinations of zi only), and apply the Gaussian elimination procedure to it, in
+which nu , mw are treated as indeterminates. It may happen that the row-reduced echelon form
+of the system contains zero equations in its left-hand side with a non-zero right-hand side, which
+is represented by polynomials in nu , mw of degree at most 2. Therefore, in order the system of
+Eqs. (5)-(10) to be consistent the polynomials in the right-hand side of the zero equations must be
+equated to 0. This may provide additional constraints on a solution of Eqs. (2)-(4). Using these
+additional constraints, with the aid of computer we find all solutions of Eqs. (2)-(4) (perhaps, one
+can use a more sophisticated approach, e.g., based on a Gröbner basis, however, for our examples
+considered below a brute force search was sufficient). Let us call such a solution of Eqs. (2)-(4)
+a feasible weight distribution of planes and points. Further, we substitute every feasible weight
+distribution back into the row-reduced echelon form of the system of Eqs. (5)-(10) and so obtain a
+system of linear Diophantine equations with respect to the unknowns zi , and finally solve it with
+the aid of the MIP solver Gurobi [15] (in general, its rank is less than the number of unknowns).
+
+We now summarize the results for non-trivial Cameron-Liebler line classes in PG(3, q) with q ≤ 5.
+In PG(3, 2), all line classes are trivial. In PG(3, 3), for x ∈ {3, 4}, Eq. (1) has no solution, and
+for x = 5 there exists a line class (the first counter example to the Cameron-Liebler conjecture
+found by Drudge [9]), which is the only non-trivial Cameron-Liebler line class in PG(3, 3). Let us
+consider this example in detail in order to illustrate the equations from Sections 3.1 and 3.2.
+
+For q = 3 and x = 5, Eq. (1) admits only two sets of (pairwise congruent modulo q + 1) solutions:
+
+                                   N = {2, 6, 10}, M = {3, 7, 11},
+
+which, by Result 2.2, give the following admissible patterns for lines of L:
+                                                                  
+                                     0   0 0   1            0 1    2 2
+                                  2 2 2 3      0 1 2 2
+                             T1 =          ,T =           ,
+                                   2 2 2 3 2      1 2 3 3
+                                     2   2 2   3            1 2    3 3
+
+
+
+                                                   7
+and for lines of L:
+                                    0      0   0        2         0       0    1   1
+                                                                                 
+                                   1      1   1        3      0        0    1   1
+                              T3 =                        ,T =                      .
+                                    1      1   1        3 4      1       1    2   2
+                                    1      1   1        3         2       2    3   3
+
+
+Further, the system of Eqs. (2)-(4):
+
+                      n2 + n6 + n10 = 40                                      m3 + m7 + m11 = 40,
+                2n2 + 6n6 + 10n10 = 260                                 3m3 + 7m7 + 11m11 = 260,
+              2n2 + 30n6 + 90n10 = 1820                             6m3 + 42m7 + 110m11 = 1820
+
+has a unique solution:
+
+              n2 = 10, n6 = 15, n10 = 15,                           m3 = 15, m7 = 15, m11 = 10.
+
+
+The system of Eqs. (5)-(10) consists of 33 equations, its row-reduced echelon form (with respect
+to the unknowns z1 , z2 , z3 , z4 ) contains 4 non-zero equations:
+
+                                                   z1           = 20,
+                                                    z2          = 45,
+                                                        z3 = 20,
+                                                          z4 = 45,
+
+and 18 zero equations with a non-zero right-hand side which have form:
+
+                                        0 = y + C or 0 = yy ′ + C,
+
+where y, y ′ ∈ {n2 , n6 , n10 } or y, y ′ ∈ {m3 , m7 , m11 }, and C is a number. Clearly, for this example,
+these zero equations are redundant, as the only feasible weight distribution is uniquely determined
+from Eqs. (2)-(4).
+
+We obtain that L consists of 20 lines with pattern T1 and 45 lines with pattern T2 , and its comple-
+mentary set L consists of 20 lines with pattern T3 and 45 lines with pattern T4 . One can see that
+the set P2 of points of weight 2 is a 10-cap (and thus it is an elliptic quadric, see [1, 21]), i.e., every
+                                                                          10
+                                                                             
+line of PG(3, 3) intersects P2 in at most two points, while the 45 = 2 lines with pattern T4 are
+the 2-secants to P2 . It is not difficult to further recover the structure of L as it is described in [9],
+and to prove its uniqueness.
+
+For PG(3, 4), Eq. (1) has no solution when x ∈ {3, 4, 8}. Further, we obtain:
+
+
+   • if x ∈ {5, 6}, then Eqs. (2)-(4) together with zero equations of the row-reduced echelon form
+     of Eqs. (5)-(10) have no solution in non-negative integers. Thus, no such Cameron-Liebler
+     line class exists.
+
+   • if x = 7, then N = M = {1, 6, 11, 16, 21}. We have 7 admissible patterns for lines of L,
+     and 4 for lines of L. The system of Eqs. (5)-(10) consists of 62 equations, while its row-
+     reduced echelon form consists of 49 equations and has rank 11 with respect to zi (so applying
+
+                                                            8
+     the Gaussian elimination procedure gives 49 − 11 = 38 zero equations with respect to zi ).
+     The system of Eqs. (2)-(4) together with these 38 equations gives a unique feasible weight
+     distribution, and the row-reduced echelon form of Eqs. (5)-(10) admits a unique solution for
+     zi . The corresponding Cameron-Liebler line class does exist, it was the first example in even
+     characteristic found by Govaerts and Penttila in [14], its uniqueness was shown in [13].
+
+
+For PG(3, 5), Eq. (1) has no solution when x ∈ {3, 7, 11}. Further, we obtain:
+
+
+   • if x = 4, then Eq. (1) has a solution in n, but there are no admissible patterns satisfying
+     Result 2.2(c). If x ∈ {5, 6, 8, 9}, then Eqs. (2)-(4) together with zero equations of the row-
+     reduced echelon form of Eqs. (5)-(10) have no solution in non-negative integers. Thus, no
+     such Cameron-Liebler line class exists.
+
+   • if x = 10, then N = {1, 7, 13, 19, 25, 31}, M = {3, 9, 15, 21, 27}. We have 10 admissible
+     patterns for lines of L, and 6 for lines of L. The system of Eqs. (5)-(10) consists of 76
+     equations, while its row-reduced echelon form consists of 62 equations and has rank 16 with
+     respect to zi (so applying the Gaussian elimination procedure gives 62−16 = 48 zero equations
+     with respect to zi ). The system of Eqs. (2)-(4) together with these 48 equations gives a
+     unique feasible weight distribution, and the row-reduced echelon form of Eqs. (5)-(10) admits
+     a unique solution for zi . The corresponding Cameron-Liebler line class G does exist, it was
+     constructed and shown to be unique in [12].
+
+   • if x = 12, then N = M = {0, 6, 12, 18, 24, 30}. We have 8 admissible patterns for lines of
+     L, and 8 for lines of L. The system of Eqs. (5)-(10) consists of 84 equations, while its
+     row-reduced echelon form consists of 69 equations and has rank 16 with respect to zi (so
+     applying the Gaussian elimination procedure gives 69 − 16 = 53 zero equations with respect
+     to zi ). The system of Eqs. (2)-(4) together with these 53 equations gives a unique feasible
+     weight distribution, and the row-reduced echelon form of Eqs. (5)-(10) admits a unique
+     solution for zi . As we mentioned in the introduction, the Cameron-Liebler line class R, which
+     was constructed in [25] and generalised to an infinite family in [7] and [16], has parameter
+     x = 12, however, its uniqueness was not known. In Section 4.2, we analyse the solution of
+     Eqs. (2)-(10) and prove that R is the only Cameron-Liebler line class with parameter 12 in
+     PG(3, 5).
+
+   • if x = 13, then we have the following two cases: N = {0, 6, 12, 18, 24, 30}, M = {1, 7, 13, 19, 25, 31}
+     or N = {3, 9, 15, 21, 27}, M = {4, 10, 16, 22, 28}. In each of them, there are 10 admissible
+     patterns for lines of L, and 10 for lines of L.
+     In the first case, the system of Eqs. (5)-(10) consists of 84 equations, while its row-reduced
+     echelon form consists of 69 equations and has rank 20 with respect to zi (so applying the
+     Gaussian elimination procedure gives 69 − 20 = 49 zero equations with respect to zi ). The
+     system of Eqs. (2)-(4) together with these 49 equations gives 3 feasible weight distributions.
+     Substituting each of them into the row-reduced echelon form of Eqs. (5)-(10), we obtain a
+     unique solution for zi , thus, in total the three solutions of Eqs. (2)-(10). These solutions will
+     be analysed in Section 4.1. We note that one of them corresponds to the Cameron-Liebler
+     line class R+ .
+     In the second case, the system of Eqs. (5)-(10) consists of 71 equations, while its row-reduced
+     echelon form consists of 57 equations and has rank 20 with respect to zi (so applying the
+
+                                                   9
+      Gaussian elimination procedure gives 57 − 20 = 37 zero equations with respect to zi ). The
+      system of Eqs. (2)-(4) together with these 37 equations gives 2 feasible weight distributions,
+      and, for both of them, the row-reduced echelon form of Eqs. (5)-(10) admits a unique solution
+      for zi . These solutions correspond to the Cameron-Liebler line classes P and D, see Section
+      4.3.
+
+
+
+4     Cameron-Liebler line classes in PG(3, 5)
+
+In this section, we prove our main result, Theorem 1.1. Let L be a non-trivial Cameron-Liebler line
+class with parameter x in PG(3, 5). It follows from Section 3.3 that x ∈ {10, 12, 13}, and if x = 10,
+then L or its dual line class is projectively equivalent to G. If x = 13, then Eqs. (2)-(10) admit
+5 solutions, which can be divided into the two groups according to the sets of possible weights:
+N = {0, 6, 12, 18, 24, 30}, M = {1, 7, 13, 19, 25, 31} (three solutions) or N = {3, 9, 15, 21, 27}, M =
+{4, 10, 16, 22, 28} (two solutions). In Section 4.1, we rule out two solutions from the first group,
+and observe that the only solution, which is left, corresponds to a Cameron-Liebler line class that
+can be seen as a disjoint union of lines of a Cameron-Liebler line class L′ with parameter x = 12
+and the lines of some plane disjoint from L′ . Thus, the question in this case reduces to x = 12, and
+by analysing the solution of Eqs. (2)-(10) for x = 12, we show in Section 4.2 that L′ is projectively
+equivalent to R, and hence L is projectively equivalent to R+ . In Section 4.3, we show that the
+two solutions of the second group correspond to the Cameron-Liebler line classes D and P only.
+
+
+4.1   The first group of solutions in the case x = 13
+
+The patterns of lines, the feasible weight distributions and the solutions of Eqs. (5)-(10) corre-
+sponding to the case N = {0, 6, 12, 18, 24, 30}, M = {1, 7, 13, 19, 25, 31} are given in Tables 2, 3, 4,
+5, respectively. (Tables 2-12 are given in the appendix). We will refer to them as the solutions #1,
+#2, and #3 of the first group.
+
+
+Lemma 4.1 There are no Cameron-Liebler line classes corresponding to the solutions #1 or #2.
+
+
+Proof: On the contrary, suppose that a Cameron-Liebler line class L with parameter x = 13 in
+PG(3, 5) corresponds to the solution #1 or #2. It follows from Table 4 that there exists a point
+P with |Star(P ) ∩ L| = 12. Consider the quotient geometry PG(3, 5)/P on the point P , i.e., a
+projective plane π ∼= PG(2, 5) whose points are the lines on P and whose lines are the planes on
+P . The set Star(P ) ∩ L corresponds to a set B of 12 points of π such that, for any point p ∈ π, the
+row ip := (|ℓ ∩ (B \ {p})| : ℓ ∈ Star(p)) is permutation-equivalent to one of the following:
+               t2 = (1 1 2 2 2 3) , t3 = (0 1 1 3 3 3) , t4 = (0 1 2 2 3 3) ,
+                         t5 = (0 2 2 2 2 3) , t6 = (1 1 1 2 3 3) ,
+if p ∈ B, or
+           t10 = (1 1 1 2 3 4) , t11 = (1 1 1 3 3 3) , t13 = (1 1 2 2 2 4) ,
+
+                                                  10
+                            t14 = (1 1 2 2 3 3) , t16 = (2 2 2 2 2 2) ,
+if p ∈
+     / B (so that ti is the row of Ti that corresponds to a point of weight 12).
+
+Moreover, it follows from Table 5 that z5 = 1, and so we may assume that there exists a line ℓ⋆
+on P with pattern T5 , and hence there exists a unique point p⋆ ∈ B with ip⋆ = t5 . An exhaustive
+computer search shows that no such set B exists in PG(2, 5).
+
+Let L be a Cameron-Liebler line class with parameter x = 13 in PG(3, 5) that satisfies the solution
+#3. It follows from Table 4 that there exists a unique plane π0 with |Line(π0 ) ∩ L| = 31. Now,
+L′ := L \ Line(π0 ) is a Cameron-Liebler line class with parameter x = 12 in PG(3, 5), and we
+consider this line class in the next section.
+
+
+4.2    A Cameron-Liebler line class with parameter x = 12
+
+In the case x = 12, the sets of possible weights are N = M = {0, 6, 12, 18, 24, 30}, and there exists
+the only feasible weight distribution:
+
+                          n0 = 1, n6 = 31, n12 = 62, n18 = 31, n24 = 31, n30 = 0,
+and mw = nw for all w ∈ M . Further, the patterns of lines are given in Tables 6, 7, and the only
+solution of Eqs. (5)-(10) is given in Table 8, respectively.
+
+
+Lemma 4.2 L′ is projectively equivalent to R.
+
+
+Proof: In order to prove the uniqueness of R, we make use of the following observation, which is
+based on Result 2.1(c). For a fixed line ℓ⋆ of PG(3, q), suppose we are given the set L′1 of lines of
+L′ that intersect ℓ⋆ . Then one can uniquely determine the set L′ \ L′1 by evaluating, for every line
+ℓ skew to ℓ⋆ , the number of lines of L′1 that intersect both ℓ⋆ and ℓ. Thus, all Cameron-Liebler line
+classes with given parameter x in PG(3, q) can be found by applying this procedure to all possible
+sets L′1 that are compatible with the pattern of line ℓ⋆ .
+
+Let e1 , . . . , e4 denote the projective points of PG(3, 5) corresponding to the standard basis of F45 .
+For our purpose, we fix a line ℓ⋆ := he1 , e2 i and suppose that it has pattern T6 represented in
+Table 1, where, without loss of generality, π1 := he1 , e2 , e3 i, π2 := he1 , e2 , e4 i, π3 := he1 , e2 , e3 + e4 i.
+Our approach is as follows. First, we determine all possible planar sections of L′ . Note that L′ is
+formally self-dual in the sense that its dual line class has the same set of patterns and also satisfies
+the solution in Table 8. Further, one can consider all possible realizations of the planar sections in
+all planes on line ℓ⋆ , which thereby determine all candidates for L′1 . In order to reduce the amount
+of computations, we only consider planar sections in the planes π1 , π2 , and π3 (with two cases for
+the weight of π3 , which are marked in Table 1). For given planar sections in π1 , π2 , and π3 , we then
+consider the quotient geometries on the points of ℓ⋆ . Note that the planar sections in π1 , π2 , and
+π3 already determine all the lines of L′ on e1 . For e2 , these planar sections determine 3 + 4 + 5 = 12
+lines out of 18 lines of L′ on e2 , and we consider all planar sections of weight 18 corresponding to
+the quotient geometry on e2 that match these 12 lines. This gives all candidates for the lines of L′
+on e2 . The same procedure applies to all points of ℓ⋆ , which finally gives all candidates for L′1 .
+
+                                                         11
+Let us describe some details. An analysis similar to that of the proof of Lemma 4.1 shows that the
+planar sections of L′ are projectively equivalent to the following configurations of lines in PG(2, 5):
+
+
+   • weight 6: S6 := {h1 : 0 : 0i, h0 : 0 : 1i, h0 : 1 : 2i, h1 : 3 : 3i, h1 : 3 : 0i, h1 : 4 : 0i}.
+      In fact, an analysis similar to that of the proof of Lemma 4.1 gives two non-equivalent config-
+      urations of six lines in PG(2, 5). One of them, namely S6 , consists of three lines that should
+      have pattern T3 and three lines that should have pattern T4 , while the other one consists of
+      six lines that may have pattern T4 only. As there exist m6 = 31 planes of weight 6 with
+      respect to L′ , and two such planes cannot share a line of L′ , it follows that the union of
+      these 31 planes contains 31 · 6 = 186 lines of L′ , while z3 = z4 = 93. Therefore, the second
+      configuration cannot appear as a planar section with respect to L′ .
+                     (1)
+   • weight 12: S12 := {h1 : 0 : 0i, h0 : 1 : 2i, h1 : 4 : 3i, h0 : 1 : 1i, h1 : 4 : 4i, h0 : 0 : 1i, h1 : 3 : 3i,
+                                                                                    (2)
+     h0 : 1 : 0i, h1 : 4 : 0i, h1 : 0 : 3i, h1 : 2 : 0i, h1 : 2 : 1i}, or S12 := {h1 : 0 : 0i, h1 : 1 : 1i,
+     h1 : 2 : 0i, h1 : 2 : 2i, h1 : 3 : 0i, h1 : 3 : 4i, h1 : 0 : 3i, h1 : 0 : 1i, h1 : 3 : 2i, h1 : 1 : 4i, h1 : 4 : 1i,
+     h1 : 3 : 1i}. We note that if a planar section of weight 12 contains a line with pattern T4 , or
+                                                                        (2)       (1)
+     T5 , or T6 , then it must be projectively equivalent to S12 , as S12 does not contain a line with
+     any of these patterns.
+
+   • weight 18: S18 := {h1 : 0 : 0i, h1 : 3 : 1i, h1 : 4 : 0i, h1 : 3 : 3i, h1 : 0 : 2i, h0 : 0 : 1i, h0 : 1 : 1i,
+     h0 : 1 : 3i, h1 : 4 : 1i, h1 : 0 : 1i, h1 : 2 : 1i, h1 : 3 : 4i, h1 : 0 : 4i, h1 : 3 : 0i, h0 : 1 : 2i, h0 : 1 : 0i,
+     h1 : 1 : 3i, h1 : 1 : 2i}.
+
+   • weight 24: S24 is the complement to {h0 : 1 : 4i, h1 : 0 : 4i, h1 : 3 : 0i, h1 : 2 : 0i, h1 : 0 : 2i,
+     h1 : 0 : 1i, h1 : 3 : 1i}.
+      Similarly to the case of weight 6, there exist two admissible configurations of 24 lines in
+      PG(2, 5). One of them, namely S24 , contains only one line that should have pattern T10 ,
+      while the other one contains two lines that are supposed to have pattern T10 . The planes of
+      weight 24 cannot share a line with pattern T10 , and there exist m24 = 31 planes of weight
+      24 with respect to L′ and z10 = 31 lines with pattern T10 . Thus, every plane of weight 24
+      has only one line with pattern T10 , and the second configuration cannot appear as a planar
+      section with respect to L′ .
+
+                                     (2)
+Further, the set-stabiliser of S12 has the only orbit on lines that should have pattern T6 , so, in
+the plane π1 , we can consider an arbitrary configuration of 12 lines that is projectively equivalent
+      (2)
+to S12 and contains the line ℓ⋆ (as it is represented in Table 1). The set-stabiliser of S18 has the
+only orbit on lines that should have pattern T6 . In the plane π2 , we consider all configurations of
+18 lines that are projectively equivalent to S18 and contain the line ℓ⋆ as it is represented in Table
+1, and that are non-equivalent under the action of the point-wise stabiliser of ℓ⋆ in PG(2, 5). This
+gives 4 candidates for a planar section of L′ in π2 . In the plane π3 , we consider all configurations
+of 6 or 24 lines that are projectively equivalent to S6 or S24 , respectively, and contain the line ℓ⋆ as
+it is represented in Table 1. This gives 1200 candidates in the case of weight 6 and 400 candidates
+in the case of weight 24 for a planar section of L′ in π3 .
+
+For all these 1 × 4 × 1200 + 1 × 4 × 400 candidates for the planar sections in π1 , π2 , π3 , the procedure
+as described above was completed successfully in one case only and returned a line class L′ , which
+
+
+                                                          12
+                                   Table 1: Pattern T6 for line ℓ⋆
+                                         π1 π2      π3
+                                                   ւց
+                                    e1 1      2 3 0 0 0
+                                    e2 3      4 5 2 2 2
+                                          2   3 4 1 1 1
+                                          2   3 4 1 1 1
+                                          2   3 4 1 1 1
+                                          2   3 4 1 1 1
+
+
+is projectively equivalent to R. The procedure required a few minutes of CPU time on a single core
+of Intel Core i5-3360M 2.8 GHz processor.
+
+
+4.3   The second group of solutions in the case x = 13
+
+The patterns of lines, the feasible weight distributions and the solutions of Eqs. (5)-(10) corre-
+sponding to the case N = {3, 9, 15, 21, 27}, M = {4, 10, 16, 22, 28} are given in Tables 9, 10, 11, 12,
+respectively. We will refer to them as the solutions #1 and #2 of the second group.
+
+
+Lemma 4.3 D is the only Cameron-Liebler line class corresponding to the solution #2 of the
+second group.
+
+
+Proof: Let L be a Cameron-Liebler line class with parameter x = 13 in PG(3, 5) corresponding to
+the solution #2 of the second group. It follows from Tables 9, 10, 11 that the set O of points of
+weight 3 forms a 26-cap, i.e., an elliptic quadric in PG(3, 5) (see [1, 21]), while the 26
+                                                                                         2 = 325 lines
+with pattern T8 are the secant lines to O, and the 156 = 26 · (3 + 3) lines with pattern T7 or T1
+are the tangent lines to O, moreover, half of the tangents at each point of O belongs to L. By [8,
+Theorem 5.1, Theorem 5.9], L is projectively equivalent to the line class D, which was constructed
+by Bruen and Drudge in [2], [8, Section 5].
+
+
+Lemma 4.4 P is the only Cameron-Liebler line class corresponding to the solution #1 of the
+second group.
+
+
+Proof: Let L be a Cameron-Liebler line class with parameter x = 13 in PG(3, 5) corresponding
+to the solution #1 of the second group. It follows from Tables 9, 10, 11 that the set of planes of
+weight 4 plus the only plane π of weight 28 forms a dual 26-cap O′ , since every line of PG(3, 5)
+is contained in at most two planes from O′ . More precisely, the 300 lines with pattern T10 or T11
+and the 25 lines with pattern T3 are the secant lines to O′ , and the 156 lines with pattern T1 , T4 ,
+T7 or T12 are the tangent lines to O′ . Now the plane π has the following property: there exists a
+point P ∈ π such that Line(π) \ Star(P ) ⊂ L and (Star(P ) \ Line(π)) ∩ L = ∅. By [11, Lemma 1],
+the switched line class L⋆ := L ∪ (Star(P ) \ Line(π)) \ (Line(π) \ Star(P )) is a Cameron-Liebler line
+class with the same parameter x = 13. Moreover, PG(3, 5) contains precisely 26 planes of weight 3
+
+                                                  13
+with respect to L⋆ , and hence, by Lemma 4.3, L⋆ is projectively equivalent to a line class which is
+dual to D.
+
+Theorem 1.1 follows from Lemmas 4.1, 4.2, 4.3, 4.4 and [12, Theorem 5.1].
+
+
+
+5    Concluding remarks
+
+In this section, we present some results regarding Cameron-Liebler line classes with parameter x
+                                            2
+in PG(3, q) for x satisfying q + 1 ≤ x ≤ ⌊ q 2+1 ⌋ (see [19, 20]) and q ∈ {7, 8}.
+
+In PG(3, 7), Eq. (1) has a solution if x ∈ {8, 9, 10, 13, 16, 17, 18, 21, 24, 25}. For x ∈ {8, 9, 10, 13},
+there are no admissible patterns. For x ∈ {16, 17}, the system of Eqs. (2)-(10) has no solution in
+non-negative integers. For x = 18, the system of Eqs. (2)-(10) has only 5 solutions in non-negative
+integers (the search implemented with the aid of the MIP solver Gurobi required 16319 seconds
+of CPU time on a single core of Intel Core i5-3360M 2.8 GHz processor). We are not aware of
+the existence of Cameron-Liebler line classes with parameter 18 in PG(3, 7), and so these solutions
+represent the smallest open case. The solutions can be found in [10]. For x ∈ {21, 24, 25}, the
+system of Eqs. (2)-(10) has too many unknowns relative to its rank (138 vs. 45 for x = 21, 178 vs.
+58 for x = 24, 190 vs. 62 for x = 25).
+
+In PG(3, 8), Eq. (1) has a solution if x ∈ {9, 10, 11, 13, 16, 18, 19, 20, 22, 25, 27, 28, 29, 31}. For
+x ∈ {9, 10, 13, 16}, there are no admissible patterns. For x ∈ {11, 18, 19, 20}, the system of Eqs.
+(2)-(10) has no solution in non-negative integers (for x = 20 the search implemented with the aid
+of the MIP solver Gurobi required 175442 seconds of CPU time). For x ∈ {22, 25, 27, 28, 29, 31},
+the system of Eqs. (2)-(10) has too many unknowns relative to its rank.
+
+Finally, we would like to close our paper with the following open problem. In PG(3, 9), there
+may exist particularly interesting examples of Cameron-Liebler line classes related to the so-called
+(a, b)-sets of points in PG(n, q). We say that a set O of points in PG(n, q) such that neither O nor
+its complement is empty, a point or a hyperplane, is an (a, b)-set, 0 < a ≤ b < q + 1, if every line
+contains exactly a or b points of O. No examples of such sets O are known if n ≥ 3. It was shown
+by Tallini-Scafati, see [27, 3], that if O exists in PG(n, q), n ≥ 3, then q is odd and a square and
+                                  1         √
+                               a = (q + 1 − q(1 − ǫ)),
+                                  2
+                                  1         √
+                               b = (q + 1 + q(1 + ǫ)),
+                                  2
+                                  1     q n−1 − 1       √      p
+                             |O| = (1 +           (q + ǫ q) + δ q n−1 ),
+                                  2        q−1
+where ǫ = ±1, δ = ±1 (the complement to O corresponds to replacing ǫ by −ǫ and δ by −δ). Thus,
+the first (open) case where such a set O may exist is PG(3, 9) and (a, b) = (2, 5) (we take ǫ = −1).
+Further, in the case n = 3, it follows from [22, Lemma 8] that the set of lines that intersect O
+in the same number points is a Cameron-Liebler line class. In PG(3, 9), the corresponding line
+                                                2
+class should have parameter 32 (if δ = −1) or 9 2+1 = 41 (if δ = 1), and one can easily determine
+its patterns and the numbers of lines with given patterns. We are not aware of the existence of
+
+                                                   14
+such line classes, however, all their possible planar sections are the (2, 5)-sets in PG(2, 9), which
+were found in [23]. Thus, one can try to apply the approach from the proof of Lemma 4.2, which,
+however, would probably require too much computational effort.
+
+Acknowledgments. The research of A.L.G. was supported by BK21plus Center for Math Research
+and Education at PNU. I.M. was supported by the Russian Foundation for Basic Research (grant
+17-301-50004). Part of the work was done while I.M. was visiting the University of Science and
+Technology of China, he thanks Professor Jack Koolen for his hospitality.
+
+
+
+References
+
+ [1] A. Barlotti. Un’estensione del teorema di Segre-Kustaanheimo. Boll. Un. Mat. Ital., 10:96–98,
+     1955.
+
+ [2] A.A. Bruen, K. Drudge. The construction of Cameron-Liebler line classes in PG(3, q). Finite
+     Fields Appl., 5(1):35–45, 1999.
+
+ [3] R. Calderbank, W.M. Kantor. The geometry of two-weight codes. Bull. London Math. Soc.,
+     18:97–122, 1986.
+
+ [4] P.J. Cameron, R.A. Liebler. Tactical decompositions and orbits of projective groups. Linear
+     Algebra Appl., 46:91–102, 1982.
+
+ [5] A. Cossidente, F. Pavese. Intriguing sets of quadrics in PG(5, q). Adv. Geom., in press.
+                                                                                                q 2 +1
+ [6] A. Cossidente, F. Pavese.       New Cameron-Liebler line classes with parameter               2 .
+     arXiv:1707.01878, 2017.
+
+ [7] J. De Beule, J. Demeyer, K. Metsch, M. Rodgers. A new family of tight sets in Q+ (5, q). Des.
+     Codes Cryptogr., 78:655–678, 2016.
+
+ [8] Keldon Drudge. Extremal sets in projective and polar spaces. PhD Thesis, University of
+     Western Ontario, 1998.
+
+ [9] K. Drudge. On a conjecture of Cameron and Liebler. European J. Combin., 20(4):263–269,
+     1999.
+
+[10] A.L. Gavrilyuk, I. Matkin. Supplementary files for “Cameron-Liebler line classes in PG(3, 5)”.
+
+[11] A.L. Gavrilyuk, I. Matkin, T. Penttila. Derivation of Cameron-Liebler line classes. Des. Codes
+     Cryptogr., 86:231–236, 2018.
+
+[12] A.L. Gavrilyuk, K. Metsch. A modular equality for Cameron-Lieber line classes. J. Combin.
+     Theory Ser. A, 127:224–242, 2014.
+
+[13] A.L. Gavrilyuk, I.Yu. Mogilnykh. Cameron-Liebler line classes in PG(n, 4). Des. Codes Cryp-
+     togr., 73(3):969–982, 2014.
+
+[14] P. Govaerts, T. Penttila. Cameron-Liebler line classes in PG(3, 4). Bull. Belg. Math. Soc.
+     Simon Stevin, 12(5):793–804, 2005.
+
+
+                                                 15
+[15] Gurobi Optimization, Inc. Gurobi Optimizer Reference Manual. http://www.gurobi.com,
+     2016.
+                                                                                               2
+[16] T. Feng, K. Momihara, Q. Xiang. Cameron-Liebler line classes with parameter x = q 2−1 . J.
+     Combin. Theory Ser. A, 133:307–338, 2015.
+
+[17] Y. Filmus, F. Ihringer. Boolean degree 1 functions on some classical association schemes.
+     arXiv:1801.06034.
+
+[18] I. Matkin. Cameron-Liebler line classes in PG(n, 5), submitted.
+
+[19] K. Metsch. The non-existence of Cameron-Liebler line classes with parameter 2 < x ⩽ q. Bull.
+     Lond. Math. Soc., 42(6):991–996, 2010.
+
+[20] K. Metsch. An improved bound on the existence of Cameron–Liebler line classes. J. Combin.
+     Theory Ser. A, 121:89–93, 2014.
+
+[21] G. Panella. Caratterizzazione delle quadriche di uno spazio (tridimensionale) lineare sopra un
+     corpo finito. Boll. Un. Mat. Ital., 10:507–513, 1955.
+
+[22] T. Penttila. Cameron-Liebler line classes in PG(3, q). Geom. Dedicata, 37(3):245–252, 1991.
+
+[23] T. Penttila, G.F. Royle. Sets of type (m, n) in projective and affine planes of order 9. Des.
+     Codes Cryptogr., 6:229–245, 1995.
+
+[24] Morgan J. Rodgers. On some new examples of Cameron-Liebler line classes. PhD Thesis,
+     University of Colorado, 2012.
+
+[25] M. Rodgers. Cameron-Liebler line classes. Des. Codes Cryptogr., 68(1-3):33–37, 2013.
+
+[26] M. Rodgers, L. Storme, A. Vansweevelt. The Cameron-Liebler k-classes in PG(2k + 1, q).
+     Combinatorica, in press.
+
+[27] M. Tallini-Scafati. (k, n)-archi di un piano grafico finito, con particolare riguardo a quelli con
+     due caratteri. Note I, II. Atti Accad. Naz. Lincei Mem. Cl. Sci. Fis. Mat. Nat., 8(40):812–818,
+     1966.
+
+
+
+
+                                                  16
+Appendix: Tables
+
+
+              Table 2: x = 13, the first group of solutions: patterns of lines of L
+
+                                                                                
+          0 0 0 1 2 2           0 0 1 1 1 2           0 1 1 3 3 3           0 1 2 2 3 3
+        2 2 2 3 4 4         1 1 2 2 2 3         1 2 2 4 4 4          0 1 2 2 3 3
+        2 2 2 3 4 4         2 2 3 3 3 4         1 2 2 4 4 4          1 2 3 3 4 4
+                                                                                 
+   T1 =               , T2 =               , T3 =                , T4 =             ,
+        2 2 2 3 4 4         3 3 4 4 4 5         1 2 2 4 4 4          1 2 3 3 4 4
+                                                                
+        3 3 3 4 5 5         3 3 4 4 4 5         1 2 2 4 4 4          2 3 4 4 5 5
+          3 3 3 4 5 5           3 3 4 4 4 5           2 3 3 5 5 5           2 3 4 4 5 5
+                                                                                
+          0 2 2 2 2 3        1 1 1 2 3 3        1 1 3 4 4 4        1 2 2 3 4 5
+        0 2 2 2 2 3      1 1 1 2 3 3      1 1 3 4 4 4       1 2 2 3 4 5
+        0 2 2 2 2 3      1 1 1 2 3 3      1 1 3 4 4 4       1 2 2 3 4 5
+                                                                        
+   T5 =             ,T =             ,T =              ,T =             .
+        2 4 4 4 4 5 6 3 3 3 4 5 5 7 1 1 3 4 4 4 8 1 2 2 3 4 5
+        2 4 4 4 4 5      3 3 3 4 5 5      1 1 3 4 4 4       1 2 2 3 4 5
+          2 4 4 4 4 5        3 3 3 4 5 5        1 1 3 4 4 4        1 2 2 3 4 5
+
+
+              Table 3: x = 13, the first group of solutions: patterns of lines of L
+
+                                                                                 
+         0 0 0 0 0 0         0 0 0 1 2 3           0 0 0 2 2 2          0 0 0 2 2 2
+       1 1 1 1 1 1        1 1 1 2 3 4        0 0 0 2 2 2        1 1 1 3 3 3
+       2 2 2 2 2 2        1 1 1 2 3 4        1 1 1 3 3 3        1 1 1 3 3 3
+                                                                             
+  T9 =               , T =                , T =                , T =               ,
+       3 3 3 3 3 3 10 1 1 1 2 3 4 11 2 2 2 4 4 4 12 1 1 1 3 3 3
+                                                                 
+       3 3 3 3 3 3        2 2 2 3 4 5        2 2 2 4 4 4        1 1 1 3 3 3
+         4 4 4 4 4 4         2 2 2 3 4 5           2 2 2 4 4 4          3 3 3 5 5 5
+                                                                                  
+         0 0 1 1 1 3             0 0 1 1 2 2           0 1 1 1 1 2             1 1 1 1 1 1
+        0 0 1 1 1 3          0 0 1 1 2 2          0 1 1 1 1 2          1 1 1 1 1 1
+        1 1 2 2 2 4          1 1 2 2 3 3          0 1 1 1 1 2          1 1 1 1 1 1
+                                                                                   
+  T13 =               , T14 =               , T15 =               , T16 =             .
+        2 2 3 3 3 5          1 1 2 2 3 3          2 3 3 3 3 4          2 2 2 2 2 2
+                                                                 
+        2 2 3 3 3 5          2 2 3 3 4 4          2 3 3 3 3 4          4 4 4 4 4 4
+         2 2 3 3 3 5             3 3 4 4 5 5           3 4 4 4 4 5             4 4 4 4 4 4
+
+
+
+
+                                                 17
+Table 4: The feasible weight distributions for the first group of solutions in the case x = 13
+               # (n0 , n6 , n12 , n18 , n24 , n30 ) (m1 , m7 , m13 , m19 , m25 , m31 )
+               1 (0, 37, 19, 72, 28, 0)             (0, 28, 72, 19, 37, 0)
+               2 (0, 33, 31, 60, 32, 0)             (0, 32, 60, 31, 33, 0)
+               3 (1, 31, 31, 62, 31, 0)             (0, 31, 62, 31, 31, 1)
+
+
+          Table 5: The first group of solutions of Eqs. (5)-(10) in the case x = 13
+                         L                                           L
+  #     z1 z2     z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15                          z16
+  1    198 24 111 18 1 18 33 0                   0 24 18          1 198 18 111          33
+  2    112 86 85 96 1             2 21 0         0 86       2     1 112 96 85           21
+  3    93 93 93 93 0              0    0 31 31 93           0     0    93 93 93          0
+
+
+                          Table 6: x = 12: patterns of lines of L′
+
+                                                                                 
+        0 0 0 1 2 2           0 0 1 1 1 2           0 1 1 3 3 3           0 1 2 2 3 3
+      1 1 1 2 3 3         1 1 2 2 2 3         0 1 1 3 3 3          0 1 2 2 3 3
+      2 2 2 3 4 4         1 1 2 2 2 3         1 2 2 4 4 4          0 1 2 2 3 3
+                                                                               
+ T1 =               , T2 =               , T3 =                , T4 =             .
+      2 2 2 3 4 4         3 3 4 4 4 5         1 2 2 4 4 4          1 2 3 3 4 4
+                                                              
+      3 3 3 4 5 5         3 3 4 4 4 5         1 2 2 4 4 4          2 3 4 4 5 5
+        3 3 3 4 5 5           3 3 4 4 4 5           2 3 3 5 5 5           2 3 4 4 5 5
+
+
+
+
+                          Table 7: x = 12: patterns of lines of L′
+
+                                                                          
+                   0 0 0 0 0 0           0 0 0 1 2 3          0 0 1 1 1 3
+                  1 1 1 1 1 1         1 1 1 2 3 4        0 0 1 1 1 3
+                  2 2 2 2 2 2         1 1 1 2 3 4        1 1 2 2 2 4
+                                                                    
+             T5 =               , T6 =              , T7 =            ,
+                  2 2 2 2 2 2         1 1 1 2 3 4        1 1 2 2 2 4
+                                                   
+                  3 3 3 3 3 3         1 1 1 2 3 4        2 2 3 3 3 5
+                   4 4 4 4 4 4           2 2 2 3 4 5          2 2 3 3 3 5
+                                                                          
+                  0 0 1 1 2 2           0 1 1 1 1 2           0 1 2 2 3 4
+                 0 0 1 1 2 2        0 1 1 1 1 2          0 1 2 2 3 4
+                 1 1 2 2 3 3        0 1 1 1 1 2          0 1 2 2 3 4
+                                                                     
+            T8 =              , T9 =               , T10 =             .
+                 1 1 2 2 3 3        1 2 2 2 2 3          0 1 2 2 3 4
+                                                  
+                 1 1 2 2 3 3        2 3 3 3 3 4          0 1 2 2 3 4
+                  3 3 4 4 5 5           3 4 4 4 4 5           0 1 2 2 3 4
+
+
+
+                 Table 8: The solution of Eqs. (5)-(10) in the case x = 12
+                               L′                        L′
+                   # z1 z2 z3 z4 z5 z6 z7 z8 z9 z10
+                    1 93 93 93 93 31 93 93 93 93 31
+
+
+                                                 18
+             Table 9: x = 13, the second group of solutions: patterns of lines of L
+
+                                                                         
+                    0 0 0 0 0 2           0 1 1 2 2 2          0 2 2 3 3 4
+                   3 3 3 3 3 5         1 2 2 3 3 3        0 2 2 3 3 4
+                   3 3 3 3 3 5         1 2 2 3 3 3        0 2 2 3 3 4
+                                                                     
+              T1 =               , T2 =              , T3 =            ,
+                   3 3 3 3 3 5         1 2 2 3 3 3        1 3 3 4 4 5
+                                                    
+                   3 3 3 3 3 5         3 4 4 5 5 5        1 3 3 4 4 5
+                    3 3 3 3 3 5           3 4 4 5 5 5          1 3 3 4 4 5
+                                                                         
+                    0 2 3 3 3 3           1 1 1 1 2 2          1 1 2 2 4 4
+                   0 2 3 3 3 3         1 1 1 1 2 2        1 1 2 2 4 4
+                   0 2 3 3 3 3         2 2 2 2 3 3        1 1 2 2 4 4
+                                                                     
+              T4 =               , T5 =              , T6 =            .
+                   0 2 3 3 3 3         3 3 3 3 4 4        2 2 3 3 5 5
+                                                    
+                   1 3 4 4 4 4         4 4 4 4 5 5        2 2 3 3 5 5
+                    2 4 5 5 5 5           4 4 4 4 5 5          2 2 3 3 5 5
+
+
+
+
+            Table 10: x = 13, the second group of solutions: patterns of lines of L
+
+                                                                         
+                    0 0 0 0 0 3           0 0 0 1 1 1          0 0 0 1 1 1
+                   2 2 2 2 2 5         0 0 0 1 1 1        1 1 1 2 2 2
+                   2 2 2 2 2 5         2 2 2 3 3 3        1 1 1 2 2 2
+                                                                     
+              T7 =               , T8 =              , T9 =            ,
+                   2 2 2 2 2 5         2 2 2 3 3 3        2 2 2 3 3 3
+                                                    
+                   2 2 2 2 2 5         3 3 3 4 4 4        2 2 2 3 3 3
+                    2 2 2 2 2 5           3 3 3 4 4 4          4 4 4 5 5 5
+                                                                          
+                    0 0 1 2 3 3            0 0 2 2 2 3            0 1 2 2 2 2
+                   0 0 1 2 3 3         0 0 2 2 2 3           0 1 2 2 2 2
+                   1 1 2 3 4 4         0 0 2 2 2 3           0 1 2 2 2 2
+                                                                        
+             T10 =              , T11 =                , T12 =            .
+                   1 1 2 3 4 4         1 1 3 3 3 4           0 1 2 2 2 2
+                                                      
+                   1 1 2 3 4 4         1 1 3 3 3 4           1 2 3 3 3 3
+                    1 1 2 3 4 4            2 2 4 4 4 5            3 4 5 5 5 5
+
+
+
+
+Table 11: The feasible weight distributions for the second group of solutions in the case x = 13
+                      # (n3 , n9 , n15 , n21 , n27 ) (m4 , m10 , m16 , m22 , m28 )
+                      1 (1, 50, 65, 15, 25)          (25, 15, 65, 50, 1)
+                      2 (26, 0, 65, 65, 0)           (0, 65, 65, 0, 26)
+
+
+
+         Table 12: The second group of solutions of Eqs. (5)-(10) in the case x = 13
+                              L                                 L
+             # z1     z2 z3 z4 z5           z6 z7 z8        z9 z10 z11 z12
+             1    3 150 25 75 150           0    3     0    25 150 150 75
+             2 78      0    0   0    0     325 78 325 0           0     0     0
+
+
+
+                                              19
+

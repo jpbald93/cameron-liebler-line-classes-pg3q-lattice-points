@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-22
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/cameron-liebler-line-classes-pg3q-lattice-points"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  A Cameron–Liebler line class of PG(3,q) is a set of lines whose
+  characteristic vector lies in the rational row space of the point–line
+  incidence matrix N. The classes with parameter x are the 0/1 vectors of one
+  coset of a lattice L' of rank q^3+q^2+q; every vector of the coset is at
+  squared distance at least b/4 from (1/2,...,1/2), b = (q^2+1)(q^2+q+1),
+  with equality exactly for the classes; with a prescribed group H the same
+  holds in the coordinates of the line orbits. For q prime the cokernel of N
+  is (Z/q)^C x Z/(q+1), C = (q+2)(q+1)q/6, giving det(L')^2 in closed form,
+  and for q = p prime the point counts of a class satisfy two congruences:
+  n_P mod p+1 is constant and P -> n_P - x mod p is a form of degree p-1 in
+  four variables over F_p; together with the size condition they characterise
+  the integer point-count vectors of weight x. Computations: all classes of
+  PG(3,3); those of PG(3,4) fixed by a non-identity collineation and of
+  PG(3,5) by an element of odd prime order (completeness conditional on a
+  floating-point enumeration, every class found checked exactly); and for
+  q <= 19 the classes invariant under the cyclic group of order q^2+q+1 fixing
+  one point, via their base classes and an exact integer solver. The Gaussian
+  count attached to L' fails as a guide. The elementary incidence-count, cube
+  and congruence arithmetic is formalised in Lean 4. The deposit carries the
+  paper in house format, the Lean project and its battery records, the
+  independent checkers, the reproduction of the author's supplement, the
+  prior-art gate, the layer 13 blind restatement, layers 14-15, and the
+  overlapping vendor reviews with their triage.

@@ -1,0 +1,19 @@
+# PIN — PaperD
+
+Lean commit `e81f6a2952e32ff9193a4885c5e8982b78d70c9e` (battery at this commit; Lean 4.25.0, Mathlib v4.25.0; battery records in `records/battery/`).
+
+PAPER.md sha256 `3faf57f293bec47ed72a8cae134a7edc56cc59532ce0d0725b29e6f57fc0f2bc`.
+
+Lean source hashes:
+
+```
+62ccad9249a4bc5a7ae50f4e79dbff2440896c03276ef898337090532a7d99e0  PDLattice/Cube.lean
+28d6be015752a2db692dd407634a800f0ef8495675595b1737c7659cbe7601af  PDLattice/Frame.lean
+4153faa69d4bf00b924cb057e7eb16f42c3c627eea153b3adcc053b3fff1d01d  PDLattice/Arith.lean
+cca33ebb4e55f626e9080ac862d0c915a7b6d772f5e9de46bb0fc1ec6b01031a  PDLattice/Bridge.lean
+e84784cf75679df17e2a2984c5203c5fa765389f376d836d3b2b771b7354f96a  PDLattice/Sat.lean
+5d0eba7409b3855df05c487f58983956034287b3f9c5021e2fd6f09a42339097  PDLattice.lean
+c5bb22f2a2a9800d1ef2bf9ce936ff3e6452e06b125d57779ab1fbd4d060db44  gate.sh
+c20ec99e91856eeb9828832d0f68d22798be19a777cc4e4ef525698d86dc179f  tests/tamper.sh
+94f5e1de72298a9c72ca191e7894ab1a2ddc9b7d960f0b80619d8bf24e045fa3  Check.lean
+```

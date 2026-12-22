@@ -1,0 +1,13 @@
+q=5: four random elements of the centraliser, largest order 124 (q^3-1 = 124)
+   x=12: 4 invariant classes; orbits of the centraliser: [4]
+q=8: four random elements of the centraliser, largest order 511 (q^3-1 = 511)
+   x=27: 7 invariant classes; orbits of the centraliser: [7]
+q=9: four random elements of the centraliser, largest order 728 (q^3-1 = 728)
+   x=40: 4 invariant classes; orbits of the centraliser: [4]
+q=11: four random elements of the centraliser, largest order 1330 (q^3-1 = 1330)
+   x=48: 10 invariant classes; orbits of the centraliser: [10]
+q=13: four random elements of the centraliser, largest order 2196 (q^3-1 = 2196)
+   x=84: 4 invariant classes; orbits of the centraliser: [4]
+q=17: four random elements of the centraliser, largest order 4912 (q^3-1 = 4912)
+   x=108: 16 invariant classes; orbits of the centraliser: [16]
+   x=144: 20 invariant classes; orbits of the centraliser: [4, 16]

@@ -1,0 +1,4 @@
+PG(3,11): element of order 61
+order 61, 0 fixed points, 0 fixed lines: 24 point orbits, 266 line orbits, lattice rank 23, parameters are multiples of 61; setup 3 s
+   x=61: 48 invariant classes, 2 distinct distributions of (n_P, m_pi): 24 with n_P [[55, 671], [67, 671], [127, 122]]; 24 with n_P [[6, 122], [66, 671], [78, 671]]
+   complete with no class: x in []; 5 s

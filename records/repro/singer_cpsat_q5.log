@@ -1,0 +1,12 @@
+q=5, x=3: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=4: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=5: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=6: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=7: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=8: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=9: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=10: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=11: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=5, x=12: CP-SAT finds 4 solutions (OPTIMAL, 0.0 s); lattice enumeration: 4  ok
+q=5, x=13: CP-SAT finds 8 solutions (OPTIMAL, 0.0 s); lattice enumeration: 8  ok
+PASS

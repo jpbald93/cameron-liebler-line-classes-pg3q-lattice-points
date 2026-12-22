@@ -1,0 +1,70 @@
+q=3: {'1': (80, [303264, 303264]), '2': (1080, [11232]), '3': (0, []), '4': (0, []), '5': (33696, [720, 720])}
+
+q=4: |PGammaL(4,4)| = 1974067200
+  order 17 (0,0): orbits 5/21, rank 4, d=17; complete x: --; not enumerated: --; found: {}
+  order 7 (1,0): orbits 13/51, rank 12, d=1; complete x: 3--8; not enumerated: --; found: {}
+  order 5 (0,2): orbits 17/73, rank 16, d=1; complete x: 3--8; not enumerated: --; found: {}
+  order 5 (0,17): orbits 17/85, rank 16, d=1; complete x: 3--8; not enumerated: --; found: {}
+  order 5 (5,2): orbits 21/73, rank 20, d=1; complete x: 3--8; not enumerated: --; found: {7: 60}
+  order 3 (7,12): orbits 33/127, rank 32, d=1; complete x: 3--8; not enumerated: --; found: {7: 120}
+  order 3 (10,27): orbits 35/137, rank 34, d=1; complete x: 3--8; not enumerated: --; found: {}
+  order 3 (22,42): orbits 43/147, rank 42, d=1; complete x: 3--8; not enumerated: --; found: {7: 168}
+  order 2 (5,21): orbits 45/189, rank 44, d=1; complete x: 3--8; not enumerated: --; found: {}
+  order 2 (Baer) (15,35): orbits 50/196, rank 49, d=1; complete x: 3--8; not enumerated: --; found: {7: 1680}
+  order 2 (21,37): orbits 53/197, rank 52, d=1; complete x: 3--8; not enumerated: --; found: {7: 7680}
+  class x=7: stabiliser 2160, 1 class(es) under PGammaL in its family (dual), self-dual: True, complement: None, sets 913920; found under orders [2, 3, 5]
+  x=7: 913920 sets in the classes found = 10^5.96; count 10^8.21; ratio 10^2.25
+
+q=5: |PGammaL(4,5)| = 29016000000
+  order 31 (1,0): orbits 6/26, rank 5, d=1; complete x: 3--13; not enumerated: --; found: {12: 4, 13: 8}
+  order 13 (0,0): orbits 12/62, rank 11, d=13; complete x: 13; not enumerated: --; found: {13: 24}
+  order 5 (1,1): orbits 32/162, rank 31, d=1; complete x: 3--13; not enumerated: --; found: {10: 50}
+  order 5 (6,6): orbits 36/166, rank 35, d=1; complete x: 3--13; not enumerated: --; found: {13: 400}
+  order 5 (6,31): orbits 36/186, rank 35, d=1; complete x: 3--13; not enumerated: --; found: {}
+  order 5 (31,56): orbits 56/206, rank 55, d=1; complete x: 3--13; not enumerated: --; found: {}
+  order 3 (0,26): orbits 52/286, rank 51, d=1; complete x: 3--13; not enumerated: --; found: {}
+  order 3 (6,2): orbits 56/270, rank 55, d=1; complete x: 3--13; not enumerated: --; found: {10: 960, 12: 1920, 13: 4560}
+  order 2 (0,26): orbits 78/416, rank 77, d=2; complete x: 4, 6, 8; not enumerated: 10, 12; found: {}
+  class x=10: stabiliser 1920, 2 class(es) under PGammaL in its family (dual), self-dual: False, complement: None, sets 30225000; found under orders [3, 5]
+  class x=12: stabiliser 93, 1 class(es) under PGammaL in its family (dual), self-dual: True, complement: None, sets 312000000; found under orders [3, 31]
+  class x=13: stabiliser 15600, 2 class(es) under PGammaL in its family (dual/complement), self-dual: False, complement: dual, sets 3720000; found under orders [3, 5, 13]
+  class x=13: stabiliser 600, 2 class(es) under PGammaL in its family (dual/complement), self-dual: False, complement: dual, sets 96720000; found under orders [3, 5]
+  class x=13: stabiliser 93, 2 class(es) under PGammaL in its family (dual/complement), self-dual: False, complement: dual, sets 624000000; found under orders [3, 31]
+  x=10: 30225000 sets in the classes found = 10^7.48; count 10^10.83; ratio 10^3.35
+  x=12: 312000000 sets in the classes found = 10^8.49; count 10^12.47; ratio 10^3.98
+  x=13: 724440000 sets in the classes found = 10^8.86; count 10^12.67; ratio 10^3.81
+  point-plane structure: {'x': 12, 'stabiliser': 93, 'points_on_no_line': 1, 'planes_with_no_line': 1, 'P_in_plane': False, 'X+star': {'x': 13, 'found_above': True}, 'X+plane': {'x': 13, 'found_above': True}, 'X+star+plane': {'x': 14, 'found_above': True}}
+  point-plane structure: {'x': 13, 'stabiliser': 93, 'points_on_no_line': 0, 'planes_with_no_line': 1}
+  point-plane structure: {'x': 13, 'stabiliser': 93, 'points_on_no_line': 1, 'planes_with_no_line': 0}
+
+q=7: |PGammaL(4,7)| = 4635182361600
+  order 19 (1,0): orbits 22/150, rank 21, d=1; complete x: 3--25; not enumerated: --; found: {}
+  order 5 (0,0): orbits 80/570, rank 79, d=5; complete x: 5, 10, 15; not enumerated: 20, 25; found: {}
+
+q=8: |PGammaL(4,8)| = 103675594014720
+  order 73 (1,0): orbits 9/65, rank 8, d=1; complete x: 3--32; not enumerated: --; found: {27: 7, 28: 14, 29: 7}
+  order 13 (0,0): orbits 45/365, rank 44, d=13; complete x: 13, 26; not enumerated: --; found: {}
+  class x=27: stabiliser 657, 1 class(es) under PGammaL in its family (dual), self-dual: True, complement: None, sets 157801512960; found under orders [73]
+  class x=28: stabiliser 657, 2 class(es) under PGammaL in its family (dual), self-dual: False, complement: None, sets 315603025920; found under orders [73]
+  class x=29: stabiliser 657, 1 class(es) under PGammaL in its family (dual), self-dual: True, complement: None, sets 157801512960; found under orders [73]
+  x=27: 157801512960 sets in the classes found = 10^11.20; count 10^10.03; ratio 10^-1.17
+  x=28: 315603025920 sets in the classes found = 10^11.50; count 10^11.26; ratio 10^-0.24
+  x=29: 157801512960 sets in the classes found = 10^11.20; count 10^12.24; ratio 10^1.04
+  point-plane structure: {'x': 27, 'stabiliser': 657, 'points_on_no_line': 1, 'planes_with_no_line': 1, 'P_in_plane': False, 'X+star': {'x': 28, 'found_above': True}, 'X+plane': {'x': 28, 'found_above': True}, 'X+star+plane': {'x': 29, 'found_above': True}}
+  point-plane structure: {'x': 28, 'stabiliser': 657, 'points_on_no_line': 0, 'planes_with_no_line': 1}
+  point-plane structure: {'x': 28, 'stabiliser': 657, 'points_on_no_line': 1, 'planes_with_no_line': 0}
+  point-plane structure: {'x': 29, 'stabiliser': 657, 'points_on_no_line': 0, 'planes_with_no_line': 0}
+
+q=9: |PGammaL(4,9)| = 406078744780800
+  order 41 (0,0): orbits 20/182, rank 19, d=41; complete x: 41; not enumerated: --; found: {41: 40}
+  order 13 (1,0): orbits 64/574, rank 63, d=1; complete x: 3--41; not enumerated: --; found: {40: 4, 41: 8}
+  class x=40: stabiliser 1092, 1 class(es) under PGammaL in its family (dual), self-dual: True, complement: None, sets 371866982400; found under orders [13]
+  class x=41: stabiliser 1062720, 2 class(es) under PGammaL in its family (dual/complement), self-dual: False, complement: dual, sets 764225280; found under orders [41]
+  class x=41: stabiliser 1092, 2 class(es) under PGammaL in its family (dual/complement), self-dual: False, complement: dual, sets 743733964800; found under orders [13]
+  x=40: 371866982400 sets in the classes found = 10^11.57; count 10^6.02; ratio 10^-5.55
+  x=41: 744498190080 sets in the classes found = 10^11.87; count 10^6.12; ratio 10^-5.75
+  point-plane structure: {'x': 40, 'stabiliser': 1092, 'points_on_no_line': 1, 'planes_with_no_line': 1, 'P_in_plane': False, 'X+star': {'x': 41, 'found_above': True}, 'X+plane': {'x': 41, 'found_above': True}, 'X+star+plane': {'x': 42, 'found_above': True}}
+  point-plane structure: {'x': 41, 'stabiliser': 1092, 'points_on_no_line': 0, 'planes_with_no_line': 1}
+  point-plane structure: {'x': 41, 'stabiliser': 1092, 'points_on_no_line': 1, 'planes_with_no_line': 0}
+
+q=11: order 61 (0,0): orbits 24/266, rank 23, d=61; complete x: 61; found: {61: 48}; distinct distributions: {'61': 2}

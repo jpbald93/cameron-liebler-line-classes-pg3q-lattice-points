@@ -1,0 +1,638 @@
+                                           Solving the Market Split Problem with
+                                                    Lattice Enumeration
+                                                                Alfred Wassermann
+                                                  Department of Mathematics, University of Bayreuth
+                                                             95447 Bayreuth, Germany
+arXiv:2508.08702v2 [math.OC] 25 Jun 2026
+
+
+
+
+                                                      alfred.wassermann@uni-bayreuth.de
+                                                                           June 26, 2026
+
+
+                                              The market split problem was proposed by Cornuéjols and Dawande in 1998 as
+                                           benchmark problem for algorithms solving linear systems with binary variables.
+                                           The recent (2025) Quantum Optimization Benchmark Library (QOBLIB) contains
+                                           a set of feasible instances of the market split problem. In QOBLIB an instance of
+                                           the market split problem is considered as solved as soon as at least one feasible
+                                           solution has been found.
+                                              The market split problem seems to be difficult to solve with the conventional
+                                           branch-and-cut approach of integer linear programming software which reportedly
+                                           can handle QOBLIB instances up to m = 7. In contrast, a new GPU implementation
+                                           of the Schroeppel–Shamir algorithm solves instances up to m = 11.
+                                              In this note we report about experiments with an algorithm that reduces the mar-
+                                           ket split problem to a lattice problem. With the author’s most recent implementa-
+                                           tion – named solvediophant – instances of the QOBLIB market split benchmark
+                                           problems can be solved up to m = 14 on a standard computer.
+
+
+
+
+                                                                                   1
+1 Introduction
+In [5, 6], Cornuéjols and Dawande proposed the market split problem (MSP) as benchmark
+problem for integer linear programming software. Its formulation as optimization problem is:
+                                     m
+                             min     ∑ |si |
+                                     i=1
+                                      n
+                              s.t.   ∑ ai j x j + s i = d i ,        i = 1, . . . , m
+                                     j=1
+                                     x j ∈ {0, 1},           j = 1, . . . , n
+                                     si ∈ Z,          i = 1, . . . , m,
+
+
+The numbers can be interpreted like this: n is the number of retailers, m is the number of prod-
+ucts, ai j is the demand of retailer j for product i, and the right hand side vector di is determined
+from the desired market split among the divisions D1 and D2 of a company, see [5, 27].
+   The feasibility version (fMSP) of the problem is:
+                                                 n
+                        ∃ x ∈ {0, 1}n      s.t. ∑ ai j x j = di ,         i = 1, . . . , m ?
+                                                j=1
+
+The problem is NP-complete, since for m = 1 it is the subset sum problem which is known to
+be NP-complete [10]. Since these problems seem to be difficult to solve with the conventional
+branch-and-cut approach even for relatively small values of m and n, the authors of [5] presented
+them as a challenge for the research community.
+  In [5], the following special instances are proposed as test problems, depending on a single
+parameter m:
+
+      Fix n = 10 · (m − 1). The numbers ai j ∈ Z are generated uniformly and indepen-
+      dently at random with 0 ≤ ai j < 100, 1 ≤ i ≤ m, 1 ≤ j ≤ n, and the right hand side
+      is set to di = ⌊ 12 ∑nj=1 ai j ⌋.
+
+In [25, 2002], the present author solved instances of (fMSP) up to m = 10 with his software
+solvediophant. See [14] for a list of publications about the market split problem since 2002.
+   The recent Quantum Optimization Benchmark Library (QOBLIB) [17] proposes a slight vari-
+ation of the original market split problem (fMSP) as one of its classes of benchmark problems,
+i.e. it contains problems of the form
+
+                             n = 10 · (m − 1),        ai j ∈ Z, 0 ≤ ai j < D,
+
+depending on two parameters m and D. For every combination of m ∈ {3, . . . , 15} and D ∈
+{50, 100, 200}, QOBLIB contains four instances of (fMSP), and it has been made sure that
+every instance has at least one solution. In the original formulation of the market split problem,
+an instance is solved if the feasibility question is answered. That means usually, the answer is
+“yes” as soon as one solution for an instance has been found. However, since in [17] all instances
+
+
+
+                                                      2
+are feasible by construction and the task for each instance is formulated as “to find x ∈ {0, 1}n
+such that Ax = b”, here an instance of the market split problem is regarded as solved as soon as
+one x ∈ {0, 1}n has been found such that Ax = b.
+   In [14], see also [15], the Schroeppel–Shamir algorithm [22] was implemented on a GPU and
+used to solve QOBLIB market split instances successfully up to m = 11.
+   Here we report about experiments with the author’s version 1.0 of solvediophant applied
+to the QOBLIB market split instances, see Table 1. The program could solve all instances up to
+m = 14 and exhaustively find all binary solution vectors up to m = 9.
+
+
+2 Algorithm
+The algorithm that was used to solve market split problems from QOBLIB allows to solve the
+following, slightly more general problem:
+   Let A ∈ Zm×n , d ∈ Zm , and l, r ∈ Zn . Determine all vectors x ∈ Zn such that
+
+                                       A · x = d and l ≤ x ≤ r ,                                 (1)
+
+where l ≤ r for vectors l, r ∈ Zn is defined as li ≤ ri for all 0 ≤ i < n.
+   It is worth to emphasize that for this algorithm the matrix A and the right hand side vector d
+might have negative entries, too. Moreover, with the substitution x := x − l, d := d − A · l and
+r := r − l, it suffices to consider l = 0 as a lower bound on the variables.
+   Here, we give only an informal description of the algorithm, for details we refer to [24, 25, 26].
+In order to simplify the description of the algorithm, we also assume that m ≤ n and the rows
+of the matrix A are linearly independent. In general, the algorithm works without changes for
+matrices with an arbitrary number of rows and m being the rank of A (over the rationals).
+   Problem (1) is reduced to a lattice problem by considering the lattice spanned by the columns
+of the (m + n + 1) × (n + 1) matrix
+                                                                   
+                                     −N · d          N ·A
+                                  −rmax 2c1 0 · · · 0 
+                                                                   
+                                  −rmax 0 2c2 · · · 0 
+                                                                 ..  ,                           (2)
+                                                                   
+                                      ..       ..       ..
+                                 
+                                       .        .          .     . 
+                                                                    
+                                  −rmax 0 · · · · · · 2cn 
+                                      rmax          0     ···    ···      0
+
+where N ∈ Z>0 is a large constant and
+                                                                       rmax
+                     rmax = lcm{r1 , . . . , rn }       and     ci =        ,   1 ≤ i ≤ n.
+                                                                        ri
+In case of a problem with restriction x ∈ {0, 1}n , rmax = c1 = · · · = cn = 1.
+   Theoretical lower bounds for N are given in [2, Thm 4]. However, in most cases lattice
+reduction performs better than predicted and allows N to be much smaller than these lower
+bounds. In practice, for (fMSP) instances of QOBLIB, setting in solvediophant N = 210
+suffices.
+
+
+
+                                                         3
+   In a first step of the algorithm, the lattice basis is reduced with the LLL algorithm or blockwise
+Korkine–Zolotarev reduction, see [26] and the references therein. If N is sufficiently large, the
+reduced basis consists of n − m + 1 vectors with only zeroes in the first m rows and m vectors
+which contain at least one nonzero entry in the first m rows. The latter vectors can be removed
+from the basis. From the remaining n − m + 1 vectors we can delete the first m rows which
+contain only zeroes. This gives a basis b(0) , b(1) , . . ., b(n−m) ∈ Zn+1 of the kernel of the extended
+system Ax − dxn+1 = 0.
+   The second step of the algorithm exhaustively enumerates all integer linear combinations of
+the basis vectors b(0) , b(1) , . . ., b(n−m) ∈ Zn+1 which correspond to solutions of (1) as stated in
+the following theorem.
+Theorem 1 ([25]). Let
+
+                             w = u0 · b(0) + u1 · b(1) + . . . + un−m · b(n−m)                          (3)
+
+be an integer linear combination of the basis vectors with w0 = rmax . w is a solution of the
+system (1) if and only if
+
+                          w ∈ Zn+1 where − rmax ≤ wi ≤ rmax , 1 ≤ i ≤ n .
+
+   The overall approach is related to [1, 2], which use lattice basis reduction too, but with a
+different lattice and different exhaustive enumeration. A further distinction of the algorithm
+described here is that it uses Hölder’s inequality in the enumeration part of the algorithm. This
+is an idea that has been proposed by [20] for {0, 1} problems. Here we solve the general problem
+with arbitrary bounds on the variables.
+   A priori, a lattice L = {∑n−mi=0 ui b
+                                        (i) | u ∈ Z} of rank n − m + 1 contains infinitely many
+                                               i
+elements. However, it will turn out that the there are bounds on the integers |ui |, 0 ≤ i < n − m
+which lead to solutions of (1), which depend solely on the lattice basis b(0) , b(1) , . . ., b(n−m) .
+   These bounds reduce the problem of finding solution vectors to a finite set of lattice vectors.
+Each solution vector v has the upper bounds
+
+                             ∥v∥22 ≤ (n + 1) · rmax
+                                                2
+                                                            and    ∥v∥∞ ≤ rmax .
+
+The exhaustive enumeration is arranged as backtracking algorithm. Starting from un−m ∈ Z,
+successively all possible ut ∈ Z for t = n − m, n − m − 1, . . . , 1, 0 are tested. The enumeration
+can be pruned at stage t if certain conditions are violated. These pruning tests have quite a long
+history and are based on the work of [7, 8, 9, 12, 13, 16, 20].
+   We recall that the Gram–Schmidt orthogonalization of a basis b(0) , b(1) , . . ., b(n−m) is the
+orthogonal family b̂(i) , 0 ≤ i ≤ n − m defined by
+                i−1
+                                            ⟨b(i) , b̂( j) ⟩
+                                                                              
+     (i)   (i)             ( j)                                     (i) ( j)    0,       i ̸= j ,
+   b̂ = b − ∑ µi j · b̂ , where µi j =                       and ⟨b̂ , b̂ ⟩ =      (i) 2          (4)
+                j=0
+                                               ( j)
+                                            ⟨b̂ , b̂ ⟩( j)                      ∥b̂ ∥ , i = j .
+
+For 0 ≤ t ≤ n − m and v ∈ Rn+1 , the orthogonal projection πt (v) is defined by
+                                                                      n−m
+                                                                            ⟨v, b̂( j) ⟩
+                 πt : Rn+1 → ⟨b(0) , b(1) , . . . , b(t−1) ⟩⊥ ,   v 7→ ∑                     · b̂( j)
+                                                                          ⟨b̂( j) , b̂( j) ⟩
+                                                                      j=t
+
+
+
+
+                                                        4
+and b̂(t) = πt (b(t) ).
+
+   In each level t of the backtracking algorithm, w(t) = πt (∑n−m          ( j)
+                                                                  j=t u j b ) is the projection of the
+linear combination of the already fixed variables ut , ut+1 , . . ., un−m into the subspace of Rn+1
+which is orthogonal to the linear span ⟨b0 , . . . , bt−1 ⟩.
+   Starting from w(n−m+1) = 0, w(t) can be computed iteratively from w(t+1) by
+                                                   n−m
+                                         w(t) = ( ∑ ui µit )b̂(t) + w(t+1)
+                                                     i=t
+
+with Gram–Schmidt coefficients µit . In each level t, n − m ≥ t ≥ 0, all possible integer values
+for the variable ut are tested. The following two main tests allow to restrict the possible values
+of ut .
+
+First pruning condition.         For all j ≤ t, the vectors b̂( j) are orthogonal to w(t+1) and therefore
+                                              n−m
+                              ∥w(t) ∥22 = ( ∑ ui µit )2 ∥b̂(t) ∥22 + ∥w(t+1) ∥22 .
+                                               i=t
+
+That is, the sequence ∥w(t) ∥22 for t = n − m, . . . , 0 is increasing and allows a backtracking ap-
+proach. We notice that w(0) = ∑n−mj=0 u j b
+                                           ( j) and we can backtrack as soon as
+
+
+                                         ∥w(t) ∥22 > c := (n + 1) · rmax
+                                                                     2
+                                                                         .
+
+For fixed ut+1 , . . ., un−m , this gives a bound for ut :
+                                            n−m
+                                                               c − ∥w(t+1) ∥22
+                                  (ut + ∑ ui µit )2 ≤                          .
+                                           i=t+1                  ∥b̂(t) ∥22
+
+Second pruning condition. The second test is an adaption to the special situation that we
+are searching for an integer linear combination of the basis vectors which consists solely of
+components whose absolute value is bounded by rmax . It is based on the following theorem by
+Ritter.
+
+Theorem 2 (Ritter [20]). If the given sequence of integers ut , ut+1 , . . ., un−m ∈ Z can be extended
+to u0 , . . ., ut , . . ., un−m ∈ Z such that ∑n−m
+                                               i=0 ui b
+                                                       (i) is a solution of (1), then for all y , y
+                                                                                               t   t+1 , . . .,
+yn−m ∈ R:
+                                  n−m                              n−m
+                                 | ∑ yi ∥w(i) ∥22 | ≤ rmax · ∥ ∑ yi w(i) ∥1 .
+                                   i=t                              i=t
+
+We use this theorem in the enumeration algorithm in the following way. Taking
+
+                                    (yt , yt+1 , . . . , yn−m ) = (1, 0, . . . , 0)
+
+results in the test
+                                            ∥w(t) ∥22 ≤ rmax ∥w(t) ∥1 .
+
+
+
+                                                           5
+Algorithm 1 Lattice point enumeration
+Given the generator matrix (2) of the lattice L ⊂ Rm+n+1 of rank n + 1 of problem (1), all
+nonzero vectors v ∈ L such that ∥v∥∞ ≤ rmax are determined.
+
+      1. Compute a reduced basis b(0) , b(1) , . . . , b(n) of lattice L .
+
+      2. Delete the unnecessary columns and rows of the generator matrix. The remaining basis
+         b(0) , b(1) , . . . , b(n−m) ⊂ Rn+1 has rank n − m + 1.
+
+      3. Compute Gram–Schmidt orthogonalisation b̂(0) , b̂(1) , . . . , b̂(n−m) together with Gram–
+         Schmidt coefficients µi j .
+                             2 .
+      4. Set R := (n + 1) · rmax
+
+ 1: function ENUM(t, w′ )
+ 2:    onedirection ← false
+ 3:    yt ← ∑n−mi=t+1 ui µit
+ 4:    ut ← ⌊−yt ⌉
+ 5:    while true do
+           w ← (∑n−m                 (t)  ′
+ 6:                    i=t ui µit )b̂ + w
+ 7:                 2
+           if ∥w∥2 > R then return                                                              ▷ step back
+ 8:        end if
+ 9:        if t > 0 then
+10:              if ∥w∥22 > rmax · ∥w∥1 then
+11:                   if onedirection then return                                               ▷ step back
+12:                   else
+13:                        next(ut )                                              ▷ select next ut in level t
+14:                        onedirection ← true
+15:                        continue
+16:                   end if
+17:              else
+18:                   enum(t − 1, w)                                                         ▷ step forward
+19:              end if
+20:        else                                                                        ▷ t = 0 → solution
+21:              output solution
+22:        end if
+23:    end while
+24: end function
+25: enum(n − m, 0)                                                       ▷ Start the recursive backtracking
+
+
+
+
+                                                        6
+If this inequality is violated for some vector w(t) = xb̂(t) + w(t+1) , then it will also fail for all
+vectors of the form (x + r)b̂(t) + w(t+1) with r ∈ Z and xr > 0.
+   Algorithm 1 contains a high level description of the algorithm to solve (1), where the proce-
+dure next() in Algorithm 1 determines the next possible integer value of the variable ut in level
+t, compare Figure 1. Initially, when entering a new level t, in line 4 ut is set to be the closest
+integer value of −yt := − ∑n−m                   1                   2
+                             i=t+1 ui µit , say ut . The next value ut of ut is the second closest inte-
+ger to −yt followed by ut3 and so forth. In other words, the values of ut alternate with increasing
+distance around −yt .
+   If the condition in line 10 is true for the first time then we do one more regular call of the
+procedure next(), i.e. ut is set to be the next closest integer to −yt . In the example of Fig. 1
+this happens when ut4 is determined. After that, the enumeration proceeds only in this remaining
+direction, see the computation of ut5 in Fig. 1. Finally, when the condition in line 10 is true for
+the second time, the algorithm steps back and increases the enumeration level.
+
+                                               −yt
+
+             0             1             2               3           4              5
+
+                           u3t           u1t             u2t         u4t           u5t
+
+
+
+
+                      prune
+
+
+                 Figure 1: Enumeration in level t and pruning one direction after ut3
+
+
+2.1 Recent improvements
+Since [25] multiple improvements have been implemented in the author’s software solvedio-
+phant.
+
+Speed improvements. Most loops to compute norms of vectors or involve vectors in general
+have been sped up using SIMD instructions for x86 CPUs. At the time of writing, AVX2 is
+supported. Alternatively, any BLAS library like [28] might be used by setting a compiler flag.
+
+Limited discrepancy search. [26] discusses the use of limited discrepancy search [11] as
+an alternative enumeration strategy to depth-first search. This search paradigm proves to be
+valuable in some of the problems where only one solution is needed like it is the case in (fMSP).
+   The enumeration algorithm of Algorithm 1 performs depth-first search. In particular, when
+entering enumeration level t, ut is chosen for w := (∑n−m           (t)  ′
+                                                      i=t ui µit )b̂ + w in line (7) such that ∥w∥2
+is minimal among all choices for ut . In other words, the depth first search is organized using the
+heuristic that choosing in each level the vector w such that ∥w∥2 is minimal will most probably
+
+
+
+                                                     7
+lead to a solution vector. However, it may be that this choice for ut in one of the first levels might
+lead to no solution, but nevertheless the algorithm will enumerate a huge search tree below ut .
+   This is a general problem of depth-first search. In 1995, Harvey and Ginsberg [11] described
+an enumeration scheme called limited discrepancy search which aims to overcome this weak-
+ness.
+   Assume that a backtrack algorithm has to examine a search tree. Each level corresponds to
+a variable and the algorithm has to assign a value to that variable, followed by a test if this
+assignment might lead to a solution. If yes, we can proceed to the next level, otherwise we have
+to assign a different value. If we have tested all values, we have to step back to the previous
+level. If values could be assigned to all variables, a solution has been found.
+   We assume that variable ordering is fixed and in each level of the backtracking there exists
+a heuristic which determines the order in which the values are assigned to the variable corre-
+sponding to that enumeration level. A discrepancy is defined as a deviation from the heuristic.
+   Harvey and Ginsberg suggest to enumerate the search tree in increasing number of discrepan-
+cies. In the first step, only the optimal choice in each level of the enumeration in Algorithm 1 is
+assigned to the variables until there is a contradiction or a solution is found. In the next step, all
+possible paths in the search tree with exactly one deviation (i.e. discrepancy) from the heuristic
+are examined. After that, all paths in the search tree with two deviations from the optimal choice
+are enumerated, and so forth.
+   The lattice point enumeration of Algorithm 1 and its value order heuristic show sometimes
+dramatic improvements for finding the first solution in (fMSP) instances. It performs better than
+depth-first search for all problems with m ≥ 7, see Section 3.
+
+Numerical stability. Since [18, 21, 23], orthogonalization in the LLL algorithm is realized
+with Householder transformations to improve numerical stability of the Gram–Schmidt orthog-
+onalization.
+   Since [26], the numerical stability of the lattice basis reduction in Step 1 of the algorithm
+has been further enhanced as suggested in [19]. Even if numerical stability is not a problem
+for (fMSP) instances up to m = 15, it is important for combinatorial construction problems for
+which the number of variables exceeds 2000.
+
+
+3 Results
+The algorithm described in the previous section has been implemented in C using the AVX2
+SIMD instruction set in the author’s open source software solvediophant.1 We tested the
+QOBLIB market split instances with this program on a computer with eight physical Intel Xeon
+E-2288G CPU (3.70GHz) processors and 64 GB memory, running Debian 12. The tested version
+was solvediophant v1.0, using a single processor.
+  As described in [17, Section 4.1], there are four instances for each m ∈ {3, . . . , 15} and D ∈
+{50, 100, 200} and all instances are feasible by construction.
+
+
+ 1 Available from https://github.com/alfredwassermann/solvediophant.
+
+
+
+
+                                                       8
+   [14] reports benchmark results for these problem sets with their implementation of the Schroe-
+ppel–Shamir algorithm as well as with the integer linear programming formulation of the prob-
+lem using Gurobi. Since the full number of solutions for an instance is never mentioned in that
+paper it seems that also in that paper an instance of (fMSP) is regarded as being solved as soon
+as one solution has been found. Here, we report the run times to solve the instances as well as
+the run times to find all solutions of (fMSP) instances.
+   All instances for m ∈ {3, . . . , 15} and D ∈ {50, 100, 200} have been tested, Table 1 shows the
+results. Column “Class” contains the problem class, i.e. (m, 10(m − 1), D). For each class, all
+four instances have been tested and the average of the run times is listed.
+   Column “[14]” lists the average running time in seconds to find one solution with the Schroep-
+pel–Shamir algorithm as reported by [14] on a computer using a GPU. The authors published
+results for instances with m ∈ {7, . . . , 11}. They give also results for Gurobi for these instances,
+but it was always slower than Schroeppel–Shamir or could not solve the instances at all. In the
+table, an empty entry means that in [14] no data has been reported for this class.
+   Column “First” contains the average time in seconds that solvediophant v1.0 needed for
+the four instances until the first solution has been found, i.e. the instance has been solved. If
+an entry is 0.00, the average run time was less than 0.5 seconds. An entry “–” means that the
+enumeration could not be completed in several days.
+   Column “All” lists the average run time in seconds for the four instances that the algorithm
+needed to enumerate all solutions. If an entry is 0.00, the average run time was less than 0.5
+seconds. An entry “–” means that the enumeration could not be completed in several days.
+   Any run time given in columns “First” and “All” comprises the time for lattice basis reduction
+and enumeration. No preprocessing of the instances had been performed. The correctness of
+all solutions was tested with a completely independent Python program. The run time for these
+tests is negligible.
+   The number of feasible solutions of each instance is given in column “Number of solutions”.
+Here, the ordering is according to the lexicographic ordering of the file names. The exact number
+of solutions of the various instances had not been reported previously and seems to be new.
+   Table 1 shows that there exist many solutions of (fMSP) if D = 50 and m ≥ 5. On the other
+hand, all instances for D = 200 and m ≤ 11 have exactly one solution. If one assumes that the
+solutions are distributed uniformly in the leaves of the search tree, it is no surprise that the search
+for the first solution is significantly faster for smaller values of D than for larger values.
+   The data for column “First” was determined by starting two programs simultaneously on two
+cores for each instance. One program used enumeration by limited discrepancy search (LDS)
+and the other program used enumeration by depth first search (DFS). For each instance, the time
+of the program that terminated first was taken into account. It turned out that for all instances
+with m ≥ 7, LDS was the faster enumeration strategy, beating DFS. For column “All”, only DFS
+enumeration was used, since its overall bookkeeping overhead is less than for LDS.
+
+
+4 Discussion and future work
+This note shows that algorithms based on lattice basis reduction and lattice enumeration seem to
+be good candidates to solve the market split problem.
+
+
+
+
+                                                  9
+   If only one solution is needed, it is promising to use limited discrepancy search in the second
+step of the algorithm. This is the case for QOBLIB since all market split instances are feasible.
+For all classes with non-negligible run time limited discrepancy search was faster than depth-first
+search in finding the first solution. This might be different for market split feasibility instances in
+the original formulation from [5]: the administrative overhead for limited discrepancy search is
+always larger than that of depth-first search (beside border cases) and if an instance is infeasible,
+the algorithm has to exhaustively run through the whole search tree.
+   The proposed algorithm can be parallelized by partitioning the work and distributing the parts
+of the search tree to several computer nodes, see e.g. [4]. A different promising strategy for par-
+allelization of the problem is to start the algorithm simultaneously on many computer nodes with
+the order of the input lattice basis (2) shuffled randomly, see [3] for the theoretical background.
+
+
+Statements and Declarations
+
+The datasets generated during and analysed during the current study are from the QOBLIB
+repository, available at
+                              https://github.com/ZIB-AOPT/QOBLIB
+and
+           https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library.
+solvediophant is available from
+                  https://github.com/alfredwassermann/solvediophant.
+
+
+References
+ [1] Aardal, K., Bixby, R.E., Hurkens, C.A.J., Lenstra, A.K., Smeltink, J.W.: Market split
+     and basis reduction: Towards a solution of the Cornuéjols–Dawande instances. In: R.E.
+     Burkard, G. Cornuéjols, G.J. Woeginger (eds.) Integer Programming and Combinatorial
+     Optimization, 7th International IPCO Conference, pp. 1–16. Lecture Notes in Computer
+     Science 1610, Springer-Verlag, Heidelberg (1999). URL https://doi.org/10.1007/
+     3-540-48777-8_1
+
+ [2] Aardal, K., Hurkens, C.A.J., Lenstra, A.K.: Solving a linear Diophantine equation with
+     lower and upper bounds on the variables. In: R.E. Bixby, E.A. Boyd, R.Z. Rı́os-Mercado
+     (eds.) Integer Programming and Combinatorial Optimization, 6th International IPCO Con-
+     ference, pp. 229–242. Lecture Notes in Computer Science 1412, Springer-Verlag, Heidel-
+     berg (1998). URL https://doi.org/10.1007/3-540-69346-7_18
+
+ [3] Aono, Y., Nguyen, P.Q.: On tiny-probability lattice enumeration. Japan Journal of Indus-
+     trial and Applied Mathematics (2025).
+     URL https://doi.org/10.1007/s13160-025-00713-6
+
+ [4] Betten, A., Wassermann, A.: {0, 1}-solutions of integer linear equation systems. In: Par-
+     allel Virtual Machine – EuroPVM’96 (Munich, 1996), Lecture Notes in Comput. Sci.,
+
+
+
+                                                  10
+     vol. 1156, pp. 311–314. Springer, Berlin (1996). URL https://doi.org/10.1007/
+     3-540-61779-5
+
+ [5] Cornuéjols, G., Dawande, M.: A class of hard small 0-1 programs. In: R.E. Bixby,
+     E. Boyd, R. Rı́os-Mercado (eds.) Integer Programming and Combinatorial Optimiza-
+     tion. 6th International IPCO Conference, Houston, Texas, June 1998. Springer Lecture
+     Notes in Computer Science 1412, pp. 284–293. Springer-Verlag, Heidelberg (1998). URL
+     https://doi.org/10.1007/3-540-69346-7_22
+
+ [6] Cornuéjols, G., Dawande, M.: A class of hard small 0-1 programs. INFORMS Journal on
+     Computing 11(2), 205–210 (1999). URL https://doi.org/10.1287/ijoc.11.2.205
+
+ [7] Coveyou, R., MacPherson, R.: Fourier analysis of uniform random number generators. J.
+     Assoc. Comp. Mach. 14, 100–119 (1967)
+
+ [8] Dieter, U.: How to calculate shortest vectors in a lattice. Math. Comp. 29(131), 827–833
+     (1975)
+
+ [9] Fincke, U., Pohst, M.: Improved methods for calculating vectors of short length in a lattice,
+     including a complexity analysis. Mathematics of Computation 44, 463–471 (1985)
+
+[10] Garey, M.R., Johnson, D.S.: Computers and Intractability: A Guide to the Theory of NP-
+     Completeness. W. H. Freeman and Company (1979)
+
+[11] Harvey, W.D., Ginsberg, M.L.: Limited discrepancy search. In: Proceedings of the 14th
+     International Joint Conference on Artificial Intelligence - Volume 1, IJCAI’95, pp. 607–
+     613. Morgan Kaufmann Publishers Inc., San Francisco, CA, USA (1995)
+
+[12] Kaib, M., Ritter, H.: Block reduction for arbitrary norms. Preprint, Universität Frankfurt
+     (1995)
+
+[13] Kannan, R.: Minkowski’s convex body theorem and integer programming. Math. Opera-
+     tions Research 12, 415–440 (1987)
+
+[14] Kempke, N.C., Koch, T.: A GPU accelerated variant of Schroeppel–Shamir’s algorithm for
+     solving the market split problem. Tech. Rep. 25–10, ZIB, Takustr. 7, 14195 Berlin (2025)
+
+[15] Kempke, N.C., Koch, T.: A GPU accelerated variant of Schroeppel–Shamir’s algorithm for
+     solving the market split problem (2026). URL https://arxiv.org/abs/2507.05045
+
+[16] Knuth, D.: The Art of Computer Programming, Vol. 2: Seminumerical Algorithms.
+     Addison-Wesley, Reading, Mass. (1969)
+
+[17] Koch, T., Neira, D.E.B., Chen, Y., Cortiana, G., Egger, D.J., Heese, R., Hegade, N.N.,
+     Cadavid, A.G., Huang, R., Itoko, T., Kleinert, T., Xavier, P.M., Mohseni, N., Montanez-
+     Barrera, J.A., Nakano, K., Nannicini, G., O’Meara, C., Pauckert, J., Proissl, M., Ramesh,
+     A., Schicker, M., Shimada, N., Takeori, M., Valls, V., Bulck, D.V., Woerner, S., Zoufal,
+     C.: Quantum optimization benchmark library – the intractable decathlon (2025). URL
+     https://arxiv.org/abs/2504.03832
+
+
+
+                                               11
+[18] Morel, I., Stehlé, D., Villard, G.: H-LLL: using householder inside LLL. In: J.R. John-
+     son, H. Park, E.L. Kaltofen (eds.) Symbolic and Algebraic Computation, International
+     Symposium, ISSAC 2009, Seoul, Republic of Korea, July 29-31, 2009, Proceedings, pp.
+     271–278. ACM (2009). DOI 10.1145/1576702.1576740. URL https://doi.org/10.
+     1145/1576702.1576740
+
+[19] Ogita, T., Rump, S.M., Oishi, S.: Accurate sum and dot product. SIAM J. Sci. Comput.
+     26(6), 1955–1988 (2005). URL https://doi.org/10.1137/030601818
+
+[20] Ritter, H.: Aufzählung von kurzen Gittervektoren in allgemeiner Norm. Ph.D. thesis,
+     Universität Frankfurt (1997)
+
+[21] Schnorr, C.: Progress on LLL and lattice reduction. In: P.Q. Nguyen, B. Vallée (eds.) The
+     LLL Algorithm – Survey and Applications, Information Security and Cryptography, pp.
+     145–178. Springer (2010). DOI 10.1007/978-3-642-02295-1\ 4. URL https://doi.
+     org/10.1007/978-3-642-02295-1_4
+
+[22] Schroeppel, R., Shamir, A.: A T = O(2n/2 ), S = O(2n/4 ) algorithm for certain NP-complete
+     problems. SIAM Journal on Computing 10(3), 456–464 (1981). URL https://doi.org/
+     10.1137/0210033
+
+[23] Stehlé, D.: Floating-point LLL: theoretical and practical aspects. In: P.Q. Nguyen,
+     B. Vallée (eds.) The LLL Algorithm – Survey and Applications, Information Security and
+     Cryptography, pp. 179–213. Springer (2010). DOI 10.1007/978-3-642-02295-1\ 5. URL
+     https://doi.org/10.1007/978-3-642-02295-1_5
+
+[24] Wassermann, A.: Finding simple t-designs with enumeration techniques. J. Combinatorial
+     Designs 6, 79–90 (1998).
+     URL https://doi.org/10.1002/(SICI)1520-6610(1998)6:2<79::AID-JCD1>3.
+     0.CO;2-S
+
+[25] Wassermann, A.: Attacking the market split problem with lattice point enumeration.
+     J. Combinatorial Optimization 6, 5–16 (2002). URL https://doi.org/10.1023/A:
+     1013355015853
+
+[26] Wassermann, A.: Search for combinatorial objects using lattice algorithms – revisited. In:
+     P. Flocchini, L. Moura (eds.) Combinatorial Algorithms, pp. 20–33. Springer International
+     Publishing, Cham (2021). URL https://doi.org/10.1007/978-3-030-79987-8_2
+
+[27] Williams, H.P.: Model Building in Mathematical Programming. Wiley (1978)
+
+[28] Xianyi, Z., Kroeker, M.: OpenBLAS – an optimized BLAS library. https://www.
+     openmathlib.org/OpenBLAS/ (2025). [Online; accessed 10-May-2026]
+
+
+
+
+                                              12
+Table 1: Computing results for instances from Quantum Optimization Benchmark Library [17].
+ Class            [14] (sec)    First (sec)    All (sec)      Number of solutions
+ (3, 20, 50)                         0.00          0.00                   1, 3, 1, 2
+ (3, 20, 100)                        0.00          0.00                   1, 1, 1, 1
+ (3, 20, 200)                        0.00          0.00                   1, 1, 1, 1
+ (4, 30, 50)                         0.00          0.00                   1, 1, 2, 2
+ (4, 30, 100)                        0.00          0.00                   1, 1, 2, 1
+ (4, 30, 200)                        0.00          0.00                   1, 1, 1, 1
+ (5, 40, 50)                         0.00          0.00              23, 14, 16, 14
+ (5, 40, 100)                        0.00          0.00                   2, 1, 2, 1
+ (5, 40, 200)                        0.00          0.00                   1, 1, 1, 1
+ (6, 50, 50)                         0.00          2.00              45, 37, 53, 40
+ (6, 50, 100)                        0.75          1.50                   1, 1, 1, 1
+ (6, 50, 200)                        1.00          1.75                   1, 1, 1, 1
+ (7, 60, 50)           0.37          0.75          9.25          25, 180, 306, 178
+ (7, 60, 100)          1.20          1.50          5.50                   1, 4, 2, 1
+ (7, 60, 200)          2.02          3.00          4.75                   1, 1, 1, 1
+ (8, 70, 50)           1.25          3.75        505.50      1265, 1066, 752, 943
+ (8, 70, 100)          7.84          6.25         93.00                   3, 5, 3, 4
+ (8, 70, 200)         17.80          6.00         24.50                   1, 1, 1, 1
+ (9, 80, 50)          16.03          1.25     36,825.00    4497, 3720, 3135, 3247
+ (9, 80, 100)        236.07         10.00      4,203.75                   7, 7, 6, 7
+ (9, 80, 200)        520.76         48.50        824.75                   1, 1, 1, 1
+ (10, 90, 50)        167.83          6.75             –                            –
+ (10, 90, 100)    66,636.22      1,169.25             –                            –
+ (10, 90, 200)                  13,881.50     61,186.50                   1, 1, 1, 1
+ (11, 100, 50)    41,399.39         24.00             –                            –
+ (11, 100, 100)                 70,421.50             –                            –
+ (11, 100, 200)                453,668.50             –                            –
+ (12, 110, 50)                     617.00             –                            –
+ (13, 120, 50)                   5,365.00             –                            –
+ (14, 130, 50)                 140,823.00             –                            –
+ (15, 140, 50)                          –             –                            –
+
+
+
+
+                                               13
+

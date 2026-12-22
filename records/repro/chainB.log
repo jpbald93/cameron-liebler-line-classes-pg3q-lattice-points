@@ -1,0 +1,62 @@
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 5 2 10.3
+Terminated
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 5 5,3
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 5 31,13
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 4 17,7,5
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 4 3,2
++ /tmp/gencode/pd_venv/bin/python cl_frob4.py
++ /tmp/gencode/pd_venv/bin/python q3_all.py
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 8 73,13 10.3
++ /tmp/gencode/pd_venv/bin/python cl_cheap.py 11 61
++ /tmp/gencode/pd_venv/bin/python q9_order41.py
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 3
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 3 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 4
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 4 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 5
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 5 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 7
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 7 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 8
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 8 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 9
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 9 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 11
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 11 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 13
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 13 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 16
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 16 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 17
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 17 all
++ for q in 3 4 5 7 8 9 11 13 16 17 19
++ /tmp/gencode/pd_venv/bin/python cl_singer.py 19
++ /tmp/gencode/pd_venv/bin/python singer_cpsat.py 19 all
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 5
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 8
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 9
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 11
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 13
++ for q in 5 8 9 11 13 17
++ /tmp/gencode/pd_venv/bin/python singer_torus.py 17
++ /tmp/gencode/pd_venv/bin/python ba26d_check.py
++ /tmp/gencode/pd_venv/bin/python poly_check.py
++ /tmp/gencode/pd_venv/bin/python bd_check.py
++ /tmp/gencode/pd_venv/bin/python count_table.py
++ echo CHAIN_B_DONE
+CHAIN_B_DONE

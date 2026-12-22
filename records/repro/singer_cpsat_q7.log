@@ -1,0 +1,24 @@
+q=7, x=3: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=4: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=5: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=6: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=7: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=8: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=9: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=10: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=11: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=12: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=13: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=14: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=15: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=16: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=17: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=18: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=19: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=20: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=21: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=22: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=23: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=24: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=7, x=25: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+PASS

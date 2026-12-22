@@ -1,0 +1,6 @@
+PG(3,9) built in 1 s
+generator [[6, 6, 7, 0], [5, 7, 6, 6], [5, 7, 3, 5], [0, 8, 6, 2]]: point orbit lengths {1: 1, 91: 9}; 10 point orbits, 82 line orbits, lattice rank 9, d_H = 1; 1 s
+   x=40: 4 invariant classes, 1 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [1]
+   x=41: 8 invariant classes, 2 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [0, 1]
+   base classes (no line on the fixed point, none in the fixed plane): {40: 4}; every class is a base class or its union with the star, the plane or both, and all these unions are classes: True
+   complete, no class: 37 parameters; with classes: [40, 41]; 1 s

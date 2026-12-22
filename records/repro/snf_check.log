@@ -1,0 +1,5 @@
+q=2: invariant factors {1: 11, 2: 3, 6: 1}: as in Theorem 3.1; plane identity: ok; monomial count 11 = v - C: ok; log10 det(L') = 4.354, formula 4.354: ok; 0 s
+q=3: invariant factors {1: 30, 3: 9, 12: 1}: as in Theorem 3.1; plane identity: ok; monomial count 30 = v - C: ok; log10 det(L') = 16.472, formula 16.472: ok; 0 s
+q=5: invariant factors {1: 121, 5: 34, 30: 1}: as in Theorem 3.1; plane identity: ok; monomial count 121 = v - C: ok; log10 det(L') = 90.331, formula 90.331: ok; 6 s
+q=7: invariant factors {1: 316, 7: 83, 56: 1}: as in Theorem 3.1; plane identity: ok; monomial count 316 = v - C: ok; log10 det(L') = 278.173, formula 278.173: ok; 333 s
+PASS

@@ -1,0 +1,1270 @@
+                                               THE INVARIANT FACTORS OF THE INCIDENCE MATRICES OF
+                                                     POINTS AND SUBSPACES IN PG(n, q) AND AG(n, q)
+arXiv:math/0312506v1 [math.CO] 30 Dec 2003
+
+
+
+
+                                                                     DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+                                                    Abstract. We determine the Smith normal forms of the incidence matrices of points
+                                                    and projective (r − 1)-dimensional subspaces of PG(n, q) and of the incidence matrices
+                                                    of points and r-dimensional affine subspaces of AG(n, q) for all n, r, and arbitrary prime
+                                                    power q.
+
+
+
+
+                                                                                     1. Introduction
+                                                Let Fq be the finite field of order q, where q = pt , p is a prime and t is a positive integer,
+                                             and let V be an (n + 1)-dimensional vector space over Fq . We denote by PG(V ) (or
+                                             PG(n, q) if we do not want to emphasize the underlying vector space) the n-dimensional
+                                             projective geometry of V . The elements of PG(V ) are subspaces of V and two subspaces
+                                             are considered to be incident if one is contained in the other. We call one-dimensional
+                                             subspaces of V points of PG(V ) and we call n-dimensional subspaces of V hyperplanes
+                                             of PG(V ). More generally, we regard r-dimensional subspaces of V as projective (r − 1)-
+                                             dimensional subspaces of PG(V ). We will refer to r-dimensional subspaces of V as r-
+                                             subspaces and denote the set of these spaces in V as Lr . The set of projective points is
+                                             then L1 . In this paper, we are concerned with the incidence relation between Lr and L1 .
+                                             Specifically, let A be a (0,1)-matrix with rows indexed by elements Y of Lr and columns
+                                             indexed by elements Z of L1 , and with the (Y, Z) entry equal to 1 if and only if Z ⊂ Y .
+                                             We are interested in finding the Smith normal form ([8], p. 279) of A.
+                                                The incidence matrix A has been studied at least since 1960s. In fact, several authors
+                                             have considered the more general incidence matrices Ar,s of r-subspaces vs. s-subspaces,
+                                             where s is not necessarily one. Most of their investigations were on the rank of Ar,s over
+                                             fields K of various characteristics. When K = Q, Kantor in [13] showed that the matrix
+                                             Ar,s has full rank under certain natural conditions on r and s, and when char(K) = ℓ,
+                                             where ℓ does not divide q, the rank of Ar,s over K was given by Frumkin and Yakir [10].
+                                             The most interesting case is when char(K) = p. In this case, the problem of finding the
+                                             rank of Ar,s is open in general (cf. [11]). However, under the additional condition s = 1,
+                                             Hamada [12] gave a complete solution to the problem of finding the p-rank of A (known
+                                             as Hamada’s formula). In this paper, we are not only interested in the p-rank of A, but
+                                             also the Smith normal form of A as an integral matrix. There are a couple of reasons for
+                                             us to study this problem.
+
+                                               2000 Mathematics Subject Classification. 05E20 (Primary), 20G05 20C11 (Secondary).
+                                               The second author was partially supported by NSF grant DMS-0071060. The third author was partially
+                                             supported by NSA grant MDA904-01-1-0036.
+                                                                                                1
+2                       DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+   First, if we use the elements of L1 as points and use the elements of Lr as blocks,
+then we obtain what is called a 2-design [2] with “classical parameters”. It is known that
+there exist many 2-designs with classical parameters [5]. A standard way to distinguish
+nonisomorphic designs with the same parameters is by comparing the p-ranks of their
+incidence matrices. Unfortunately, nonisomorphic designs sometimes have the same p-
+rank. In such a situation, one can try to prove nonisomorphism of designs by comparing
+the Smith normal forms of the incidence matrices [7]. Therefore it is of interest to find
+Smith normal forms of incidence matrices of designs.
+   Second, let Ω be an n-set. We say that an r-subset of Ω is incident with an s-subset of
+Ω if one is contained in the other. In [20], Wilson found a diagonal form of the incidence
+matrix of r-subsets versus s-subsets of Ω. One can consider the q-analogue of this problem,
+namely, finding the Smith normal form of the incidence matrix Ar,s defined above. So far
+we only succeeded in solving this problem in the case where s = 1. As far as we know,
+the problem of finding the p-rank of Ar,s is open, let alone finding the Smith form of Ar,s .
+   We briefly summarize previous work on or related to the problem of finding the Smith
+form of the incidence between L1 and Lr . Hamada [12] determined the p-rank of the
+incidence between projective points and r-subspaces of PG(n, q) for any values of p, t, r,
+and n. The work of Hamada in [12] is based on an earlier paper of Smith [17]. A more
+conceptual proof of Hamada’s formula, independent of [17], was given in [4]. Lander [14]
+found the Smith form for the incidence between points and lines in PG(2, q). Black and
+List [6] determined the invariant factors of the incidence between points and hyperplanes
+in the case where q = p (i.e., t = 1). More recently, Liebler [15] and the second author
+each determined the invariant factors of the incidence between points and hyperplanes for
+general q. The invariant factors of the incidence between points and arbitrary r-spaces
+when q = p (i.e., t = 1) were computed in [16]. Finally, Liebler and the second author
+[15] had conjectured formulas for the invariant factors of the incidence between points
+and arbitrary r-subspaces for general q, and could prove their formulas in the cases where
+q = p, p2 , or p3 . In this paper we use a combination of techniques from number theory
+and representation theory to confirm this conjecture.
+   In the following we will give a brief overview of the paper. For convenience, we define
+the map
+(1.1)                                 η1,r : ZL1 → ZLr
+                     P
+by letting η1,r (Z) = Y ∈Lr ,Z⊂Y Y for every Z ∈ L1 , and then extending η1,r linearly to
+ZL1 . The matrix of η1,r with respect to the basis L1 of ZL1 and the basis Lr of ZLr is
+exactly the matrix A defined above. We will use the same η1,r to denote the linear map
+from RL1 to RLr defined in the same way as above, where R is a certain p-adic local
+ring with maximal ideal p and residue field Fq (see details in Section 2). The paper is
+organized as follows. In Section 2, we introduce the monomial basis M of FLq 1 and its
+Teichmüller lifting to a basis MR of RL1 . These bases are very important for finding
+the Smith normal form of A. In Section 3, we state our main theorem (Theorem 3.3)
+which gives the Smith normal form of A. We also include an elementary proof of a well
+known fact stating that all the invariant factors of A are powers of p except the last one.
+In Section 4, we discuss Wan’s theorem [19] on p-adic estimates of certain multiplicative
+character sums. Wan’s theorem can be applied directly to our situation to give lower
+        INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                       3
+
+bounds on the (p-adic) invariant factors of A (now viewed as a matrix with entries from
+R). In order to prove that these lower bounds indeed give the p-adic invariant factors of
+A, considerable efforts are needed. In Section 5, we prove that there exists a basis B of
+RL1 whose reduction modulo p is the monomial basis of FLq 1 such that the matrix of η1,r
+with respect to B and some basis of RLr is the (p-adic) Smith normal form of A. Next
+we prove a refinement of this result in Section 6. We show that there exists a basis B of
+RL1 with the following properties:
+    (1) B contains certain elements of MR —we will make this precise in Section 6;
+    (2) the reduction modulo p of B is M; and
+    (3) there exists a basis C of RLr such that the matrix of η1,r with respect to B and C
+        is the p-adic Smith normal form of A.
+The proof of this result uses the natural action of the general linear group on RL1 , Jacobi
+sums, and Stickelberger’s theorem on Gauss sums. In Section 7, combining the results in
+previous sections, we give a proof of a more precise statement (Theorem 7.2) which implies
+our main theorem. Finally in Section 8, we use our results in the projective geometry case
+to obtain the Smith normal form of the incidence matrix of points and r-flats of AG(n, q).
+
+                                   2. Monomial Bases
+   As we will see, most of the invariant factors of A are p powers. It will be helpful to view
+the entries of A as coming from some p-adic local ring. Let q = pt and let K = Qp (ξq−1 )
+be the unique unramified extension of degree t over Qp , the field of p-adic numbers, where
+ξq−1 is a primitive (q − 1)th root of unity in K. Let R = Zp [ξq−1 ] be the ring of integers in
+K and let p be the unique maximal ideal in R. Then R is a principal ideal domain, and
+the reduction of R (mod p) will be Fq . Define x̄ to be x (mod p) for x ∈ R. Let Tq be the
+set of roots of xq = x in R (a Teichmüller set) and let T be the Teichmüller character of
+Fq , so that T (x̄) = x for x ∈ Tq . We will use T to lift a basis of FLq 1 to a basis of RL1 .
+   In (1.1), we defined the map η1,r from ZL1 to ZLr . Now we use the same η1,r to denote
+the map from RL1 to RLr sending a 1-space to the formal sum of all r-spaces incident
+with it. The matrix A is then the matrix of η1,r with respect to the (standard) basis L1
+of RL1 and the (standard) basis Lr of RLr . Crucial to our approach of finding the Smith
+form of A is what we call a monomial basis for RL1 . We introduce this basis below.
+   We start with the monomial basis of FLq 1 . This basis was discussed in detail in [4]. Let
+V = Fn+1q  . Then V has a standard basis v0 , v1 , . . . , vn , where
+                                vi = (0, 0, . . . , 0, 1, 0, . . . , 0).
+                                      |      {z        }
+                                              i+1
+
+We regard FVq  as the space of functions from V to Fq . Any function f ∈ FVq can be given
+as a polynomial function of n+1 variables corresponding to the n+1 coordinate positions:
+write the vector x ∈ V as
+                                                            n
+                                                            X
+                              x = (x0 , x1 , . . . , xn ) =   xi vi ;
+                                                              i=0
+
+then f = f (x0 , x1 , . . . , xn ). The function xi is, for example, the linear functional that
+projects a vector in V onto its ith coordinate in the standard basis.
+4                           DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+  As a function on V , xqi = xi , for each i = 0, 1, . . . , n, so we obtain all the functions via
+the q n+1 monomial functions
+                            Yn
+(2.1)                      { xbi i | 0 ≤ bi < q, i = 0, 1, . . . , n}.
+                                   i=0
+                                                     Q                                   V \{0}
+Since the characteristic function of {0} in V is ni=0 (1−xiq−1 ), we obtain a basis for Fq
+by excluding x0q−1 x1q−1 · · · xnq−1 from the set in (2.1).
+  The functions on V \ {0} which descend to L1 are exactly those which are invariant
+under scalar multiplication by F∗q . Therefore we obtain a basis M of FLq 1 as follows.
+       n
+       Y                           X
+M={          xbi i | 0 ≤ bi < q,       bi ≡ 0 (mod q −1), (b0 , b1 , . . . , bn ) 6= (q −1, q −1, . . . , q −1)}.
+       i=0                         i
+
+This basis M will be called the monomial basis of FLq 1 , and its elements are called basis
+monomials.
+  Now we lift the function xi : V → Fq to a function T (xi ) : V → R, where T is the
+Teichmüller character of Fq . For (a0 , a1 , . . . , an ) ∈ V , we have
+                        T (xi )(a0 , a1 , . . . , an ) = T (ai ) ∈ R.
+                       Qn bi                          Q
+For each basis monomial i=0 xi , we define T ( ni=0 xbi i ) similarly. We have the following
+lemma.
+Lemma 2.1. The elements in the set
+                          n
+                      Y                   X
+            MR = T ( xbi i ) | 0 ≤ bi < q,   bi ≡ 0 (mod q − 1),
+                                       i=0                        i
+                               (b0 , b1 , . . . , bn ) 6= (q − 1, q − 1, . . . , q − 1)
+form a basis of the free R-module RL1 .
+Proof: To simplify notation, we use M to denote the free R-module RL1 , set v = |L1 |,
+and enumerate the elements of MR as f1 , f2 , . . . , fv . Since the images of the elements
+of MR in the quotient M/pM are exactly the elements in M, which form a basis of
+FLq 1 ∼
+      = M/pM (as vector spaces over Fq ) , by Nakayama’s lemma [1], the elements in MR
+generate M and since their number equals rank M, they form a basis.                      
+  The basis MR will be called the monomial basis of RL1 , and its elements are called
+basis monomials.
+
+                                         3. The Main Theorem
+  Let q = pt , and let V be an (n + 1)-dimensional space over Fq . As before we use A
+to denote the |Lr | × |L1 | matrix of the linear map η1,r : ZL1 → ZLr with respect to the
+standard bases of ZL1 and ZLr . It is known that all invariant factors of A (as a matrix
+over Z) are p-powers except the last one, which is also divisible by (q r − 1)/(q − 1). In
+[16], a proof was given using the structure of the permutation module for GL(n + 1, q)
+acting on L1 over fields of characteristic prime to p. We give an elementary proof of the
+result.
+        INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                            5
+
+Theorem 3.1. Let A be the matrix of the map η1,r with respect to the standard bases of
+ZLr and ZL1 , and let v = |L1|. The invariant factors of A are all p-powers except for the
+v th invariant, which is a p-power times (q r − 1)/(q − 1).
+Proof: We first define ηr,1 : ZLr → ZL1 to be the linear map sending each element of Lr
+to the formal sum of all the 1-spaces incident with it. Then the matrix of ηr,1 with respect
+to the standard bases of ZLr and ZL1 is A⊤ . For the purpose of proving this theorem, it
+will be more convenient to work with A⊤ .
+  We define
+                                        ǫ : ZL1 → Z
+to be the map sending each element in L1 to 1. Clearly ǫ maps ZL1 onto Z and Im ηr,1
+        r −1
+onto ( qq−1  ) Z. Thus,
+                         ZL1 /(Ker ǫ + Im ηr,1 ) ∼
+                                                         r −1
+                                                 = Z/ ( qq−1  ) Z.
+To finish the proof of the theorem, we are reduced to showing that (Ker ǫ+Im ηr,1 )/ Im ηr,1
+is a p-group. We show that if x ∈ Ker ǫ then q r−1 x ∈ Im ηr,1 . Now Ker ǫ is spanned by
+vectors of the form u − w, where u and w are vectors representing individual elements in
+L1 , so it is enough to show that q r−1 (u − w) is in Im ηr,1 . Let U be some (r + 1)-subspace
+of V which contains both u and w. We define η̃1,r to be the linear map which maps a
+projective point to the formal sum of the r-subspaces which both contain the point and
+are contained in U and define jU to be the formal sum of all the projective points inside U.
+Then ηr,1 restricted to r-subspaces inside U and η̃1,r are simply the hyperplane-to-point
+and point-to-hyperplane maps for the space U. By standard formula from design theory
+we have
+                                                           q r−1 − 1
+                              ηr,1 (η̃1,r (z)) = q r−1 z +           jU
+                                                              q−1
+for every z ∈ L1 . Hence by setting z = u and z = w respectively, and subtracting the
+resulting equations, we get
+                                ηr,1 (η̃1,r (u − w)) = q r−1 (u − w)
+which is the desired result.                                                                      
+   In view of Theorem 3.1, in order to get the Smith normal form of A, we just need to
+view A as a matrix with entries from Zp , the ring of p-adic integers, and get its Smith
+normal form over Zp . This will be the approach we take in the rest of the paper. To state
+our main theorem, we need more notation.
+   Let H denote the set of t-tuples ξ = (s0 , s1 , . . . , st−1 ) of integers satisfying (for 0 ≤ j ≤
+t − 1) the following:
+                             (1) 1 ≤ sj ≤ n,
+(3.1)
+                             (2) 0 ≤ psj+1 − sj ≤ (p − 1)(n + 1),
+with the subscripts read (mod t). The set H was introduced in [12], and used in [4] to
+describe the module structure of FLq 1 under the natural action of GL(n + 1, q).
+  For a nonconstant basis monomial
+                                 f (x0 , x1 , . . . , xn ) = xb00 · · · xbnn ,
+6                       DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+in M, we expand the exponents
+                    bi = ai,0 + pai,1 + · · · + pt−1 ai,t−1   0 ≤ ai,j ≤ p − 1
+and let
+(3.2)                                λj = a0,j + · · · + an,j .
+                           Pn
+Because the total degree i=0 bi is divisible by q − 1, there is a uniquely defined t-tuple
+(s0 , . . . , st−1 ) ∈ H [4] such that
+                                       λj = psj+1 − sj .
+Explicitly
+                                    n  j−1          t−1
+                               1 X X ℓ+t−j          X             
+(3.3)                   sj =               p ai,ℓ +     pℓ−j ai,ℓ
+                             q − 1 i=0 ℓ=0          ℓ=j
+                                                                                 i
+One way of interpreting the numbers sj is that the total degree of f p is st−i (q − 1),
+when the exponent of each coordinate xi is reduced to be no more than q − 1 by the
+substitution xqi = xi . We will say that f is of type ξ = (s0 , s1 , . . . , st−1 ). Also we say
+that the corresponding basis monomial T (f ) ∈ MR is of type ξ. (Note that in [4] ξ is
+called a tuple in H and the term type is used for certain other t-tuples in bijection with
+H. However, since we will not use the latter there is Pno risk of confusion.)
+  Let di be the coefficient of xi in the expansion of ( p−1   k n+1
+                                                         k=0 x )     . Explicitly,
+                                ⌊i/p⌋                       
+                                          j n+1     n + i − jp
+                                X
+                           di =      (−1)                        .
+                                 j=0
+                                             j          n
+
+Lemma 3.2. Let di and λj be as defined above. The number of basis monomials in both
+                                                 Q
+M and MR of type ξ = (s0 , s1 , . . . , st−1 ) is t−1
+                                                  j=0 dλj .
+
+Proof: From (3.2) each λj is the sum of n + 1 integers which can be anywhere from 0 to
+                                                                            P
+p − 1. The number of such choices is the same as the coefficient of xλj in ( p−1  k n+1
+                                                                             k=0 x )    .
+                                                                 Qt−1
+Counting the choices for each λj as j runs from 0 to t − 1 we get j=0 dλj .           
+    We can now state the main theorem.
+Theorem 3.3. Let L1 be the set of projective points and let Lr be the set of projec-
+tive (r − 1)-spaces in PG(n, q), and let di and H be as above. For each t-tuple ξ =
+(s0 , s1 , . . . , st−1 ) ∈ H let
+                                    λi = psi+1 − si
+and let
+                                           t−1
+                                           Y
+                                     dξ =      dλi .
+                                                 i=0
+Then the p-adic invariant factors of the incidence matrix A between L1 and Lr are pα ,
+0 ≤ α ≤ (r − 1)t, with multiplicity
+                                       X
+                                  mα =      dξ + δ(0, α)
+                                            ξ∈Hα
+         INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                              7
+
+where
+                       n                                t−1
+                                                        X                      o
+(3.4)              Hα = (s0 , s1 , . . . , st−1 ) ∈ H |     max{0, r − si } = α ,
+                                                             i=0
+
+and
+                                                 
+                                                      1, if α = 0,
+(3.5)                               δ(0, α) =
+                                                      0, otherwise.
+
+Remark 3.4. (1). The theorem was conjectured by Liebler and the second author [15].
+   (2). The multiplicity of 1 among the p-adic invariant factors, m0 , is exactly the p-rank
+of A. From Theorem 3.3, we have
+                                          X
+                         m0 = 1 +                     d(s0 ,s1 ,...,st−1 ) .
+                                       (s0 ,s1 ,...,st−1 )∈H,si ≥r,∀i
+
+
+We mention that d(s0 ,...,st−1) = d(n+1−s0 ,...,n+1−st−1) for each (s0 , . . . , st−1 ) ∈ H, and d0 = 1,
+di = 0 if i < 0, and in fact d(0,0,...,0) = d(n+1,n+1,...,n+1) = 1 and dξ = 0 for all other cases
+that ξ 6∈ H. So the above p-rank formula is the same as the formula of Hamada [12].
+   (3). We also mention that the largest α of the exponents of the p-adic invariant factors
+of A is (r − 1)t. It arises in the case where ξ = (1, 1, . . . , 1). From Theorem 3.3, we find
+that the multiplicity of p(r−1)t is
+                                                                   t
+                                                          n+p−1
+                              m(r−1)t = d(1,1,...,1) =                 ,
+                                                              n
+
+which is one less than the p-rank of η1,n .
+
+   We indicate how we proceed to prove Theorem 3.3. In order to get the Smith normal
+form of A over R, we will find two invertible matrices P and Q−1 with entries in R, such
+that
+                                             A = P DQ−1,
+where D is a |Lr | × |L1 | diagonal matrix with p powers on its diagonal. The matrices Q
+and P will come from basis changes in RL1 and RLr respectively.
+   Let {e1 , e2 , . . . , ev }, where v = |L1 |, be the standard basis of RL1 , and let MR =
+             . . , fv } be the monomial basis of RL1 constructed in Lemma 2.1. For 1 ≤ j ≤ v,
+{f1 , f2 , . P
+let fj = vi=1 qij ei , qij ∈ R, and let Q = (qij ). Then
+                                                     v
+                                                     X
+                                      η1,r (fj ) =         qij η1,r (ei ).
+                                                     i=1
+
+Therefore the columns of AQ are the vectors η1,r (fj ), written with respect to the standard
+basis of RLr . For 1 ≤ j ≤ v, let paj be the largest power of p dividing every coordinate of
+8                        DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+η1,r (fj ). Then we try to factorize AQ as P D, where
+                                    a                          
+                                     p1 0       0    ···    0
+                                    0 pa2 0                    
+                                                               
+                                              ..            .. 
+                                   0             .           . 
+                                    .                          
+                                    ..             p av−1
+                                                            0   
+                             D=   
+                                                            av 
+                                                                ,
+                                   0         ···      0   p 
+                                   0         · · ·         0
+                                                               
+                                    ..        ..           .. 
+                                    .            .          . 
+                                      0       ···           0
+and P is an |Lr | × |Lr | matrix whose first v columns are p1aj η1,r (fj ), j = 1, 2, . . . , v. In
+order to get the Smith normal form of A, we need to have some information on aj . For
+this purpose we need to have some lower bound on the p-adic valuations of the coordinates
+of η1,r (fj ). Let fj be a typical basis monomial T (xb00 xb11 · · · xbnn ) in MR , and let Y ∈ Lr .
+Then the Y -coordinate of η1,r (fj ) is
+                                X
+              η1,r (fj )(Y ) =         fj (Z)
+                             Z⊂Y,Z∈L1
+                               1                X
+                         =                                      T b0 (x0 )T b1 (x1 ) · · · T bn (xn ),
+                              q−1
+                                    x∈Fn+1
+                                       q   \{(0,0,...,0)},x∈Y
+
+
+where in the last summation, x = (x0 , x1 , . . . , xn ) ∈ Fn+1
+                                                            q   . Therefore the coordinates
+of η1,r (fj ) are all multiplicative character sums. Thanks to a theorem of Wan [19], one
+can indeed obtain lower bounds on the p-adic valuations of these multiplicative character
+sums. We discuss Wan’s theorem and its applications in the next section.
+
+                                     4. Wan’s Theorem
+   We adopt the same notation as in Section 2. That is, q = pt , K = Qp (ξq−1) is the
+unique unramified extension of degree t over Qp , R = Zp [ξq−1 ] is the ring of integers in
+K, and p is the unique maximal ideal in R. Define x̄ to be x (mod p) for x ∈ R. Let Tq
+be the set of roots of xq = x in R and let T be the Teichmüller character of Fq , so that
+T (x̄) = x for x ∈ Tq . Then T is a p-adic multiplicative character of Fq of order (q − 1)
+and all multiplicative characters of Fq are powers of T . Following the convention of Ax
+[3], T 0 is the character that maps all elements of Fq to 1, while T q−1 maps 0 to 0 and all
+other elements to 1.
+   For 0 ≤ i ≤ n let Fi (x1 , . . . , xr ) be polynomials of degree di over Fq and let
+                                   χi = T bi    (0 ≤ bi ≤ q − 1)
+be multiplicative characters. We want the p-adic valuation νp (Sq (χ, F )) of the multiplica-
+tive character sum                    X
+                         Sq (χ, F ) =   χ0 (F0 (x)) · · · χn (Fn (x)).
+                                        x∈Frq
+         INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                                                           9
+
+For an integer k ≥ 0 we define σq (k) to be the sum of the digits in the expansion of k
+as a base q number and σ(k) as the sum of the digits in the expansion of k as a base p
+number. Wan’s Theorem ([19], Theorem 3.1) is the following:
+Theorem 4.1. (Wan). Let d = maxi di and q = pt . Then the p-adic valuation of Sq (χ, F )
+is at least                             Pn
+                          t−1       1            ℓ       
+                          X     r − q−1  i=0 σq (p bi )di
+                                                           .
+                          ℓ=0
+                                          d
+   Here we state a slightly stronger version of the theorem, which follows immediately
+from the proof in [19]:
+Theorem 4.2.
+                                                       Pn
+                                             n r − 1
+                                           t−1                   ℓ       o
+                                                        i=0 σq (p bi )di
+                                           X       q−1
+                    νp (Sq (χ, F )) ≥     max 0,                           .
+                                      ℓ=0
+                                                         d
+  We will use this theorem only in the case where each Fi is a linear homogeneous function.
+For the convenience of the reader we specialize the proof given in [19].
+Theorem 4.3. For each i, 0 ≤ i ≤ n, let F i (x̄) = γ̄i1 x̄1 + · · ·+ γ̄ir x̄r be a linear functional
+on Frq . Then
+                                  t−1                         n
+                                  X                    1 X
+                νp (Sq (χ, F )) ≥     max{0, r −                   σq (pℓ bi )}.
+                                  ℓ=0
+                                                   q  −   1  i=0
+
+Proof: We will write
+                                Fi (x) = γi1 x1 + · · · + γir xr
+to represent the lifted functions from Tqr to R with γij = T (γ̄ij ). Using the congruence
+                                                              r
+                                              T (x̄) ≡ xq (mod q r )
+for all x ∈ R we get
+                                     X                   b0 qr                  bn qr
+(4.1)                Sq (χ, F ) ≡              F0 (x)             · · · Fn (x)             (mod q r ).
+                                     x∈Tq r
+
+Expanding (4.1) we get
+                                                   Sq (χ, F ) ≡
+
+                                     n                             n Y
+                                                                   Y r                     r X
+                  X                  Y             bi q r                           kij
+                                                                                           Y         P
+                                                                                                          i kij
+                                                                                                                  
+(4.2)                                                                         γij                     x               (mod q r )
+                                     i=0
+                                              ki1 , . . . , kir     i=0 j=1                j=1 x∈Tq
+        ki1 + · · · + kir = bi q r
+              0≤i≤n
+We use the formula of Legendre, νp (k!) = (k − σ(k))/(p − 1) and get that the p-adic
+valuation of the multinomial coefficient part of (4.2) is
+                n                   r                           n  r                  
+          1 X          r
+                                   X                      1 X X
+(4.3)              bi q − σ(bi ) −     (kij − σ(kij )) =               σ(kij ) − σ(bi ) .
+        p − 1 i=0                  j=1
+                                                         p − 1 i=0 j=1
+10                       DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+For the Teichmüller set Tq we have
+                              
+                    X          0,      if (q − 1) does not divide k,
+                          k
+(4.4)                    x =     q,     if k = 0,
+                              
+                    x∈Tq         q − 1, if (q − 1)|k and k > 0.
+Therefore, in (4.2) we only need to consider those terms for which
+                                Xn
+(4.5)                               kij ≡ 0 (mod q − 1)
+                                    i=0
+
+for all j = 1, 2, . . . , r. Since k ≡ σq (k) (mod q − 1), we also have
+                                     Xn
+(4.6)                                   σq (kij ) ≡ 0 (mod q − 1).
+                                  i=0
+                      Pr
+Given kij such that j=1 kij = bi q r for 0 ≤ i ≤ n and (4.5) is satisfied, assume that s
+coordinates of the vector     n          n               n
+                              X          X               X
+                            (      ki1 ,   ki2 , . . . ,   kir )
+                                    i=0         i=0                i=0
+are not identically 0. Then the same is true for the corresponding entries of the vector
+                           n
+                           X            n
+                                        X                    n
+                                                             X
+(4.7)                    (   σq (ki1 ),   σq (ki2 ), . . . ,   σq (kir )).
+                            i=0               i=0                   i=0
+
+Summing up the entries of the vector in (4.7) we get
+                                 Xn       Xn X  r               
+(4.8)                s(q − 1) −     bi ≤           σq (kij ) − bi .
+                                        i=0           i=0     j=1
+
+We note that for Pn a non-negative      integer ℓ, (4.6) still holds with σq (kij ) replaced by
+     ℓ                     ℓ
+σq (p kij ). Also i=0 σq (p kij ) is not identically 0 for the same s subscripts of j. Thus we
+have                           n                n X  r                          
+                             X                  X
+                                        ℓ                     ℓ             ℓ
+                  s(q − 1) −       σq (p bi ) ≤          σq (p kij ) − σq (p bi ) .
+                              i=0                   i=0      j=1
+                                                       P
+Noting that the right-hand side is non-negative since rj=1 kij = bi q r , we sum over ℓ to
+get
+         t−1                     n                      n  r                  
+         X                    X
+                                         ℓ       q−1X X
+             max 0, s(q − 1) −      σq (p bj ) ≤               σ(kij ) − σ(bi ) ,
+         ℓ=0                    i=0
+                                                 p − 1 i=0 j=1
+using the fact that
+                                    t−1
+                                    X                       q−1
+                                          σq (pℓ k) =           σ(k).
+                                    ℓ=0
+                                                            p−1
+Comparing with (4.3) we get that each term of (4.2) (with kij satisfying (4.5)) has p-adic
+valuation at least
+             t−1                  n             Xt−1                    n            
+             X                1 X          ℓ                          1 X          ℓ
+  t(r − s) +     max 0, s −           σq (p bi ) ≥     max 0, r −             σq (p bi ) .
+             l=0
+                            q − 1 i=0              l=0
+                                                                    q − 1 i=0
+         INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                                              11
+
+This completes the proof.                                                                                             
+
+   We now apply Wan’s theorem to our situation. Let f = T (xb00 xb11 · · · xbnn ) ∈ MR be a
+basis monomial. We use Theorem 4.3 to give a lower bound on the p-adic valuation of the
+coordinates of η1,r (f ). Note that the coordinates of η1,r (f ) are indexed by the r-spaces in
+Lr . An r-subspace Y of V = Fn+1 q       can be defined by a system of (n + 1 − r) independent
+linear homogeneous equations. Putting the n + 1 − r equations in reduced row echelon
+form, we have r coordinates which can run freely through Fq and the remaining n + 1 − r
+coordinates are linear functions of those r coordinates. Without loss of generality we
+label the free coordinates (x0 , . . . , xr−1 ) = x and express the defining equations of Y as
+xi = Fi (x) for (r ≤ i ≤ n). The Y -coordinate of η1,r (f ) is:
+
+                         1           X
+(4.9) η1,r (f )(Y ) =                                 T b0 (x0 ) · · · T br−1 (xr−1 )T br (Fr (x)) · · · T bn (Fn (x)).
+                        q−1
+                              x∈Fq r \{(0,0,...,0)}
+
+
+Lemma 4.4. Let f (x0 , . . . , xn ) = T (x0 b0 · · · xn bn ) be a nonconstant basis monomial in
+MR . Then every coordinate of the image vector η1,r (f ) is divisible by pα with
+
+                                                t−1
+                                                X
+(4.10)                                   α=             max{0, r − si },
+                                                i=0
+
+
+where (s0 , s1 , . . . , st−1 ) is the type of f as defined in (3.3).
+
+Proof: Let Y be an arbitrary r-space in Lr . By the above discussion, we assume that
+Y is defined by xi = Fi (x), i = r, r + 1, . . . , n and x = (x0 , x1 , . . . , xr−1 ) ∈ Frq . The
+Y -coordinate of η1,r (f ) is then given by (4.9), and by Theorem 4.3, we have
+
+                                             t−1                             n
+                                             X                          1 X
+                      νp (η1,r (f )(Y )) ≥            max{0, r −                σq (pℓ bi )}.
+                                              ℓ=0
+                                                                      q − 1 i=0
+
+Recalling
+    Pn thatℓ the type of f is denoted by (s0 , s1 , . . . , st−1 ) and noting that st−ℓ =
+ 1
+q−1   i=0 σq (p bi ) (reading st as s0 ) for all ℓ = 0, 1, . . . , t − 1, we have
+
+
+                                                           t−1
+                                                           X
+                               νp (η1,r (f )(Y )) ≥              max{0, r − si }.
+                                                           i=0
+
+
+This completes the proof.                                                                                             
+
+ Let Q be the basis change matrix between the standard basis and the monomial basis
+MR = {f1 , f2 , . . . , fv } of RL1 (as used in Section 3). Using Lemma 4.4, we see that one
+12                        DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+can factorize AQ as P D, where
+                                 α                         
+                                 p 1 0     0    ···    0
+                                 0 pα2 0                   
+                                                           
+                                        ..              .. 
+                                 0          .            . 
+                                 .                         
+                                 ..           p αv−1
+                                                       0    
+                              D=
+                                
+                                                        αv 
+                                                            ,
+                                 0     ·  · ·    0   p     
+                                 0     ···            0 
+                                                           
+                                 ..     . ..           .
+                                                        .. 
+                                 .                         
+                                  0     ···            0
+pαi corresponds to the basis monomial fi ∈ MR with type (s0 , s1 , . . . , st−1 ),
+                                            t−1
+                                            X
+                                     αi =         max{0, r − sj },
+                                            j=0
+
+and P is an |Lr |×|Lr | matrix whose first v columns are p1αi η1,r (fi ), i = 1, 2, . . . , v. We still
+need to show that D (with the diagonal entries suitably arranged) is indeed the Smith
+normal form of A.
+
+                  5. p-Filtrations and Smith Normal Form Bases
+   Let R = Zp [ξq−1 ] with maximal ideal p = pR and residue field Fq , and let η1,r : RL1 →
+  Lr
+R be the map defined before. In this section we prove that there exists a basis B of RL1
+whose reduction modulo p is the monomial basis of FLq 1 such that the matrix of η1,r with
+respect to B and some basis of RLr is the Smith normal form of η1,r . We begin with some
+general results on injective homomorphisms of free R-modules.
+  For any free R module M we set M = M/pM and for any R-submodule L of M, let
+L = (L + pM)/pM be the image in M .
+  Let φ : M → N be an injective homomorphism of free R-modules of finite rank, with
+rank M = m ≥ 1.
+  Let
+                             N ′ = {x ∈ N | ∃j ≥ 0, pj x ∈ Im φ}
+Then N ′ is the smallest R-module direct summand of N containing Im φ, (sometimes
+called its purification) and is also of rank m. The invariant factors of φ stay the same if
+we change the codomain to N ′ . This will often allow us to reduce to the case rank N = m.
+  Define
+                        Mi = {m ∈ M | φ(m) ∈ pi N}, i = 0, 1, ...
+     Then we have a filtration
+                                       M = M0 ⊇ M1 ⊇ · · ·
+of M and the filtration
+                                      M = M0 ⊇ M1 ⊇ · · ·
+of M .
+        INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                    13
+
+  Since φ is injective, and N ′ / Im φ has finite exponent, it follows that there exists a
+smallest index ℓ such that M ℓ = 0. So we have a finite filtration
+                            M = M 0 ⊇ M 1 ⊇ · · · ⊇ M ℓ = {0}.
+Note that the inclusions need not be strict, though the last one is, by minimality of ℓ.
+Proposition 5.1. For 0 ≤ i ≤ ℓ − 1, pi is an invariant factor of φ with multiplicity
+dim(M i /M i+1 ).
+Proof: The theory of modules over PIDs says there are bases of M and N ′ such that φ
+is represented by an m × m diagonal matrix whose entries are the invariant factors of φ.
+From this matrix we see that the multiplicity of pi is dim(M i /M i+1 ).              
+   Let us start with a basis B ℓ−1 of M ℓ−1 and extend it to a basis of M ℓ−2 by adding a
+set B ℓ−2 of vectors and so on until we have a basis
+                                 B = B0 ∪ B 1 ∪ . . . ∪ B ℓ−1
+of M . At each stage we also select a set Bi ⊂ Mi of preimages of Bi and expand the sets
+                                            ℓ−1
+in the same way. The resulting set B = ∪i=0     Bi is a basis of M, by Nakayama’s lemma.
+   We show that this basis can be used to compute the Smith normal form of φ, namely
+that there is a basis C of N such that the matrix of φ with respect to B and C is the Smith
+normal form.
+   Now for e in Bi , we have pi k φ(e), so y = p1i φ(e) is an element of N ′ . The elements
+y thus obtained from all elements of B are linearly independent elements of N ′ , since φ
+is injective. Moroever, the index of Im φ in the R-submodule of N ′ generated by these
+elements y is equal to the index of Im φ in N ′ by the proposition. Therefore, these elements
+y form a basis of N ′ . The matrix of φ with respect to B and any basis of N obtained by
+extending this basis will then be in Smith normal form.
+   For convenience, we introduce a special name for bases such as B above.
+                                                                                  ℓ−1
+Definition 5.2. We will call a basis B of M an SNF basis of M for φ if B = ∪i=0       Bi ,
+where for each i we have Bi ⊆ Mi and Bi maps bijectively to a basis of M i /M i+1 under
+the composite map Mi → M i → M i /M i+1 .
+  We now apply the above general theory to our situation. We will look at the case where
+M = RL1 , N = RLr , φ = η1,r . Let G = GL(n + 1, q). Then G acts on L1 and Lr and the
+map η1,r is an injective homomorphism of RG-modules, so the Mi are RG-modules and
+the M i are Fq G-modules.
+  We will use the following special properties of the Fq G-module FLq 1 .
+Proposition 5.3.     (1) Two basis monomials of the same type generate the same Fq G-
+      submodule of FLq 1 .
+  (2) Every Fq G-submodule of FLq 1 has a basis consisting of of all basis monomials in
+      the submodule.
+Proof. Part (1) is immediate from [4], Theorem B. ( The field in [4] is taken to be an
+algebraically closed field k, not Fq , but it follows from [4], Theorem A that in fact all
+the kG-submodules of k L1 are simply scalar extensions of Fq G-submodules of FLq 1 , so for
+14                      DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+example [4, Theorems A, B] hold also over Fq .) Let S be an Fq G-submodule of FLq 1 and
+let K ⊆ H ∪ {(0, . . . , 0)} be the set of tuples of the composition factors of S. Let S ′ be
+the Fq G-submodule generated by all basis monomials with tuples in K. By [4], Theorem
+B, S ′ is the smallest Fq G-submodule such that the set of tuples of its composition factors
+contains K, so S ′ = S. Hence, by [4], Theorem B, in the expression of any element of S
+as a linear combination of basis monomials, only basis monomials with tuples in K occur,
+proving (2).                                                                               
+Corollary 5.4. RL1 has an SNF basis for η1,r whose image in FLq 1 is the monomial basis.
+Proof: By Proposition 5.3(2) we can choose Bi in the construction above to be the set
+of monomials in M i which are not in M i+1 .                                       
+  Whenever we have a basis B of RL1 whose reduction modulo p is the monomial basis,
+the type of an element of B will always mean the type of its image in the monomial basis.
+Corollary 5.5. Let B be an SNF basis of RL1 for η1,r whose image in FLq 1 is the monomial
+basis. Then the invariants corresponding to two elements of B of the same type are equal.
+Proof: Let e, f ∈ B be two such basis elements, with images e and f . Then
+                      e ∈ Mj    ⇐⇒      e ∈ M j (def. of SNF basis)
+                                ⇐⇒      f ∈ M j (Proposition 5.3(1))
+                                ⇐⇒      f ∈ Mj (def. of SNF basis).
+
+                                                                                             
+
+     6. Jacobi Sums and The Action of The General Linear Group on RL1
+   In this section we will prove a refinement of Corollary 5.4 (see Lemma 6.5 for details).
+In order to prove this refinement, we need to use Jacobi sums and the action of the general
+linear group on RL1 . We first define Jacobi sums.
+   Let T be the Teichmüller character of Fq defined in Section 2, where q = pt . We know
+that T is a p-adic multiplicative character of Fq of order (q − 1) and all multiplicative
+characters of Fq are powers of T . Again we adopt the convention that T 0 is the character
+that maps all elements of Fq to 1, while T q−1 maps 0 to 0 and all other elements to 1.
+   For any two integers b0 and b1 , we define
+                                              X
+(6.1)                       J(T b0 , T b1 ) =   T b0 (x0 )T b1 (1 − x0 )
+                                          x0 ∈Fq
+
+From the above definition and our convention on T 0 and T q−1 , we see that if b0 6≡ 0 (mod
+q − 1), then
+                            J(T b0 , T 0 ) = 0, and J(T b0 , T q−1 ) = −1.
+Also we have J(T −1 , T ) = 1. The Jacobi sum J(T b0 , T b1 ) lies in R = Zp [ξq−1 ]. Naturally
+we want to know its p-adic valuation. Using Stickelberger’s theorem on Gauss sums [18]
+(see [9] for further reference) and the well known relation between Gauss and Jacobi sums,
+we have
+          INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                          15
+
+Theorem 6.1. Let b0 and b1 be integers such that bi 6≡ 0 (mod q − 1), i = 0, 1, and
+b0 + b1 6≡ 0 (mod q − 1). For any integer b, we use σ(b) to denote the sum of digits in the
+expansion of the least nonnegative residue of b modulo q − 1 as a base p number. Then
+
+                                                     σ(b0 ) + σ(b1 ) − σ(b0 + b1 )
+                         νp (J(T −b0 , T −b1 )) =                                  .
+                                                                p−1
+
+In other words, the number of times that p divides J(T −b0 , T −b1 ) is equal to the number
+of carries in the addition b0 + b1 (mod q − 1).
+
+  We will now construct an element of RG with certain special properties. For this
+purpose, we will first describe the action of G on RL1 . We think of elements of L1 in
+homogeneous coordinates as row vectors and elements of G as matrices acting by right
+multiplication. Then RL1 is the left RG-module given in the following way. For each
+function f ∈ RL1 , the function gf is given by
+
+                                    (gf )(Z) = f (Zg),             Z ∈ L1 .
+
+   Let fi = T (xb00 xb11 · · · xbnn ) ∈ MR be an arbitrary basis monomial. Let ξ = ξq−1 , a
+primitive (q − 1)th root of unity in the Teichmüller set Tq ⊂ R, and let ξ¯ its reduction
+modulo p. We define gℓ ∈ G to be the element which replaces x0 by x0 + ξ¯ℓ x1 and leaves
+all other xi unchanged. Then
+                                                                            
+                                  gℓ fi = T (x0 + ξ¯ℓ x1 )b0 xb11 · · · xbnn .
+
+          Pq−2 −ℓ
+Let g =    ℓ=0 ξ gℓ ∈ RG. The following lemma gives us gfi .
+
+
+Lemma 6.2. Let fi and g be as given. Then
+                     
+                     
+                                                  0,                              if b0 = 0
+                                  T (x0q−2 xb11 +1xb22 · · · xbnn ),
+                     
+                                                                                   if b0 = q − 1
+             gfi =
+                     
+                          q(1 − T (x0q−1 )) − 1 T (xb11 +1 xb22 · · · xbnn ),     if b0 = 1
+                     
+                           −J(T −1 , T b0 )T (x0b0 −1 xb11 +1 xb22 · · · xbnn ),   otherwise.
+
+Proof: First note that
+
+                                           J(T −1 , T 0 ) = 0,
+                                         J(T −1 , T q−1 ) = −1,
+
+so the cases b0 = 0 and b0 = q − 1 are really covered by the general case. Therefore we
+will only consider two cases.
+16                           DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+Case 1. b0 6= 1. First assume that x0 and x1 are both nonzero. We have
+                   q−2
+                   X
+(6.2)    gfi =           ξ −ℓ gℓ fi
+                   ℓ=0
+                                          q−2
+                                          X
+(6.3)         =    T (xb11 · · · xbnn )          T −1 (ξ¯ℓ )T b0 (x0 + ξ¯ℓ x1 )
+                                          ℓ=0
+                                                                                  
+                                          X                  x1 u b0         x1 u
+(6.4)         =    T (xb11 · · · xbnn )          T   −1
+                                                          (−     )T   1 − (−      ) T (−1)T (x0b0 −1 x1 )
+                                          u∈Fq
+                                                              x0              x0
+
+(6.5)         = −J(T −1 , T b0 )T (x0b0 −1 xb11 +1 xb22 · · · xbnn ).
+If x1 = 0 we verify directly that (6.3) and (6.5) are both zero, so the formula is still
+valid. If x0 = 0, since b0 6= 1, we see that (6.5) is 0; and (6.3) is also 0, since a nontrivial
+(multiplicative) character summed over Fq is zero. Therefore the formula still holds.
+Case 2. b0 = 1. In this case
+                                                                   q−2
+                                                                   X
+                              gfi = T (xb11 xb22 · · · xbnn )            T (ξ¯−ℓ x0 + x1 ).
+                                                                   ℓ=0
+
+If x0 = 0, then gfi = (q − 1)T (xb11 +1 xb22 · · · xbnn ). If x0 6= 0 but x1 = 0, then clearly we have
+gfi = 0. If x0 6= 0 and x1 6= 0, then using the same calculations as in the case b0 6= 1, we
+have
+                gfi = −J(T −1 , T )T (xb11 +1 xb22 · · · xbnn ) = −T (xb11 +1 xb22 · · · xbnn ).
+In summary, the formula for gfi in this case is
+                                                     
+                           q(1 − T (x0q−1 )) − 1 T (xb11 +1 xb22 · · · xbnn ).
+This completes the proof.                                                                                   
+
+Corollary 6.3. Let fi = T (xb00 xb11 · · · xbnn ) ∈ MR be a basis monomial, and let g(j) =
+Pq−2 −ℓ               th
+ ℓ=0 ξ gℓp−j be the j    Frobenius analog of g in Lemma 6.2 above. Then
+                  
+                  
+                                               0,                          if b0 = 0
+                  
+                                q−1−pj b1 +pj b2             bn
+                             T (x0         x1        x · · · x ),           if b0 = q − 1
+         g(j)fi =                q−1             2 b1 +pj nb2
+                   q(1 − T (x0 )) − 1 T (x1
+                  
+                                                                       bn
+                                                             x2 · · · xn ), if b0 = pj
+                              j              b  −p j b +pj
+                       −J(T −p , T b0 )T (x00 x11 xb22 · · · xbnn ), otherwise.
+                  
+
+Proof: Let ρ denote the Frobenius automorphism of R, which maps an element of
+                                                                                      j
+the Teichmüller set Tq to its pth power, and let y = (y0 , . . . , yn ) = (xp0 , . . . , xpn ). We can
+                                                                                              j
+
+
+write fi (x) = fiρ (y) = T (y0b0 p · · · ynbn p ). We observe that gℓp−j replaces y0 by y0 + ξ¯ℓ y1 .
+                  −j              −j           −j
+
+
+Therefore we can apply the previous lemma to get
+                   
+                   
+                                                     0,                                if b0 = 0
+                   
+                                     q−2 b1 p−j +1 b2 p−j       bn p−j
+          −j                      T (y0 y1            y    ···y         ),              if b0 = q − 1
+   g(j)fiρ (y) =                     q−1           2b1 p−j +1 b2np−j        bn p−j
+                   
+                       q(1 − T (y0 )) − 1 T (y1              y2      · · · yn      ), if b0 = pj
+                                                  −j      −j        −j
+                     −J(T −1 , T b0 p )T (y0b0 p −1 y1b1 p +1 y2b2 p · · · ynbn p ), otherwise.
+                                     −j                                           −j
+         INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                              17
+
+Substituting x back in and noting that J(χp , ψ p ) = J(χ, ψ) we get the result.                      
+  For each basis monomial in MR with at least one exponent strictly between 0 and q −1,
+we want to construct an element of RG which acts as the identity on that basis monomial
+and annihilates all other members of MR .
+Lemma 6.4. Let MR = {f1 , f2 , . . . , fv } be the monomial basis of RL1 . For each fi =
+T (xb00 xb11 · · · xbnn ) ∈ MR with some bj strictly between 0 and q − 1, there is an element
+hi ∈ RG with the following property. If
+                                    f = c1 f1 + c2 f2 + · · · + cv fv
+is any element in RL1 then
+                                                 hi f = ci fi .
+Proof: We will construct the required hi in two steps. Let H denote the subgroup
+of diagonal matrices of G. Then each basis monomial in MR spans a rank one RH-
+submodule of RL1 , which is the direct sum of all such submodules. Two basis monomials
+                                            b′ b′         b′
+fi = T (xb00 xb11 · · · xbnn ) and fj = T (x00 x11 · · · xnn ) afford the same character of H if and only
+if bi ≡ b′i mod q − 1 for 0 ≤ i ≤ n.
+   Since the order of H is not divisible by p, for each character χ of H, the group ring
+RH contains an idempotent element projecting onto the χ-isotypic component of RL1 ,
+the span of all the basis monomials affording χ.
+   If none of the exponents the of fi is divisible by q − 1, then no other basis monomials
+afford the same character as fi and we can take hi to be the above idempotent. Now
+suppose that some exponents of fi are divisible by q − 1. We proceed successively for each
+exponent of fi which is either 0 or q − 1. Without loss of generality, assume that fi has
+b0 = q − 1. We construct an element h ∈ RG which annihilates every basis monomial in
+MR for which b0 = 0 and acts as the identity on fi . (If fi instead has b0 = 0, then the
+element we want is 1 − h.)
+   Without loss of generality we will take b1 = a1,t−1 pt−1 + · · · + a1,0 to be an exponent
+lying strictly between 0 and q − 1 with 0 < a1,j < p − 1 for some j. Then we take the
+element h1 = g(j) ∈ RG from Lemma 6.3 that shifts pj from b0 to b1 . We get
+                                                      j       j          n
+                                h1 fi = T (x0q−1−p xb11 +p xb22 · · · xbn ).
+If e is any other basis monomial of the form e = T (x0q−1 xb11 · · · ), then we similarly have
+                                                          j       j
+                                    h1 e = T (x0q−1−p xb11 +p · · · );
+and if x0 has exponent 0 in e then from Corollary 6.3, we have
+                                                  h1 e = 0.
+Next we set h2 = g ′ (j) ∈ RG to be the analog of g(j) but with the roles of x0 and x1
+interchanged. Noting that here b1 + pj 6= pj (we assumed that 0 < b1 < q − 1), we get
+                                    j        j
+            h2 h1 fi = −J(T −p , T b1 +p )fi
+                                    j        j
+             h2 h1 e = −J(T −p , T b1 +p )e,           if the exponent of x0 in e is q − 1
+             h2 h1 e = 0 otherwise.
+18                         DAVID B. CHANDLER, PETER SIN, QING XIANG
+                                                                             j       j
+Since there is no carry in the sum pj + b1 , the Jacobi sum J(T −p , T b1 +p ) is a unit in R
+(cf. Lemma 6.1). Hence the element h of RG we want is − −pj 1 b1 +pj h2 h1 .
+                                                            J(T   ,T      )
+   We can repeat the above process for each exponent of fi which is divisible by q − 1.
+The product of all the elements we have constructed is the element hi ∈ RG which kills
+every basis monomial in MR except fi .                                                      
+     We now prove the main result in this section.
+Lemma 6.5. Assume q > 2. There exists an SNF basis of RL1 for η1,r , whose reduction
+modulo p is M, and which contains all the basis monomials of MR having at least one
+exponent lying strictly between 0 and q − 1.
+                                                         ℓ−1
+Proof: By Corollary 5.4, there exists an SNF basis B = ∪j=0  Bj of RL1 for η1,r such that
+the reduction of B modulo p is M. Let f ∈ B, and let the reduction of f modulo p be
+                                      f = xb00 xb11 · · · xbnn ∈ M,
+with some bj satisfying 0 < bj < q−1. Let MR = {f1 , f2 , . . . , fv } with f1 = T (xb00 xb11 · · · xbnn ),
+where v = |L1 |. We write
+                               f = c1 f1 + c2 f2 + · · · + cv fv , ci ∈ R.
+Since f = f1 , we see that c1 = 1, hence c1 is a unit in R. Since there is an exponent
+bj lying strictly between 0 and q − 1, by Lemma 6.4, we can find h1 ∈ RG such that
+h1 f = c1 f1 . In the notation of Definition 5.2 with M = RL1 , we see that if f ∈ Bj , then
+f1 ∈ Mj since Mj is an RG-submodule , so B′ = (B \ {f }) ∪ {f1} is again an SNF basis of
+RL1 for η1,r . We can repeat this process for every element in B whose reduction modulo p
+has one exponent strictly lying between 0 and q − 1. At the end, we obtain the required
+SNF basis of RL1 for η1,r .                                                               
+  We will use M′R to denote the special SNF basis of RL1 for η1,r produced by Lemma 6.5.
+Again the type of f ∈ M′R is defined to be that of f ∈ M.
+Lemma 6.6. The invariants of η1,r corresponding to two elements of M′R of types (s0 , . . . , st−1 )
+and (s1 , s2 , . . . , st−1 , s0 ), respectively, are equal.
+Proof: We may assume t ≥ 2 since there is nothing to prove otherwise. For any type
+ξ ∈ H, we can always find a basis monomial f ∈ MR of type ξ and with at least
+one exponent lying strictly between 0 and q − 1. Hence f ∈ M′R . By Corollary 5.5,
+the invariants of η1,r corresponding to two elements in M′R of the same type are equal.
+Therefore we may assume that the two elements of M′R in the statement of the lemma
+are actually in MR .
+  The Frobenius field automorphism
+                                           ρ : Fq → Fq
+                                               xi 7→ xpi
+
+
+applied to the coordinates of V is an automorphism of the projective geometry. It maps
+points to points, subspaces to subspaces, and preserves incidence . The image of a point
+Z = (x0 , . . . , xn ) is Z ρ = (xp0 , . . . , xpn ) and for an r-subspace Y , Y ρ is the r-subspace
+          INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                               19
+
+containing the images of all the points incident with Y . Given a monomial function
+fi = T (xb00 · · · xbnn ) we have
+                                          fiρ = T (xpb       pbn
+                                                    0 · · · xn ).
+                                                      0
+
+
+   Clearly if fi is of type (s0 , . . . , st−1 ) then fiρ is of type (st−1 , s0 , . . . , st−2 ) because λj
+becomes λj+1 in (3.2). It is also clear that
+                                             fi (Z ρ ) = fiρ (Z)
+so that
+                                   η1,r (fi )(Y ρ ) = η1,r (fiρ )(Y ).
+As Y runs through RLr so does Y ρ . Thus, the coordinates of η1,r (fi ) are the same as the
+coordinates of η1,r (fi ρ ) but permuted by ρ, so the invariants corresponding to fi and fiρ
+are equal.                                                                               
+
+                                7. The Proof of Theorem 3.3
+  Our aim in this section to prove Theorem 3.3 and we will achieve this by proving the
+more detailed result Theorem 7.2 below. Our proof depends on Lemma 4.4, which gives
+lower bounds on the p-adic valuations of the coordinates of η1,r (f ), where f ∈ MR , and
+the results in Section 5 and 6.
+  We first prove a lemma.
+Lemma 7.1. Let f be a nonconstant basis monomial in MR . Then p does not divide
+η1,r (f ) if and only if f has type (s0 , s1 , . . . , st−1 ), with sj ≥ r for all 0 ≤ j ≤ t − 1.
+Proof: Let f be the image modulo p of f . Then p does not divide η1,r (f ) if and only if
+the image of f under the induced map η 1,r : FLq 1 → FLq r is nonzero. Suppose that sj < r
+for some j. By Lemma 4.4, p|η1,r (f ). That is, only those basis monomials f of type
+(s0 , s1 , . . . , st−1 ), where sj ≥ r for all 0 ≤ j ≤ t − 1, could possibly have nonzero image
+under η 1,r . On the other hand, by Hamada’s formula, rank of η 1,r is equal to one plus the
+number of f ’s with this property. Therefore, the images of all such basis monomials must
+be linearly independent, in particular, nonzero. Hence p 6 |η1,r (f ), if and only if f has type
+(s0 , s1 , . . . , st−1 ), where sj ≥ r for all 0 ≤ j ≤ t − 1. This completes the proof.      
+
+Theorem 7.2. Let M′R = {f1′ , f2′ , . . . , fv′ } with f¯1′ = 1 ∈ M. Let the type of fi′ , 2 ≤ i ≤ v,
+     (i) (i)           (i)
+be (s0 , s1 , . . . , st−1 ) and let pβi be the invariant of η1,r corresponding to fi′ . Then
+                                             t−1
+                                             X                     (i)
+                                      βi =         max{0, r − sj }.
+                                             j=0
+
+
+Proof: We shall assume that t ≥ 2. When t = 1 a similar and easier argument works,
+but we omit the details to keep the notation simple and the argument clear, since this
+                                         P                     (i)
+case is already known [16]. Let αi = t−1     j=0 max{0, r − sj } and let fi ∈ MR be the basis
+monomial which has the same reduction modulo p as fi′ , namely fi = T (f¯i′). We use the
+notation of Definition 5.2 with M = RL1 and φ = η1,r . By Lemma 4.4, we have fi ∈ Mαi .
+Since the image of f¯i = f¯i′ in M βi /M βi +1 is not zero, it follows that αi ≤ βi .
+20                           DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+   Suppose by way of contradiction that βk > αk for some k. Let fk = T (xb00 xb11 · · · xbnn ) be
+of type (s0 , s1 , . . . , st−1 ) (here we suppressed the superscript (k) of sj to keep the notation
+simple). Assume that we have picked k so that if αj < αk then αj = βj . By Lemma 6.6
+we can assume for convenience that s1 = min{s0 , . . . , st−1 }. We have
+                                        λ0 = ps1 − s0 ≤ n(p − 1)
+with equality only if s0 = s1 = · · · = st−1 = n and
+                                            λ1 = ps2 − s1 ≥ 1.
+  We note that the case s0 = s1 = · · · = st−1 = n will not occur by our assumption
+that βk > αk . The reason is as follows. If fk has type (s0 , s1 , . . . , st−1 ) = (n, n, . . . , n),
+by Lemma 7.1, we see that p 6 |η1,r (fk ). Since f¯k′ = f¯k , we have p 6 |η1,r (fk′ ). But the
+invariant corresponding to fk′ is pβk , and we assumed that βk > αk = 0, so p|η1,r (fk′ ), a
+contradiction.
+  By Lemma 5.5, basisPvectors in M′R of the same type correspond to the same invariant,
+                        n
+so in the sum λ0 =      i=0 ai,0 we can assume that a0,0 = 0, and we can also assume
+that a1,0 <Pp − 1 since the case s0 = s1 = · · · = st−1 = n has been excluded. In the
+sum λ1 = ni=0 ai,1 , we can assume that a0,1 ≥ 1. By these assumptions, we see that
+0 < p ≤ b0 < q − 1, hence from our definition of M′R we have
+                                                     fk′ = fk .
+   Since the exponent b0 in fk is not equal to 1, applying the group ring element h ∈ RG
+in Lemma 6.2, we get
+(7.1)                   hfk′ = hfk = −J(T −1 , T b0 )T (xb00 −1 xb11 +1 xb22 · · · xbnn ).
+Set T (xb00 −1 xb11 +1 xb22 · · · xbnn ) := fℓ ∈ MR . The type of fℓ is (s0 , s1 + 1, s2 , . . . , st−1 ) because
+we have increased λ0 by p and decreased λ1 by 1. Also note that b0 − 1 is still strictly
+between 0 and q − 1, so fℓ = fℓ′ ∈ M′R . As for the coefficient of fℓ in (7.1), Lemma 6.1
+tells us that p divides J(T −1 , T b0 ) exactly once because when 1 is added to q − 1 − b0 there
+is exactly one carry: from the ones place to the p place of the sum. Since pβk |η1,r (fk′ ) and
+η1,r is an RG-module homomorphism, we have
+                                                 pβk |η1,r (hfk′ ).
+Since p k J(T −1 , T b0 ), we get
+                                             p(βk −1) | η1,r (fℓ′ ),
+where the type of fℓ′ is (s0 , s1 + 1, s2 , . . . , st−1 ). Since we assumed that αk was the smallest
+such that αk < βk , we must conclude that
+              t−1
+              X                            t−1
+                                           X
+                    max{0, r − sj } =               max{0, r − sj } + max{0, r − (s1 + 1)}.
+              j=0                        j=0,j6=1
+
+That is, s1 ≥ r. Since s1 is assumed to be the smallest among sj , 0 ≤ j ≤ t − 1, we see
+that
+                         sj ≥ r, 0 ≤ j ≤ t − 1, and hence αk = 0.
+By Lemma 7.1, p 6 |η1,r (fk ), so p 6 |η1,r (fk′ ) since fk′ = fk . However we have assumed that
+βk > αk = 0, that is, p|η1,r (fk′ ). This is a contradiction. The theorem is proved.          
+        INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                     21
+
+  The following corollary is immediate.
+Corollary 7.3. The monomial basis MR is an SNF basis of RL1 for the map η1,r and
+the invariant of η1,r corresponding to a monomial of type (s0 , . . . , st−1 ) is equal to
+                                    t−1
+                                    X
+                                           max{0, r − sj }.
+                                     j=0
+
+Remark 7.4. We have seen that, for each r, the RGL(n + 1, q) homomorphism η1,r
+defines a filtration {M i } of FLq 1 by Fq GL(n + 1, q)-modules. In the case r = n, it follows
+from Theorem 7.2 and [4], Theorems A and B, that this filtration is equal to the radical
+filtration, the most rapidly descending filtration with semisimple factors. Equivalently,
+Mi = J i (FLq 1 ), where J is the Jacobson radical of the group algebra Fq GL(n + 1, q).
+
+8. The Invariant Factors of the Incidence between points and r-flats in
+                                 AG(n, q)
+   In this section, we consider the incidence between points and r-flats in the affine geom-
+etry AG(n, q). We will view AG(n, q) as obtained from PG(n, q) by deleting a hyperplane
+and all the subspaces it contains. Let H0 be the hyperplane of PG(n, q) given by the
+equation x0 = 0. Then for any integer r, 0 ≤ r ≤ n, the set of r-flats of AG(n, q) is
+                             Fr = {Y \ (Y ∩ H0 ) | Y ∈ Lr+1}.
+(The empty set is not considered as an r-flat for any r.) In particular, the set of points
+of AG(n, q) is F0 . We define the incidence map
+                                       ′
+(8.1)                                 η0,r : ZF0 → ZFr
+            ′
+                     P                                                        ′
+by letting η0,r (Z) = Y ∈Fr ,Z⊂Y Y for every Z ∈ F0 , and then extending η0,r    linearly to
+  F0                       ′                        Fr     F0
+Z . Similarly, we define ηr,0 to be the map from Z to Z sending an r-flat of AG(n, q)
+                                                                           ′
+to the formal sum of all points incident with it. Let A1 be the matrix of η0,r  with respect
+                          F0        Fr
+to the standard bases of Z and Z . We have the following counterpart of Theorem 3.1.
+Theorem 8.1. The invariant factors of A1 are all powers of p.
+Proof: The proof is parallel to that of Theorem 3.1. We will actually work with A⊤ 1,
+                        ′
+which is the matrix of ηr,0 : ZFr → ZF0 with respect to the standard bases of ZFr and
+ZF0 . We define
+                                     ǫ′ : ZF0 → Z
+to be the function sending each element in F0 to 1. Clearly ǫ′ maps ZF0 onto Z and
+     ′
+Im ηr,0 onto q r Z. Thus, ZF0 /(Ker ǫ′ + Im ηr,0′
+                                                  )∼
+                                                   = Z/q r Z, and we are reduced to proving
+           ′        ′         ′
+that (Ker ǫ + Im ηr,0 )/ Im ηr,0 is a p-group. The proof goes in exactly the same way as that
+in Theorem 3.1. Note that Ker(ǫ′ ) is spanned by elements in ZF0 of the form u − w, where
+u and w are distinct points of AG(n, q); so it is enough to show that q r (u − w) ∈ Im(ηr,0
+                                                                                          ′
+                                                                                            )
+for any two distinct points u and w. We pick an (r + 1)-flat containing the two distinct
+                            ′
+points u and w and let η̃0,r     be the restricted map. The number of r-flats through one
+22                         DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+point in AG(r + 1, q) is (q r+1 − 1)/(q − 1) while the number of r-flats through two points
+in AG(r + 1, q) is (q r − 1)/(q − 1) so we get
+                                                                   r
+                                     ′      ′                  q    −1
+                                    ηr,0 (η̃0,r (z)) = q r z +         jU
+                                                                   q−1
+for any point z. Therefore
+                                     ′      ′
+                                    ηr,0 (η̃0,r (u − w)) = q r (u − w).
+This completes the proof.                                                                            
+   In view of the above theorem, we view A1 as a matrix with entries from R = Zp [ξq−1].
+The Smith normal form of A1 over R will completely determine the Smith normal form
+of A1 over Z. We will get the p-adic invariants of A1 from the invariants of the incidence
+between points and (r + 1)-spaces in PG(n, q) and those of the incidence between points
+and (r + 1)-spaces in PG(n − 1, q).
+   Let A be the matrix of the incidence map η1,r+1 : RL1 → RLr+1 with respect to the
+standard bases of RL1 and RLr+1 . We want to partition A into a certain block form. For
+this purpose, we define
+                               LH1 = {Z ∈ L1 | Z ⊆ H0 },
+                                  0
+
+
+and
+                                    LH
+                                     r+1 = {Y ∈ Lr+1 | Y ⊆ H0 }.
+                                       0
+
+
+So we have the partitions
+                                              L1 = F0 ∪ LH
+                                                         1 ,
+                                                           0
+
+
+and
+                                            Lr+1 = Fr ∪ LH
+                                                         r+1 .
+                                                           0
+
+
+We now partition A as                                     L
+                                                              H0
+                                                  0  F 1
+                                               z}|{ z}|{ 
+                                                 A1 A2 } Fr
+                                           A=
+                                                 0 A3 } LHr+1
+                                                            0
+
+
+
+where A3 is the incidence matrix of the incidence between LH                           H0
+                                                                             1 and Lr+1 , which can be
+                                                                                0
+
+
+thought as the matrix of the incidence between points and (r + 1)-spaces in PG(n − 1, q).
+   In order to obtain the SNF of A1 , we need to modify the monomial basis MR of RL1
+slightly. We replace the constant monomial in MR by T (x0q−1 x1q−1 · · · xnq−1 ) and denote
+the resulting set by M∗R . Note that M∗R is still a basis of RL1 because (1 − a0q−1 )(1 −
+a1q−1 ) · · · (1 − anq−1 ) = 0 for each point (a0 , a1 , . . . , an ) of PG(n, q). Furthermore M∗R is an
+SNF basis of RL1 for η1,r+1 since MR is an SNF basis of RL1 for η1,r+1 and the invariant
+corresponding to T (x0q−1 x1q−1 · · · xnq−1 ) is 1. So we have the factorization
+(8.2)                                          P ∗ D = AQ∗ ,
+where the columns of Q∗ are the basis vectors in MR∗ written with respect to the standard
+basis of RL1 , P ∗ is nonsingular over R and D is the Smith normal form of A.
+  We now partition M∗R as B1 ∪ B2 , where
+                  B1 = {T (xb00 xb11 · · · xbnn ) | b0 6= 0, T (xb00 xb11 · · · xbnn ) ∈ M∗R },
+         INVARIANT FACTORS OF THE INCIDENCE BETWEEN POINTS AND SUBSPACES                               23
+
+and
+                B2 = {T (xb00 xb11 · · · xbnn ) | b0 = 0, T (xb00 xb11 · · · xbnn ) ∈ M∗R }.
+We partition the matrix Q∗ according to the partition of M∗R as B1 ∪ B2 and the partition
+of L1 as F0 ∪ LH
+               1 . Explicitly we have
+                 0
+                                                    B1   B2
+                                                  z}|{ z}|{ 
+                                                    Q1 Q2 } F0
+                                        Q∗ =
+                                                     0 Q3 } LH1 0
+where the columns of Q3 are the basis vectors in {f |H0 | f ∈ B2 } written with respect to
+                         H0
+the standard basis of RL1 .
+   Now we rewrite (8.2) according to the block forms of the matrices A and Q∗ . We have
+                                                    
+                               D1 0                                                    
+                  P1 P3 P5                                  A  1    A  2          Q 1 Q 2
+(8.3)                                    0 D2  =
+                   0 P2 P4                                    0 A3                  0 Q3
+                                         0       0
+which gives us
+                                            P1 D1 = A1 Q1 ,
+and
+                                       P2 D2 = A3 Q3 .
+Since P1 and Q1 inherit the property that the reductions modulo p of their columns
+are linearly independent, D1 must be the Smith normal form of A1 . By Corollary 7.3,
+                                       H0
+{f |H0 | f ∈ B2 } is an SNF basis of RL1 for the incidence map η1,r+1 between points and
+(r + 1)-spaces in PG(n − 1, q). We see that D2 is the Smith normal form of A3 .
+   For any n ≥ 2, 1 < i ≤ n, and α ≥ 0, let m(α, n, i) denote the multiplicity of pα
+as a p-adic invariant of the incidence between points and projective (i − 1)-dimensional
+subspaces in PG(n, q). (The numbers m(α, n, i) are determined by Theorem 3.3.) We
+have the following theorem.
+Theorem 8.2. The p-adic invariants of A1 are pα , 0 ≤ α ≤ rt, with multiplicity
+m(α, n, r + 1) − m(α, n − 1, r + 1).
+Proof: From (8.3), we see that the multiplicity of pα as invariant of A1 is equal to the
+number of times pα appearing in D minus the number of times pα appearing in D2 . 
+
+                                            References
+ [1] M. F. Atiyah, I. G. MacDonald, Introduction to Commutative Algebra, Addison-Wesley Publishing
+     Co., Reading (1969).
+ [2] E. F. Assmus, Jr., J. D. Key, Designs and Their Codes, Cambridge University Press, Cambridge
+     (1992).
+ [3] J. Ax, The zeros of polynomial over finite fields, American Journal of Mathematics 86 (1964) 2,
+     255-261.
+ [4] M. Bardoe, P. Sin, The permutation modules for GL(n + 1, Fq ) acting on Pn (Fq ) and Fn+1     q  , J.
+     London Math. Soc. 61 (2000), 58-80.
+ [5] T. Beth, D. Jungnickel, H. Lenz, Design Theory, vol.1, Second edition, Cambridge University Press,
+     Cambridge, 1999.
+ [6] S. Black, R. J. List, On certain abelian groups associated with finite projective geometries, Geome-
+     triae Dedicata 33 (1990), 13-19.
+24                         DAVID B. CHANDLER, PETER SIN, QING XIANG
+
+ [7] D. B. Chandler, Q. Xiang, The invariant factors of some cyclic difference sets, J. Combin. Theory
+     Ser. A, 101 (2003), 131-146.
+ [8] P. M Cohn, Algebra, Volume 1. John Wiley and Sons, Chichester (1974).
+ [9] B. Dwork, On the rationality of the zeta function of an algebraic variety, Amer. J. Math. 82 (1960),
+     631–648.
+[10] A. Frumkin, A. Yakir, Rank of inclusion matrices and modular representation theory, Israel J. Math.
+     71 (1990), 309–320.
+[11] C. D. Godsil, Problems in algebraic combinatorics, The Electronic Journal of Combinatorics 2 (1995),
+     #F1.
+[12] N. Hamada, The rank of the incidence matrix of points and d-flats in finite geometries, J. Sci.
+     Hiroshima Univ. Ser. A-I 32 (1968), 381-396.
+[13] W. M. Kantor, On incidence matrices of finite projective and affine spaces, Math. Z. 124 (1972),
+     315–318.
+[14] E. S. Lander, Topics in algebraic coding theory, D. Phil. Thesis, Oxford University, 1980.
+[15] R. Liebler, personal communication (2002).
+[16] P. Sin, The elementary divisors of the incidence matrices of points and linear subspaces in P n (Fp ),
+     J. Algebra 232 (2000), 76–85.
+[17] K. J. C. Smith, Majority decodable codes derived from finite geometries, Mimeograph Series 561,
+     Institute of Statistics, Chapel Hill, NC, 1967.
+[18] L. Stickelberger, Über eine Verallgemeinerung der Kreistheilung, Math. Annalen 37 (1890), 321–367.
+[19] D. Wan, A Chevalley-Warning approach to p-adic estimates of character sums, Proc. Amer. Math.
+     Soc., 123 (1995), no. 1, 45–54.
+[20] R. M. Wilson, A diagonal form for the incidence matrix of t-subsets vs. k-subsets, European J.
+     Combin. 11 (1990), 609–615.
+
+  Department of Mathematical Sciences, University of Delaware, Newark, DE 19716,
+USA, email: chandler@math.udel.edu
+
+   Department of Mathematics, University of Florida, Gainesville, FL 32611, email:
+sin@math.ufl.edu
+
+  Department of Mathematical Sciences, University of Delaware, Newark, DE 19716,
+USA, email: xiang@math.udel.edu
+

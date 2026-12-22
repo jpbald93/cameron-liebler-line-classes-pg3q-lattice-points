@@ -1,0 +1,9 @@
+PG(3,17) built in 38 s
+generator [[3, 3, 1, 10], [8, 5, 11, 1], [7, 15, 14, 6], [16, 6, 4, 3]]: point orbit lengths {1: 1, 307: 17}; 18 point orbits, 290 line orbits, lattice rank 17, d_H = 1; 41 s
+   x=108: 16 invariant classes, 1 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [1]
+   x=109: 32 invariant classes, 2 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [0, 1]
+   x=110: 16 invariant classes, 1 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [0]
+   x=144: 20 invariant classes, 2 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [1]
+   x=145: 40 invariant classes, 4 distinct distributions (n_P, m_pi); numbers of points on no line of the class: [0, 1]
+   base classes (no line on the fixed point, none in the fixed plane): {108: 16, 144: 20}; every class is a base class or its union with the star, the plane or both, and all these unions are classes: True
+   complete, no class: 138 parameters; with classes: [108, 109, 110, 144, 145]; 87 s

@@ -1,0 +1,19 @@
+q=2: v=15 b=35; incidence counts and N N^T = q(q+1)I + J: OK
+  SNF q=2: {1: 11, 2: 3, 6: 1}  (Thm 3.1(ii): {1: 11, 2: 3, 6: 1})  OK
+  Cor 3.3: log10 det(L') = 4.354  (Table 1: q=2: 4.354, q=3: 16.472)
+q=3: v=40 b=130; incidence counts and N N^T = q(q+1)I + J: OK
+  SNF q=3: {1: 30, 3: 9, 12: 1}  (Thm 3.1(ii): {1: 30, 3: 9, 12: 1})  OK
+  Cor 3.3: log10 det(L') = 16.472  (Table 1: q=2: 4.354, q=3: 16.472)
+q=4: v=85 b=357; incidence counts and N N^T = q(q+1)I + J: OK
+  SNF q=4: {1: 61, 2: 8, 4: 15, 20: 1} (Table 1: 1^61, 2^8, 4^15, 20)  OK
+q=3 x=1: CP-SAT found 80 classes
+q=3 x=2: CP-SAT found 1080 classes
+q=3 x=3: CP-SAT found 0 classes
+q=3 x=4: CP-SAT found 0 classes
+Theorem 4.1 counts x = 1..4: {1: 80, 2: 1080, 3: 0, 4: 0} expected {1: 80, 2: 1080, 3: 0, 4: 0} OK
+q=3 x=5: CP-SAT feasibility OPTIMAL
+   a witness has 65 lines (expected x*(q^2+q+1) = 65)
+Cor 3.6 checks on the x = 1 classes and the x = 5 witness...
+Cor 3.6 / line-criterion failures: 0
+cube distance of a class: 32.5 (b/4 = 32.5) -> OK
+INDEPENDENT CHECK: ALL OK

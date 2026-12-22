@@ -1,0 +1,42 @@
+Arithmetic statements for the lattice-point description of Cameron-Liebler line classes of PG(3,q):
+a self-contained extract.
+
+For a natural number b and an integer vector z on b coordinates, write d(z) = sum over i of
+(2*z_i - 1)^2. For a rational number p and an integer vector z on b coordinates, write
+r(z) = sum over i of (z_i - 1/2)^2 and s(z,p) = sum over i of (z_i - p)^2. Let C(p) = binomial
+(p+2, 3) for a natural p, and let v(p) = p^3 + p^2 + p + 1.
+
+1. The cube bound. For every natural b and every integer vector z on b coordinates,
+d(z) >= b.
+2. Equality. For every natural b and every integer vector z on b coordinates, d(z) = b if and
+only if every coordinate z_i is 0 or 1.
+3. A slice identity. For every natural b, every integer vector z on b coordinates and every
+rational p with sum_i z_i = b*p, we have r(z) = s(z,p) + b*(p - 1/2)^2.
+4. The nearest-point bound of the coset. Let q and x be natural numbers and let
+b = (q^2+1)*(q^2+q+1). For every integer vector z on b coordinates with
+sum_i z_i = x*(q^2+q+1): (a) r(z) >= b/4; (b) r(z) = b/4 if and only if every coordinate is
+0 or 1; (c) s(z, p_x) = b*p_x*(1 - p_x) if and only if every coordinate is 0 or 1, where
+p_x = x/(q^2+1).
+5. Weights and sums. Let P and L be finite sets, N a function P x L -> {0,1} such that every
+point lies on q^2+q+1 lines (sum over l of N(P,l) = q^2+q+1 for each P), and w a rational
+weight on P. Put z(l) = sum over P of w(P)*N(P,l). Then sum over all l of z(l) equals
+(q^2+q+1) times sum over P of w(P); the quotient of that total by q^2+q+1 equals sum over P
+of w(P); and if S is a set of lines meeting every point exactly once (sum over l in S of N(P,l)
+= 1 for each P), then sum over l in S of z(l) equals sum over P of w(P).
+6. The Gram identity and the weight formula. Let P and L be finite sets and N : P x L -> {0,1}
+such that every point lies on q^2+q+1 lines and every two distinct points lie on exactly one
+common line (sum over l of N(P,l)*N(P',l) = 1 for P != P'). Then (a) the incidence matrix N,
+viewed as a matrix of integers, satisfies N*transpose(N) = q*(q+1)*I + J where J is the
+all-ones matrix; (b) for every rational weight w on P and every point P, the sum over l of
+N(P,l)*z(l) equals q*(q+1)*w(P) + sum over P' of w(P').
+7. Orbit divisibility. Let X be a finite set, r and k natural numbers, f : X -> {1,...,k} a
+map whose fibres all have cardinality r (each set {x : f(x) = j} has r elements), and
+u : X -> integers a function that is constant on each fibre (there are integers v_j with
+u(x) = v_{f(x)} for all x). Then r divides the sum of u(x) over all x in X.
+8. Counting. For every natural p: C(p) >= 1 (if p >= 1); 6*C(p) = (p+2)*(p+1)*p;
+p^(C(p)-1) * (p*(p+1)) = p^C(p) * (p+1) (if p >= 1); and 2*C(p) <= v(p) - 1 (if p >= 1).
+9. Residues determine the value. Let p be a natural number with p >= 1 and let n and m be
+natural numbers with n, m <= p^2 + p + 1. If n and m have the same residue modulo p+1 and the
+same residue modulo p, then n = m, or n = m + (p^2+p), or m = n + (p^2+p).
+10. Two congruence consequences. For integers p, x, z, a, u, n with
+n - x = p*(p+1)*z + p*a + (p+1)*u: (a) p+1 divides n - x + a; (b) p divides n - x - u.

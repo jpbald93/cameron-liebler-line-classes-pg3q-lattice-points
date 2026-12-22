@@ -1,0 +1,60 @@
+PASS  q=3: 80, 1080, 0, 0, 33696 sets for x = 1..5
+PASS  q=3: x=5 is two orbits of length 16848 with stabiliser 720, not self-dual
+PASS  q=4: one class, x=7, stabiliser 2160, 913920 sets
+PASS  q=4: eleven types; invariant copies 60, 120, 168, 7680, 1680 (Baer)
+PASS  q=4: all types complete for x = 3..8 (order 17: d = 17)
+PASS  q=5: families (x, stabiliser, classes, sets)
+PASS  q=5: x=13 complements are duals
+PASS  q=5: eight odd types complete for x = 3..13 (order 13: d = 13)
+PASS  q=5: order 3 type (6,2) fixes copies of all nine classes: 960, 1920, 4560
+PASS  q=5: nothing under order 3 (0,26), order 5 (6,31), (31,56)
+PASS  q=5: involution without fixed points: d = 2, x = 4, 6, 8 complete and empty, 10, 12 not enumerated
+PASS  q=5: the class with x=12 has one point and one plane without lines; the three unions are classes found
+PASS  q=7: order 19 complete for x = 3..25, no class
+PASS  q=7: order 5: d = 5, x = 5, 10, 15 empty, 20 and 25 not enumerated
+PASS  q=8: order 73: 27 (7), 28 (14), 29 (7), complete for x = 3..32
+PASS  q=8: four classes with stabiliser 657
+PASS  q=8: order 13: d = 13, no class
+PASS  q=8: X27 has one point and one plane without lines; unions found
+PASS  q=9: order 41: x = 41 only, 40 invariant classes, two classes with stabiliser 1062720
+PASS  q=9: order 13: complete for x = 3..41; 40 (4), 41 (8); stabiliser 1092
+PASS  q=11: order 61: d = 61, 48 invariant classes with x = 61
+PASS  q=11: two distributions, 24 each, n_P in {55,67,127} or {6,66,78}
+PASS  H_3: order 13, rank 3, base classes {}, unions checked
+PASS  H_4: order 21, rank 6, base classes {}, unions checked
+PASS  H_5: order 31, rank 5, base classes {12: 4}, unions checked
+PASS  H_7: order 57, rank 9, base classes {}, unions checked
+PASS  H_8: order 73, rank 8, base classes {27: 7}, unions checked
+PASS  H_9: order 91, rank 9, base classes {40: 4}, unions checked
+PASS  H_11: order 133, rank 11, base classes {48: 10}, unions checked
+PASS  H_13: order 183, rank 15, base classes {84: 4}, unions checked
+PASS  H_16: order 273, rank 18, base classes {}, unions checked
+PASS  H_17: order 307, rank 17, base classes {108: 16, 144: 20}, unions checked
+PASS  H_19: order 381, rank 21, base classes {}, unions checked
+PASS  H_17, x=144: 16 with eight non-zero values of n_P, 4 with five
+PASS  CP-SAT: eleven PASS lines, no mismatch
+PASS  Smith form for q=3
+PASS  Smith form for q=5
+PASS  Smith form for q=7
+PASS  valuations for q=4: {0: 61, 1: 8, 2: 16}; |A_0| = q^binom(q+2,3)
+PASS  valuations for q=8: {0: 401, 1: 72, 2: 48, 3: 64}; |A_0| = q^binom(q+2,3)
+PASS  valuations for q=9: {0: 590, 1: 130, 2: 100}; |A_0| = q^binom(q+2,3)
+PASS  log10 det(L') for q=3 is 16.472
+PASS  log10 det(L') for q=4 is 42.868
+PASS  log10 det(L') for q=5 is 90.331
+PASS  log10 det(L') for q=7 is 278.173
+PASS  log10 det(L') for q=8 is 434.4
+PASS  log10 det(L') for q=9 is 643.269
+PASS  log10 det(L') for q=11 is 1253.865
+PASS  Table 3: the 28 values of log10 P(q,x)
+PASS  Table 3: log10 of the numbers of classes
+PASS  log10 |PGammaL(4,q)| = 7.08, 9.30, 10.46, 12.67, 14.02, 14.61, 15.62
+PASS  centraliser orbits: one orbit for each kind; [4, 16] for q = 17, x = 144
+PASS  point counts of the four-fold kind equal those of Zenodo 24793067, Theorem D, for q = 5, 9, 13, 17
+PASS  stabiliser orders 93 = 3(5^3-1)/4 and 1092 = 2*3(9^3-1)/4
+PASS  snf_check.log ends with PASS
+PASS  poly_check.log ends with PASS
+PASS  bd_check.log ends with PASS
+
+57 PASS, 0 FAIL
+ALL CHECKS PASSED

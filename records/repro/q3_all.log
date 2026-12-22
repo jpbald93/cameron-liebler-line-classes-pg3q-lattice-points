@@ -1,0 +1,7 @@
+PG(3,3): 40 points, 130 lines; lattice rank 39, log10 det = 16.472; |PGL(4,3)| = 12130560; nauty: 12130560
+x=1: 80 classes as sets (count 10^-3.68); orbits of PGL(4,3): 40 sets, stabiliser 303264, not self-dual; 40 sets, stabiliser 303264, not self-dual
+x=2: 1080 classes as sets (count 10^1.19); orbits of PGL(4,3): 1080 sets, stabiliser 11232, self-dual
+x=3: 0 classes as sets (count 10^3.49); orbits of PGL(4,3): 
+x=4: 0 classes as sets (count 10^4.63); orbits of PGL(4,3): 
+x=5: 33696 classes as sets (count 10^4.97); orbits of PGL(4,3): 16848 sets, stabiliser 720, not self-dual; 16848 sets, stabiliser 720, not self-dual
+49 s

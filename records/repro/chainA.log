@@ -1,0 +1,5 @@
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 9 41,13 10.3
++ /tmp/gencode/pd_venv/bin/python cl_groups.py 7 19,5 10.5
++ /tmp/gencode/pd_venv/bin/python snf_check.py 2 3 5 7
++ echo CHAIN_A_DONE
+CHAIN_A_DONE

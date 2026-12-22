@@ -1,0 +1,4 @@
+order 41, type (0, 0): 20 point orbits, 182 line orbits, rank 19, d = 41; 40 invariant classes with x = 41 (restricted count 10^0.98)
+  20 classes: n_P distribution {36: 369, 46: 369, 86: 82}; m_pi distribution {5: 82, 45: 369, 55: 369}
+  20 classes: n_P distribution {5: 82, 45: 369, 55: 369}; m_pi distribution {36: 369, 46: 369, 86: 82}
+2 distinct invariants; 4 s

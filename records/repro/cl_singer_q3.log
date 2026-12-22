@@ -1,0 +1,4 @@
+PG(3,3) built in 0 s
+generator [[2, 1, 2, 2], [2, 0, 2, 2], [0, 2, 2, 1], [1, 0, 0, 1]]: point orbit lengths {1: 1, 13: 3}; 4 point orbits, 10 line orbits, lattice rank 3, d_H = 1; 0 s
+   base classes (no line on the fixed point, none in the fixed plane): {}; every class is a base class or its union with the star, the plane or both, and all these unions are classes: True
+   complete, no class: 3 parameters; with classes: []; 0 s

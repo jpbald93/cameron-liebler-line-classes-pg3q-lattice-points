@@ -1,0 +1,6 @@
+PG(3,5): |PGL| = 29016000000, |PGammaL| = 29016000000; primes [2]
+order 2, 0 fixed points, 26 fixed lines: 78 point orbits, 416 line orbits, lattice rank 77, parameters are multiples of 2; setup 22 s
+   x=10: not enumerated (about 10^10.7 nodes)
+   x=12: not enumerated (about 10^11.1 nodes)
+   complete with no class: x in [4, 6, 8]; 606 s
+order 2, 12 fixed points, 38 fixed lines: 84 point orbits, 422 line orbits, lattice rank 83, parameters are multiples of 1; setup 22 s

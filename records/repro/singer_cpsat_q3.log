@@ -1,0 +1,4 @@
+q=3, x=3: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=3, x=4: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+q=3, x=5: CP-SAT finds 0 solutions (INFEASIBLE, 0.0 s); lattice enumeration: 0  ok
+PASS

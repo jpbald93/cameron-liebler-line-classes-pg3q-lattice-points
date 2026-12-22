@@ -1,0 +1,7 @@
+   p=2: numbers of invariant factors by valuation {0: 61, 1: 8, 2: 16}; 0 s
+   p=3: numbers of invariant factors by valuation {0: 85}; 0 s
+   p=5: numbers of invariant factors by valuation {0: 84, 1: 1}; 0 s
+   p=7: numbers of invariant factors by valuation {0: 85}; 0 s
+PG(3,4): v=85, b=357; log10 det(L') = 42.868, det^(1/n) = 3.2384
+   log10 |PGL(4,4)| = 8.99
+   counts (log10) for the ten largest x <= (q^2+1)/2: x=1:-18.7  x=2:-7.2  x=3:-1.1  x=4:2.8  x=5:5.4  x=6:7.1  x=7:8.2  x=8:8.7

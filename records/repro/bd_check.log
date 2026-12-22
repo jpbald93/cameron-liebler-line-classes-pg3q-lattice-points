@@ -1,0 +1,5 @@
+p=3, x=5: n_P values {3: 15, 7: 15, 11: 10}; the 10 points with n_P = 11: cap True, zeros of a unique quadratic form True; (n_P - x) mod p = c Q^((p-1)/2) with c in [2]: ok
+p=3, x=5: n_P values {2: 10, 6: 15, 10: 15}; the 10 points with n_P = 2: cap True, zeros of a unique quadratic form True; (n_P - x) mod p = c Q^((p-1)/2) with c in [1]: ok
+p=5, x=13: n_P values {10: 65, 16: 65, 28: 26}; the 26 points with n_P = 28: cap True, zeros of a unique quadratic form True; (n_P - x) mod p = c Q^((p-1)/2) with c in [2]: ok
+p=5, x=13: n_P values {3: 26, 15: 65, 21: 65}; the 26 points with n_P = 3: cap True, zeros of a unique quadratic form True; (n_P - x) mod p = c Q^((p-1)/2) with c in [2]: ok
+PASS

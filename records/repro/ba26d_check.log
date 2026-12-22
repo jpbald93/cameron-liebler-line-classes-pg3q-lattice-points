@@ -1,0 +1,6 @@
+q=5, x=12, J = -1-2i: 4 invariant classes with n_P distribution {0: 1, 6: 31, 12: 62, 18: 31, 24: 31}: equal to the distribution of Theorem D {0: 1, 6: 31, 12: 62, 18: 31, 24: 31}
+q=9, x=40, (p = 3: J = +-3): 4 invariant classes with n_P distribution {0: 1, 30: 364, 40: 91, 60: 364}: equal to the distribution of Theorem D {0: 1, 30: 364, 40: 91, 60: 364}
+q=13, x=84, J = 3-2i: 4 invariant classes with n_P distribution {0: 1, 56: 549, 84: 732, 98: 549, 126: 549}: equal to the distribution of Theorem D {0: 1, 56: 549, 84: 732, 98: 549, 126: 549}
+q=17, x=144, J = -1+4i: 16 invariant classes with n_P distribution {0: 1, 90: 307, 108: 921, 126: 307, 144: 1228, 162: 921, 180: 307, 198: 921, 216: 307}: different from the distribution of Theorem D 
+q=17, x=144, J = -1+4i: 4 invariant classes with n_P distribution {0: 1, 108: 1228, 126: 1228, 144: 307, 180: 1228, 198: 1228}: equal to the distribution of Theorem D {0: 1, 108: 1228, 126: 1228, 144: 307, 180: 1228, 198: 1228}
+PASS: for q = 5, 9, 13, 17 exactly the four-fold kind has the point counts of Theorem D

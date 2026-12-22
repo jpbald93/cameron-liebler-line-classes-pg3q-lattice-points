@@ -1,0 +1,37 @@
+LEANCHECK paperd_lean Tue Dec 22 07:34:27 PM UTC 2026
+PASS (38 declarations, standard axioms only)
+ok cube_dist_bound rejected
+ok cube_dist_eq_iff rejected
+ok coset_nearest_bound rejected
+ok sum_zOf_value rejected
+ok N_mul_NT_value rejected
+ok residues_determine_disjunct rejected
+ALL 6 TAMPERING TESTS REJECTED
+2026-12-22 19:41:46 step2b 30/41
+2026-12-22 19:44:40 step2b 40/41
+2026-12-22 19:45:19 layer 8b: 0 witness links, 0 rejected claims
+2026-12-22 19:45:19 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 0 warnings in 4 files
+linter (scratch): 0 warnings in 0 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (38 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 4 of 4 files ok |
+| conclusion mutations (layer 4) | **159/162 rejected** (158 by error, 1 by timeout/heartbeat); 3 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 39 probed ok — no-hyp 2 |
+| satisfiability (layer 8) | 33/41 certified [22 with hypotheses, 11 hypothesis-free binders, 0 closed], 8 unresolved, 0 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 33/41 credited, 8 unresolved |
+| hypothesis ablation (layer 6) | 83 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 4 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 8 notions, 1 has-bridge, 7 NO-BRIDGE (see inventory.md) |
+
+mutation survivors (classify by hand): `det_exponent_nonneg` [lit2->3@5] ; `cube_term_ge` [lit2->3@12] own proof compiled; downstream errors at lines [44, 61]; `coset_nearest` [lit4->5@26] 
+
+satisfiability not certified (recorded as unresolved, not success): `bridge_star_chi` (unresolved), `bridge_N_mul_NT` (unresolved), `bridge_weight_formula` (unresolved), `bridge_radius_shift` (unresolved), `bridge_coset_nearest` (unresolved), `star_chi` (unresolved), `N_mul_NT` (unresolved), `r_dvd_sum_of_orbits` (unresolved)
+== REPORT $HOME/leancheck/reports/paperd_lean_20261222_193427.md
+LEANCHECK DONE Tue Dec 22 07:50:10 PM UTC 2026

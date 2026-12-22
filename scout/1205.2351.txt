@@ -1,0 +1,705 @@
+                                                                  Alexander L. Gavrilyuk∗, Ivan Y. Mogilnykh†
+
+                                                  CAMERON – LIEBLER LINE CLASSES IN PG(n, 4), n ⩾ 3
+arXiv:1205.2351v2 [math.CO] 28 Aug 2012
+
+
+
+
+                                                                                     April 17, 2018
+
+
+
+                                          1       Introduction
+
+                                              A Cameron – Liebler line class L with parameter x is a set of lines of projective geometry
+                                          P G(3, q) such that each line of L meets exactly x(q + 1) + q 2 − 1 lines of L and each line that is
+                                          not from L meets exactly x(q +1) lines of L (there are several equivalent definitions of Cameron
+                                          – Liebler line classes, see Section 2). These classes appeared in connection with an attempt by
+                                          Cameron and Liebler [1] to classify collineation groups of P G(n, q), n ⩾ 3, that have equally
+                                          many orbits on lines and on points.
+                                              The following line classes (and their complementary sets) are examples of Cameron – Liebler
+                                          line classes:
+                                              – the set of all lines in P G(3, q),
+                                              – the set of all lines in a given plane of P G(3, q),
+                                              – the set of all lines through a point,
+                                              – for a non-incident point – hyperplane pair (P, π), the set of all lines through P or in π.
+                                              Cameron and Liebler conjectured [1] that, apart from these examples, there are no Cameron
+                                          – Liebler line classes. The counterexamples were constructed by Drudge [2] (in P G(3, 3) with
+                                          x = 5), by Bruen and Drudge [3] (for odd q, in P G(3, q) with x = (q 2 + 1)/2), by Govaerts
+                                          and Penttila [4] (in P G(3, 4) with x = 7), and recently by Rodgers [5] (for some odd q, in
+                                          P G(3, q) with x = (q 2 − 1)/2). A complete classification of Cameron – Liebler line classes in
+                                          P G(3, 3) was obtained by Drudge [2]. Cameron – Liebler line classes in P G(3, 4) were studied
+                                          by Govaerts and Penttila [4]. However, they left two open cases with parameter x ∈ {6, 8}.
+                                              In this paper, we show the non-existence of Cameron – Liebler line classes with parameter
+                                          x ∈ {6, 8} in P G(3, 4) and give a new proof of non-existence of those with parameter x ∈ {4, 5}
+                                          in P G(3, 4) previously established in [4]. Further, we prove the uniqueness of Cameron – Liebler
+                                          line class with x = 7 in P G(3, 4) discovered in [4]. Finally, following the approach by Drudge
+                                          [12], we obtain a complete classification of Cameron – Liebler line classes in P G(n, 4), n ⩾ 3
+                                          (for the precise definition of those in P G(n, q), see Section 5).
+                                              ∗
+                                               e-mail: alexander.gavriliouk@gmail.com
+                                          Institute of Mathematics and Mechanics of Russian Academy of Sciences, Ekaterinburg, Russia.
+                                             †
+                                               e-mail: ivmog84@gmail.com
+                                          Institute of Mathematics of Russian Academy of Sciences, Novosibirsk, Russia.
+
+
+
+                                                                                              1
+    In our proof we consider a Cameron – Liebler line class as a subset of the vertex set of
+the Grassmann graph. Recall that the Grassmann graph Gq (n, e) is a graph whose vertex set
+consists of all e-dimensional subspaces of an n-dimensional vector space over a finite field of
+order q; two e-subspaces are adjacent if and only if their intersection has dimension e − 1. In
+case of e = 2 the graph Gq (n + 1, 2) can be viewed as a graph on lines in P G(n, q) with two
+distinct lines adjacent if and only if they meet. There is a natural correspondence between
+Cameron – Liebler line classes in P G(3, q) and completely regular subsets of the vertex set of
+Gq (4, 2) with strength 0 and covering radius 1 [6].
+    The paper is organized as follows. In Section 2, we recall some definitions and certain
+properties of Cameron – Liebler line classes in P G(n, q), rewrite them in terms of the Grassmann
+graphs and formulate a new necessary condition. In Section 3, we describe properties of putative
+Cameron – Liebler line classes in P G(3, 4) and then we obtain a contradiction by simple counting
+arguments. Section 4 is devoted to the uniqueness of Cameron – Liebler line class with x = 7 in
+P G(3, 4). In Section 5 we obtain a classification of Cameron – Liebler line classes in P G(n, 4),
+n ⩾ 3 as a consequence of results from the previous sections.
+
+
+2     Properties of Cameron – Liebler line classes
+Following Penttila [7], for a point P of P G(3, q), we denote the set of all lines through P by
+Star(P ), and, for a hyperplane π of P G(3, q), the set of all lines in π by line(π). Both types of
+line sets will be also reffered to as a clique in P G(3, q). For a hyperplane π and a point P ∈ π,
+a pencil pen(P, π) is the set of all lines in π through P .
+    For a set of lines L in P G(3, q), let L denote a complementary set of lines, and χL denote
+the characteristic function of L.
+
+Lemma 1. ([7]) The following conditions are equivalent.
+   (1) There exists an integer x such that, for every line l,
+
+                    |{m ∈ L \ {l} : m meets l}| = (q + 1)x + (q 2 − 1)χL (l).
+
+      (2) There exists an integer x such that, for every incident point-plane pair (P, π),
+
+                   |Star(P ) ∩ L| + |line(π) ∩ L| = x + (q + 1)|pen(P, π) ∩ L|.
+
+      (3) There exists an integer x such that, for every pair of skew lines l and m,
+
+            |{n ∈ L \ {l, m} : n meets l and n meets m}| = x + q(χL (l) + χL (m)).
+
+     A set of lines L is called a Cameron – Liebler line class in P G(3, q) if one of the conditions in
+Lemma 1 is satisfied. We note that the number x in each of these conditions is the same and is
+called the parameter of the Cameron – Liebler line class. In [1] it is shown that |L| = x(q 2 +q+1)
+holds so that x ∈ {0, 1, 2, . . . , q 2 + 1}, and L is a Cameron – Liebler line class with parameter
+q 2 + 1 − x.
+     A graph G defined on the set of lines of P G(3, q) with two distinct lines adjacent if and
+only if they meet is the well-known Grassmann graph Gq (4, 2). The Grassmann graph Gq (n, e)
+is distance-transitive and has diameter min{n − e, e}. A detailed discussion of the Grassmann
+graphs is contained in [8]. Here we recall some properties necessary for our partial case (Lemma
+2 below, see [8, Chapter 9.3] for its proof).
+
+                                                  2
+   If X is a subset of the vertex set of G := Gq (4, 2) then in order to shorten the notation we
+write X for the graph induced by G on X. For vertices v, u ∈ G, we define the neighborhood
+G(v) := {w ∈ G| w ∼ v} of v, the second neighborhood G2 (v) := {w ∈ G \ {v}| w 6∼ v}, and
+G(u, v) := G(u) ∩ G(v).
+   For an integer α ⩾ 1, the α-clique extension of a graph H is the graph H obtained from H
+by replacing each vertex u ∈ H with a clique U with α vertices, where, for any u, w ∈ H, u ∈ U
+and w ∈ W , u and w are adjacent if and only if u and w are adjacent. By the n × m-grid, we
+mean the Cartesian product of two cliques on n and m vertices.
+
+Lemma 2. The following holds.
+      (1) For every vertex v ∈ G, the graph G(v) is the q-clique extension of (q +1)×(q +1)-grid
+(so that G is regular with valency q(q + 1)2 ).
+      (2) For every pair of non-adjacent vertices u, v ∈ G, the graph G(u, v) is the (q + 1) ×
+(q + 1)-grid.
+
+    It is easily seen that there are exactly two different sets of maximal cliques in G, say Λ1 and
+Λ2 , with each maximal clique having the same size q(q + 1) + 1. We define Λ1 to be the set of
+all cliques that correspond to line(π), for all hyperplanes π in P G(3, q), and Λ2 to be the set
+of all cliques that correspond to Star(P ), for all points P in P G(3, q). Further, for every pair
+of cliques L, L′ ∈ Λi , we have |L ∩ L′ | = 1, while, for every pair of cliques L ∈ Λ1 , L∗ ∈ Λ2 , we
+have |L ∩ L∗ | ∈ {0, q + 1}, and, for every pair of adjacent vertices u, v ∈ G, there is a unique
+pair of cliques L ∈ Λ1 and L∗ ∈ Λ2 such that u, v ∈ L ∩ L∗ .
+    Now let L be a Cameron – Liebler line class in P G(3, q) with parameter x. Consider L as a
+subset of vertices of Gq (4, 2). Clearly, a partition of the vertex set of G into two parts, L and
+L, is equitable with the following quotient matrix
+
+                                         L                      L
+                                                                               
+                         L       (q + 1)x + q − 1 q(q + 1) − (q + 1)x − q 2 + 1
+                                             2            2
+                 P :=                                                             ,
+                         L           (q + 1)x         q(q + 1)2 − (q + 1)x
+
+which means that every vertex from a part A has exactly pA,B neighbors in a part B.
+
+Lemma 3. The following conditions are equivalent.
+   (1) for every vertex v ∈ G,
+
+                                  |G(v) ∩ L| = (q + 1)x + (q 2 − 1)χL (v).                       (1)
+
+      (2) for every pair of cliques L ∈ Λ1 , L∗ ∈ Λ2 such that |L ∩ L∗ | = q + 1,
+
+                             |L ∩ L| + |L∗ ∩ L| = x + (q + 1)|L ∩ L∗ ∩ L|.                       (2)
+
+      (3) for every pair of non-adjacent vertices u, v ∈ G,
+
+                                  |G(u, v) ∩ L| = x + q(χL (u) + χL (v)).                        (3)
+
+      (4) for every pair of adjacent vertices u, v ∈ G,
+
+                        |G(v) ∩ G2 (u) ∩ L| = q(x + qχL (v) − |L ∩ L∗ ∩ L|),                     (4)
+
+where L ∈ Λ1 , L∗ ∈ Λ2 , and u, v ∈ L ∩ L∗ .
+
+                                                     3
+Proof. The first three statements are equivalent to Lemma 1. Let us show (4). By Eq. (1),
+for a vertex v, we have |G(v) ∩ L| = (q + 1)x + (q 2 − 1)χL (v), while G(v) contains exactly
+|L ∩ L| + |L∗ ∩ L| − |L ∩ L∗ ∩ L| − χL (v) vertices from L ∩ (L ∪ L∗ \ {v}) ⊂ G(u) ∪ {u}. Therefore,
+
+ |G(v) ∩ G2 (u) ∩ L| = (q + 1)x + (q 2 − 1)χL (v) − (|L ∩ L| + |L∗ ∩ L| − |L ∩ L∗ ∩ L| − χL (v))
+
+   Taking into account (2), we obtain |G(v) ∩ G2 (u) ∩ L| = q(x + qχL (v) − |L ∩ L∗ ∩ L|).
+   Now suppose (4) holds. Summing Eq. (4) over all vertices u ∈ G(v), we obtain
+
+  X                                                                                 X
+         |G(v) ∩ G2 (u) ∩ L| = q 2 (q + 1)2 x + q 3 (q + 1)2 χL (v) − q 2                           |L ∩ L∗ ∩ L|.
+u∈G(v)                                                                      L∈Λ1 ,L∗ ∈Λ2 : v∈L∩L∗
+
+   Note that
+                            X
+                                            |L ∩ L∗ ∩ L| = |G(v) ∩ L| + (q + 1)2 χL (v).
+                    L∈Λ1 ,L∗ ∈Λ2 : v∈L∩L∗
+
+   On the other hand, for every vertex u ∈ G(v), |G(v) ∩ G2 (u)| = q 3 holds, hence
+                           X
+                                |G(v) ∩ G2 (u) ∩ L| = q 3 |G(v) ∩ L|,
+                               u∈G(v)
+
+which yields that (1) holds. This proves the lemma.
+    Many of the previous results on Cameron–Liebler line classes were obtained by Drudge’s
+approach. This approach relates the lines of a Cameron–Liebler line class that belong to a
+clique in P G(3, q) to a blocking set in a projective plane P G(2, q). We recall that a t-fold
+blocking set in P G(2, q) is a set of points that intersects every line in at least t points. A 1-fold
+blocking set is called just a blocking set, and it is called trivial if it contains a line. It is also
+reasonable to recall that every clique in P G(3, q) and its lines correspond to a projective plane
+and its points respectively, while pencils in the clique correspond to lines in the plane. In this
+way, for a clique L, some restrictions on |L ∩ L| may be obtained from the study of blocking
+sets, [4].
+    Our main results in the next sections rely on the study of a possible distribution of lines
+from a Cameron – Liebler line class L in the set ∪P ∈u ∪π∋u pen(P, π) for a line u. In terms
+of the Grassmann graph G, for a vertex u, we consider the graph G(u), which is the q-clique
+extension of (q + 1) × (q + 1)-grid by Lemma 2(1). The intersection of every pair of cliques
+L ∈ Λ1 , L∗ ∈ Λ2 that contain u is a q-clique in G(u), and it corresponds to pen(P, π) \ {u} for
+some point P ∈ u and hyperplane π ∋ u. Further, define a square matrix T (u) of size q + 1,
+                                                                      
+                                           t1,1   t1,2 . . . t1,q+1
+                             T (u) :=  . . .      ... ...       ... ,
+                                          tq+1,1 tq+1,2 . . . tq+1,q+1
+
+whose elements are equal to |L ∩ pen(P, π) \ {u}|, so that, without the loss of generality, the
+rows (resp. columns) of T (u) correspond to points on u (resp. hyperplanes containing u).
+Clearly, we do not distinguish between matrices obtained by permutations of rows or columns
+as well as transposition.
+   For a line u, we call the matrix T (u) the pattern with respect to u (the pattern for short).
+Then a line u has pattern T (u).
+
+                                                        4
+Lemma 4. For every vertex u ∈ G, the pattern T (u) satisfies the following properties:
+   (1) 0 ⩽ tij ⩽ q for all i, j ∈ {1, . . . , q + 1};
+       q+1
+       X
+   (2)     tij = x(q + 1) + χL (u)(q 2 − 1);
+             i,j=1
+             q+1
+             X             q+1
+                           X
+       (3)         tkj +         til = x + (q + 1)(tkl + χL (u)), for all k, l ∈ {1, . . . , q + 1};
+             j=1           i=1
+             q+1
+              X
+       (4)           t2ij = (x − χL (u))2 + q(x − χL (u)) + χL (u)q 2 (q + 1).
+             i,j=1
+
+
+Proof. Let u be a vertex of G. Let L1 , L2 , . . . , Lq+1 (L1 , L2 , . . . , Lq+1 , respectively) be the
+set of all maximal cliques from Λ1 (from Λ2 , respectively)P containingj u. Then, by definition,
+               j
+                                                                                                 P
+tij := |Li ∩ L ∩ L \ {u}| (so that |Li ∩ L| = χL (u) + j tij and |L ∩ L| = χL (u) + i tij ).
+Now Statement (1) is clear, and Statements (2) and (3) follow from Statements (1) and (2) of
+Lemma 3, respectively.
+     Let us prove (4). Recall that |L| = x(q 2 + q + 1). By Lemma 3(3), this yields that there are
+exactly
+                                  (q(χL (u) + 1) + x)|G2 (u) ∩ L|
+edges {v, w} such that v ∈ G(u) ∩ L, w ∈ G2 (u) ∩ L, where
+
+             |G2 (u) ∩ L| = x(q 2 + q + 1) − x(q + 1) − χL (u)(q 2 − 1) − χ = q 2 (x − χL (u)).
+
+    On the other hand, by Lemma 3(4), the same number must be equal to
+                                                                 q+1
+                            X                                    X
+                                    |G(v) ∩ G2 (u) ∩ L| =              tij q(x + q − tij − χL (u)),
+                         v∈G(u)∩L                             i,j=1
+
+which proves the lemma after some straightforward calculations.
+    Statement (4) of Lemma 4 is a new existence condition for Cameron – Liebler line classes
+L in P G(3, q), which follow, in fact, from combining Statements (3) and (4) of Lemma 3.
+    In general, a pattern w.r.t. a line is determined by any pair of its row and column. Hence,
+all the possible patterns w.r.t. a line may be obtained by enumerating all the row-column
+pairs and checking the properties (1)–(4) of Lemma 4. Sometimes it is enough to show the
+non-existence of a putative Cameron – Liebler line class in the sense that the set of possible
+patterns turns out to be empty, see Section 3.
+    The following remark may be useful in the study of structure of a Cameron – Liebler line
+class (although we do not involve it in Section 4, we think that it could be used in an alternative
+proof of the uniqueness of Cameron – Liebler line class with x = 7 in P G(3, 4)).
+    Let u, v be a pair of vertices of G at distance 2. Consider the subgraph G(u, v), and recall
+that, by Lemma 2, it is the (q + 1) × (q + 1)-grid. Let L1 , L2 , . . . , Lq+1 (L1 , L2 , . . . , Lq+1 ,
+respectively) be the set of all maximal cliques from Λ1 (from Λ2 , respectively) containing u,
+and K1 , K2 , . . . , Kq+1 (K 1 , K 2 , . . . , K q+1 , respectively) be the set of all maximal cliques from
+Λ1 (from Λ2 , respectively) containing v.
+    Let the cliques L1 , L2 , . . . , Lq+1 , L1 , L2 , . . . , Lq+1 , K1 , K2 , . . . , Kq+1 , K 1 , K 2 , . . . , K q+1 be
+ordered so that each of the maximal (q + 1)-cliques of G(u, v) is the intersection of the type
+Li ∩ K i or Lj ∩ Kj , i, j ∈ {1, . . . , q + 1}.
+
+                                                             5
+    Set mi := |Li ∩ K i ∩ L|, nj := |Lj ∩ Kj ∩ L|, i, j ∈ {1, . . . , q + 1}. Then, by Lemma 3, mi , nj
+are non-negative integers, each of them is at most q + 1, and the following holds:
+
+           |Li ∩ L| + |K i ∩ L| = x + (q + 1)mi , |Lj ∩ L| + |Kj ∩ L| = x + (q + 1)nj ,
+                    X         X
+                        mi =      nj = x + q(χL (u) + χL (v)) = |G(u, v) ∩ L|.
+    We note that the set G(u, v) can be naturally associated with a (q + 1) × (q + 1)-matrix
+M, whose entry equals 1 or 0 whenever the corresponding vertex of G(u, v) belongs to L or L.
+We may assume that the ith row of M contains exactly mi ones, while the jth column of M
+contains exactly nj ones.
+    The question of existence of such a matrix M is quite well-studied and leads us to the
+so-called Ryser classes of (0, 1)-matrices with given row and column sums, the non-emptiness
+of which can be easily settled, see [9, Theorem 1.2.8].
+
+
+3     Non-existence of Cameron – Liebler line classes with
+      x ∈ {4, 5, 6, 8} in P G(3, 4)
+In this section, we show that there are no Cameron – Liebler line classes in P G(3, 4) with
+parameter x ∈ {6, 8} or, equivalently, the Grassmann graph G4 (4, 2) does not admit equitable
+partitions with quotient matrices
+                                                        
+                                  45 55             55 45
+                                            , and            .
+                                  30 70             40 60
+
+    The non-existence of Cameron – Liebler line classes with parameter x ∈ {4, 5} was shown
+in [4, Theorem 1.3]. Our arguments can also cover these cases.
+
+Theorem 1. There are no Cameron – Liebler line classes with parameter x ∈ {4, 5, 6, 8} in
+P G(3, 4).
+
+Proof. Let G := G4 (4, 2) and L be a Cameron – Liebler line class with parameter 6 in P G(3, 4).
+First of all, we need the following lemma [4, Theorem 1.3(3)].
+
+Lemma 5. If L is a Cameron – Liebler line class with parameter 6 in P G(3, 4), then every
+maximal clique of G intersects L in 3 mod 5 vertices. Moreover, for each α ∈ {3, 8, 13, 18},
+there exists a maximal clique containing exactly α vertices of L.
+
+                                                               be a vertex from L. By Lemma
+    We follow the notation used in the proof of Lemma 4. Let u P
+5, without loss of generality, we may assume that |L1 ∩ L| = 5j=1 t1j = 3, and consider the
+following three possibilities for t1j , j = 1, . . . , 5:
+
+    • t11 = 3, t12 = · · · = t15 = 0,
+
+    • t11 = 2, t12 = 1, t13 = t14 = t15 = 0,
+
+    • t11 = t12 = t13 = 1, t14 = t15 = 0,
+                                                       P5
+and the following three possibilities for |Lk ∩ L| =      j=1 tkj , k = 1, . . . , 5:
+
+
+                                                  6
+   • |Lk ∩ L| = 3, k = 1, . . . , 4, and |L5 ∩ L| = 18,
+
+   • |Lk ∩ L| = 3, k = 1, 2, 3, and |L4 ∩ L| = 8, |L5 ∩ L| = 13,
+
+   • |Lk ∩ L| = 3, k = 1, 2, and |Lk ∩ L| = 8, k = 3, 4, 5.
+
+   Given the values of t1j , j = 1, . . . , 5, and |Lk ∩ L|, k = 1, . . . , 5, Lemma 4(3) allows us to
+determine
+P5            the remaining elements of pattern T (u) := (tij )5×5 . Indeed, the numbers |Ll ∩ L| =
+  i=1 til , l = 1, . . . , 5, are calculated from Lemma 4(3) when k = 1:
+
+                                      5
+                                      X             5
+                                                    X
+                                            t1j +         til = 6 + 5t1l ,
+                                      j=1           i=1
+
+
+and, further, for every pair of indices k, l ∈ {1, . . . , 5}, the value of tkl is determined by 5j=1 tkj
+                                                                                                P
+
+and 5i=1 til .
+     P
+    Taking into account Statements (1), (2), and (3) of Lemma 4, we obtain only 6 admissible
+variants for T (u). However, two pairs of them are equivalent under the action of automorphism
+of G that interchanges Λ1 and Λ2 (see [8, Theorem 9.3.1]). Therefore, we have the following
+candidates for T (u):
+                                                                                         
+                 1 1 1 0 0                     2 1 0 0 0                        1 1 1 0 0
+                1 1 1 0 0                  2 1 0 0 0                     1 1 1 0 0 
+                                                                                         
+        T1 =  1 1 1 0 0  , T2 =  2 1 0 0 0  , T3 = 
+                                                               
+                                                                             1 1 1 0 0 ,
+                                                                                              
+                1 1 1 0 0                  3 2 1 1 1                     2 2 2 1 1 
+                 4 4 4 3 3                     4 3 2 2 2                        3 3 3 2 2
+                                                                           
+                                              1               1   1   0   0
+                                             1               1   1   0   0 
+                                                                           
+                                             2
+                                   and T4 =                  2   2   1   1 
+                                                                            .
+                                             2               2   2   1   1 
+                                              2               2   2   1   1
+   Now, by Lemma 4(4), we have
+                                       5
+                                       X
+                                               t2ij = x(q + x) = 60.
+                                       i,j=1
+
+
+    However, the left-hand side of the last equality turns out to be equal to 78 for T1 , 68 for T2 ,
+58 for T3 , and 48 for T4 , a contradiction. This shows Theorem 1 for x = 6.
+    The cases x = 4 and x = 8 can be drawn in exactly the same manner (with more candidates
+for T (u) so we omit the details).
+    For x = 5, the matrix                               
+                                            2 2 2 2 2
+                                          2 2 2 2 2 
+                                                        
+                                          1 1 1 1 1 
+                                                        
+                                          0 0 0 0 0 
+                                            0 0 0 0 0
+
+
+
+                                                          7
+is the only pattern w.r.t. u ∈ L admissible by Lemma 4, while the matrix
+                                                    
+                                         4 4 2 2 2
+                                      4 4 2 2 2 
+                                                    
+                                      2 2 0 0 0 
+                                                    
+                                      2 2 0 0 0 
+                                         2 2 0 0 0
+is the only pattern w.r.t. v ∈ L.
+    Further, taking into account T (u), we see that there exists a maximal clique L of G such
+that |L ∩ L| = 10, which contradicts T (v). This completes the proof of Theorem 1.
+
+
+4    Uniqueness of Cameron – Liebler line classes with x =
+     7 in P G(3, 4)
+Throughout the section we use the projective geometry notions. Let us recall a construction
+of Cameron – Liebler line class with x = 7 due to Govaerts and Penttila [4]. We recall that a
+hyperoval in a projective plane of order q is a set of q + 2 points, no 3 of which are collinear.
+Let P be a point of P G(3, 4) and π be a plane not containing P . Let O be a hyperoval in π
+and C be the set of lines incident to the points of O and P . Then C, all 2-secants of C and all
+lines in π external to O form a Cameron – Liebler line class with parameter x = 7.
+    In this section we show the uniqueness of Cameron – Liebler line class with x = 7 in
+P G(3, 4) in the sense that any such line class arises in that way. The proof essentially relies on
+the analysis of the patterns admissible by Lemma 4.
+Theorem 2. A Cameron – Liebler line class in P G(3, 4) with x = 7 is unique.
+   The result is proven in several lemmas. In the remainder of this section, let L be a Cameron
+– Liebler line class with x = 7 in P G(3, 4).
+Lemma 6. A line from L has one of the following patterns:
+                                                  
+                                    0 0 0 0 0
+                                 1 1 1 1 1 
+                                                  
+                                 3 3 3 3 3 ,                                               (L.1)
+                                                  
+                                 3 3 3 3 3 
+                                    3 3 3 3 3
+                                                  
+                                    4 4 2 3 2
+                                 4 4 2 3 2 
+                                                  
+                                 3 3 1 2 1 ,                                               (L.2)
+                                                  
+                                 2 2 0 1 0 
+                                    2 2 0 1 0
+                                                  
+                                    1 1 1 1 1
+                                 1 1 1 1 1 
+                                                  
+                                 1 1 1 1 1 ,                                               (L.3)
+                                                  
+                                 3 3 3 3 3 
+                                    4 4 4 4 4
+
+                                                8
+while a line from L has one of the following patterns:
+                                                      
+                                        1 0 0 0 0
+                                      4 3 3 3 3 
+                                                      
+                                      2 1 1 1 1 ,                                                  (L.1)
+                                                      
+                                      2 1 1 1 1 
+                                        2 1 1 1 1
+                                                             
+                                            1   0   0   0   0
+                                           1   0   0   0   0 
+                                                             
+                                           3   2   2   2   2 
+                                                             .                                     (L.2)
+                                           3   2   2   2   2 
+                                            3   2   2   2   2
+
+Proof. The exhaustive enumeration of 5 × 5-matrices admissible by Lemma 4.
+
+Lemma 7. Let L be a clique, such that x < |C ∩ L| ⩽ x + q. Then C ∩ L forms a blocking set
+in the plane, corresponding to L. If there exist no Cameron–Liebler line classes with parameter
+x − 1, then the blocking set is nontrivial.
+
+Proof. Lemma 4.1 (1) [4].
+
+Lemma 8. A line from L cannot have pattern (L.3).
+
+Proof. On the contrary, for a line that has pattern (L.3), we may relate any column of (L.3)
+to a projective plane with 11 points corresponding to lines from L. By Lemma 7 and Theorem
+1, we see that these points form a non-trivial blocking set. However, it is easily seen from the
+last row of the pattern (L.3) that the blocking set contains a line, a contradiction.
+
+Lemma 9. There exists a line that has pattern (L.1).
+
+Proof. It follows from the first row of patterns (L.1) and (L.2) that there exists a clique in
+P G(3, 4) containing a line v from L and 20 lines from L. Clearly, the line v cannot have pattern
+(L.2). The lemma is proved.
+
+Lemma 10. There exist six lines l1 , . . . , l6 from L such that:
+  (1) there is a point P such that Star(P ) ∩ L = {l1 , . . . , l6 }.
+  (2) each of the lines l1 , . . . , l6 has pattern (L.1).
+  (3) any plane contains either 0 or 2 lines from l1 , . . . , l6 .
+
+Proof. Let a line l1 have pattern (L.1). The pattern (L.1) has the all-ones row. Therefore,
+up to the duality in P G(3, q), there exists a point P such that Star(P ) ∩ L consists of six lines
+l1 , . . . , l6 , and any plane containing l1 has exactly one line among l2 , . . . , l6 . This proves (1).
+      Suppose that the pattern w.r.t. the line l2 is (L.2). Then one of the 3rd or 5th columns or of
+the last two rows of (L.2) corresponds to a clique in P G(3, 4) that contains the lines l1 , . . . , l6 .
+This yields, without loss of generality, that there exist a plane containing l2 , l3 , l4 , a plane
+containing l2 , l5 , l6 , and a plane containing l2 , l1 . Let us consider the line l3 . The pattern w.r.t.
+l3 is (L.2), since there is a pencil containing three lines of L (namely, l2 , l3 , l4 ). Therefore there
+
+                                                    9
+exists one more plane, containing l3 and a pair of lines chosen from {l1 , l5 , l6 }, a contradiction.
+This gives (2).
+    Finally, Statement (3) follows from (1) and (2). The lemma is proved.
+   Note that (L.1) has the all-zero row. This means that a line with pattern (L.1) has a unique
+point incident to the only line of L. We call such a point poor.
+Lemma 11. The following holds.
+  (1) There exists a plane π that contains all the poor points of lines l1 , . . . , l6 .
+  (2) The poor points of lines l1 , . . . , l6 form a hyperoval O in π.
+  (3) The 2-secants of the set of poor points are the only lines from L ∩ line(π).
+
+Proof. Let π be a plane containing three poor points of the lines l1 , l2 , l3 , and a point R
+of l6 . Suppose R is not poor. Since R 6= P (recall that Star(P ) ∩ L = {l1 , . . . , l6 }), the
+point R corresponds to the last three rows of (L.1), which is the pattern w.r.t. l6 . Hence,
+|Star(R) ∩ L| = 16.
+    Now any line from Star(R) has pattern (L.1), (L.2), or (L.1) (as only these patterns admit
+a clique in P G(3, 4) with 16 lines from L). Further, it follows from those patterns that any
+pencil in a clique in P G(3, 4) with 16 lines from L contains at least 3 lines from L. In other
+words, a pencil pen(R, π ′ ) contains at least 3 lines from L for any plane π ′ ∋ R.
+    Let us show that there exists a line l′ ∈ pen(R, π) that is incident to at least two poor
+points of l1 , l2 , l3 . On the contrary, suppose that each of the lines in pen(R, π) is incident to
+at most one poor point of l1 , l2 , l3 . Then R is incident to at least three lines from L (these are
+the lines, each of them is incident to a poor point of l1 , l2 , l3 ) and to at least three lines of L as
+|pen(R, π) ∩ L| ⩾ 3, a contradiction. Therefore, the line l′ exists.
+    However, clearly, l′ has pattern (L.2), which is impossible, and Statement (1) follows.
+    Statement (2) follows directly from Lemma 10(3).
+    Any 2-secant of the set O of poor points of l1 , . . . , l6 has pattern (L.2), and the plane π
+correspondsto one of the last four columns of (L.2). Hence, π contains exactly 6 lines from L
+and 15 = 62 lines from L, each of them is a 2-secant of O. The lemma is proved.
+Lemma 12. Any 2-secant of lines l1 , . . . , l6 external to poor points belongs to L.
+
+Proof. By Lemma 1, a line of L meets exactly 50 lines of L. By Lemma 10(3), a plane π ′ ∋ l1
+contains exactly one more line of l2 , . . . , l6 , for example, l2 . Now the line l1 meets 10 lines of
+L ∩ line(π ′ ): the 2-secant of poor points of l1 , l2 , the six 1-secants of poor points of l1 , l2 , and
+the three lines from Star(P ) ∩ line(π ′ ) \ {l1 , l2 }. Therefore, the 9 remaining lines of π ′ (i.e.,
+2-secants of l1 and l2 external to their poor points) belong to L. The lemma is proved.
+   Now, by Lemmas 6–12, the Cameron – Liebler line class L consists of the six lines l1 , . . . , l6
+with common point P , the six lines from π external to the poor points of l1 , . . . , l6 that form
+a hyperoval O in π, and 9 × 62 = 135 lines that are 2-secants of pairs li , lj , i, j ∈ {1, . . . , 6}.
+Theorem 2 is proved.
+
+
+5     Cameron – Liebler line classes in P G(n, 4)
+The results of previous sections complete the classification of Cameron – Liebler line classes in
+P G(3, 4). The notion of Cameron – Liebler line class in P G(3, q) can be naturally generalized
+to that in P G(n, q), see [12]. For a subspace X of P G(n, q), we denote the set of all lines in X
+by line(X).
+
+                                                   10
+Lemma 13. ([12, T heorem 3.2]) Let L be a non-empty set of lines in P G(n, q) with charac-
+teristic function χL . Then the following are equivalent.
+       (1) There exists x such that, for any flag (P, X) with X an i-dimensional subspace of
+P G(n, q), we have
+
+                                    θn−2                        θn−2
+               |Star(P ) ∩ L| +             |line(X) ∩ L| = x +      |pen(P, X) ∩ L|,
+                                  θi−1 θi−2                     θi−2
+
+where θd := q d + . . . + 1.
+     (2) There exists x such that, for every line l,
+
+             |{m ∈ L \ {l} : m meets l}| = (q + 1)x + (q n−1 + . . . + q 2 − 1)χL (l).
+
+   In addition, if n is odd:
+     (3) There exists x such that |S ∩ L| = x for any line-spread S.
+
+     A set L of lines of P G(n, q) satisfying the above conditions is called a Cameron – Liebler
+line class in P G(n, q). In case of n = 3 this definition coincides with that from Section 2. The
+following are examples of Cameron – Liebler line classes:
+     – the set of all lines in P G(n, q),
+     – the set of all lines contained in a hyperplane of P G(n, q),
+     – the set of all lines through a point,
+     – for a non-incident point – hyperplane pair (P, H), the set of all lines through P or in H.
+     Note that the complement to a Cameron – Liebler line class with parameter x is a Cameron
+– Liebler line class with parameter q +...+1
+                                          n
+
+                                            q+1
+                                                − x.
+     Drudge [12] formulated the following generalized conjecture:
+The only Cameron – Liebler line classes in P G(n, q) are those listed above and their comple-
+mentary sets.
+     In his Ph.D. Thesis [12], Drudge proved this conjecture for the case q = 3. His approach
+essentially relies on the classification of Cameron – Liebler line classes in P G(3, 3), see [2], and,
+probably, can be applied to an arbitrary q once a classification of those in P G(3, q) has been
+obtained.
+     In this section, we prove the conjecture for q = 4. For the convenience of the reader, we give
+all the lemmas due to the Drudge approach (for the proofs we refer to his Ph.D. Thesis). In what
+follows, let L be a Cameron – Liebler line class in P G(n, q), n ⩾ 4, X be a three-dimensional
+subspace of P G(n, q).
+
+Lemma 14. ([12, T heorem 6.1]) The line class line(X) ∩ L is a Cameron – Liebler line class
+in X.
+
+   The intersection of L with X can, in some cases, determine L.
+
+Lemma 15. ([12, Lemma 6.1]) If line(X) ∩ L consists of all the lines of X on some point
+P ∈ X, i.e., line(X) ∩ L = Star(P ) ∩ line(X), then L = Star(P ).
+
+   The lack of point – plane duality in P G(n, q), n > 3, does not allow to state immediately
+the similar lemma when line(X) ∩ L = line(π) for some plane π of X.
+
+
+                                                 11
+Lemma 16. ([12, Lemma 6.3]) If line(X) ∩ L is a Cameron – Liebler line class with parameter
+x = 2 (in P G(3, q)) then L consists of all lines on a point plus all lines in a hyperplane, for a
+non-icident point – hyperplane pair in P G(n, q).
+   A key step in the Drudge approach is a proof that a counterexample to the Cameron – Liebler
+conjecture on line classes in P G(3, q) cannot occur as the intersection of a three-dimensional
+subspace of P G(n, q) with a Cameron – Liebler line class of P G(n, q).
+Lemma 17. For q = 4, the set line(X)∩L cannot be a Cameron – Liebler line class in P G(3, 4)
+with parameter x = 7.
+
+Proof. By taking complements if necessary, we may assume that the set line(X) ∩ L is a
+Cameron – Liebler line class in P G(3, 4) with parameter x = 7, which is unique by Theorem 2.
+It follows from Lemma 6 that there exists an incident point–plane pair (P, π) in X such that
+|line(π) ∩ L| = 11, |pen(P, π) ∩ L| = 1 and |pen(P, X) ∩ L| = 1 (we called such point poor in
+the previous section).
+     Let us show that Star(P ) ∩ L consists of the only line, which belongs to π. Clearly, π and a
+line through P are contained in some three-dimensional subspace Y of P G(n, 4). By Lemma 14,
+we see that line(Y ) ∩ L is a Cameron – Liebler line class in Y , which intersects the plane π ⊂ Y
+in 11 points. However, the Cameron – Liebler line class in P G(3, 4) with parameter x = 7 is
+the only line class that intersects a plane in 11 lines, see Lemma 6. Therefore line(Y ) ∩ L is the
+Cameron – Liebler line class with parameter x = 7, and, hence, pen(P, Y ) ∩ L = pen(P, X) ∩ L.
+This yields that Star(P ) ∩ L = pen(P, X) ∩ L, and every line from Star(P ) \ π does not belong
+to L.
+     Further, since n ⩾ 4, there exists a three-dimensional subspace Y on P such that all lines
+of Y on P are not in L (note that π 6⊂ Y in this case). By Lemma 14 and Theorem 2, we see
+that a line class line(Y ) \ L, which contains at least all the lines of Y on P , is a Cameron –
+Liebler line class in Y and its parameter x 6= 7. By Theorem 1, this implies that line(Y ) \ L
+can only be one of the following line classes: pen(P, Y ), line(Y ), pen(P, Y ) ∪ line(π ′ ) (where
+P ∈ / π ′ ), or line(Y ) \ line(π ′ ) for some plane π ′ 6= π. Therefore |line(Y ) ∩ L| equals (17 − 1) · 21,
+0, (17 − 2) · 21, or (17 − 1) · 21, respectively, whereas |pen(P, Y ) ∩ L| equals 0.
+     However, recall that |Star(P )∩L| = 1, |line(X)∩L| = 7·(42 +4+1) = 147, and |pen(P, X)∩
+L| = 1. Now applying Lemma 13 (1) to the subspaces X and Y gives
+                                     θn−2                      θn−2
+                  |Star(P ) ∩ L| +         |line(X) ∩ L| = x +      |pen(P, X) ∩ L|,
+                                     θ2 θ1                      θ1
+                               θn−2                       θn−2
+                  |Star(P ) ∩ L| +   |line(Y ) ∩ L| = x +      |pen(P, Y ) ∩ L|,
+                               θ2 θ1                       θ1
+which is impossible. The lemma is proved.
+Theorem 3. For q = 4, if a Cameron – Liebler line class L is not of the type Star(P ) for a
+point P or Star(P ) ∪ line(H) for a non-incident point – plane pair (P, H), or the complement
+of a set of one of these two types then L is of the type line(H), for a hyperplane H, or its
+complement. In other words, a Cameron – Liebler line class in P G(n, 4), n ⩾ 4, is one of those
+listed above or their complementary sets.
+
+Proof. It follows from Theorem 1 and Lemmas 15, 16, 17 that a Cameron – Liebler line class
+L satisfying the hypothesis of the theorem intersects X in one of the following two ways:
+
+                                                     12
+      (1) All lines of X, or no lines of X, or
+      (2) All lines in a plane of X, or all lines not in a plane of X.
+    Further, Lemma 6.5 and Theorem 6.3 from [12] show that such a line class is of the type
+line(H), for a hyperplane H, or its complement (in fact, these lemma and theorem are proved
+under a slightly different assumption on Cameron – Liebler line classes in P G(3, q), but it does
+not matter in our case due to Lemma 17). The theorem is proved.
+   We close this paper with several remarks.
+   Suppose we are given the set G(v) ∩ L for some vertex v. Then we are able to “reconstruct”
+the whole set L by using, for instance, Lemma 3(3). Actually, the same idea was exploited in
+the study of completely regular codes in the Johnson graphs [10], and it led us to the study of
+those in the Grassmann graphs.
+   Recently Bamberg [11] announced the non-existence of Cameron – Liebler line classes with
+parameter x ∈ {6, 8} in P G(3, 4) as a negative result of a computer search.
+   We are grateful to Frédéric Vanhove for the useful references.
+
+
+References
+ [1] P.J. Cameron, R.A. Liebler, “Tactical decompositions and orbits of projective groups”,
+     Linear Algebra Applied 46, 1982. P. 91–102.
+
+ [2] K. Drudge, “On a conjecture of Cameron and Liebler”, European Journal of Combinatorics
+     20(4), 1999. P. 263–269.
+
+ [3] A.A. Bruen, K. Drudge, “The construction of Cameron – Liebler line classes in P G(3, q)”,
+     Finite Fields Appl. 5, 1999. P. 35–45.
+
+ [4] P. Govaerts, T. Penttila, “Cameron–Liebler line classes in P G(3, 4)”, Bull. Belg. Math.
+     Soc. 12, 2005. P. 793–804.
+
+ [5] M. Rodgers, “Cameron – Liebler line classes”, Designs, Codes and Cryptography, 2011,
+     DOI: 10.1007/s10623-011-9581-2
+
+ [6] F. Vanhove, “Incidence geometry from an algebraic graph theory point of view”, University
+     of Ghent, PhD Thesis, 2011.
+
+ [7] T. Penttila, “Cameron – Liebler line classes in P G(3, q)”, Geometriae Dedicata 37, 1991.
+     P. 245–252.
+
+ [8] A.E. Brouwer, A.M. Cohen, A. Neumaier, “Distance regular graphs”, Berlin, Springer-Verl.
+     1989.
+
+ [9] V.N. Sachkov, V.E. Tarakanov, “Combinatorics of nonnegative matrices”, AMS, 2002.
+
+[10] A. Gavrilyuk, S. Goryainov, “On perfect 2-colorings of Johnson Graphs J(v, 3)”, Journal
+     of Combinatorial Designs, 2012.
+
+[11] J. Bamberg, “There is no Cameron – Liebler line class of P G(3, 4) with parameter 6”,
+     URL: http://symomega.wordpress.com
+
+
+                                               13
+[12] K. Drudge, “Extremal sets in projective and polar spaces”, University of Western Ontario,
+     Ph.D. Thesis, 1998.
+
+
+
+
+                                             14
+

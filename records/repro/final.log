@@ -1,0 +1,4 @@
++ /tmp/gencode/pd_venv/bin/python summary.py
++ /tmp/gencode/pd_venv/bin/python checks_D.py
++ /tmp/gencode/pd_venv/bin/python cl_det.py 3
++ /tmp/gencode/pd_venv/bin/python cl_det.py 5

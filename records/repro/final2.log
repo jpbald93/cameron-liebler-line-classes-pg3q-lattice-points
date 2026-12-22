@@ -1,0 +1,9 @@
++ /tmp/gencode/pd_venv/bin/python cl_det.py 7
++ /tmp/gencode/pd_venv/bin/python cl_det_local.py 4
++ /tmp/gencode/pd_venv/bin/python cl_det_local.py 8
++ /tmp/gencode/pd_venv/bin/python cl_det_local.py 9
++ /tmp/gencode/pd_venv/bin/python count_table.py
++ /tmp/gencode/pd_venv/bin/python summary.py
++ /tmp/gencode/pd_venv/bin/python checks_D.py
++ echo FINAL2_DONE
+FINAL2_DONE

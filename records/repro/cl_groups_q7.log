@@ -1,0 +1,7 @@
+PG(3,7): |PGL| = 4635182361600, |PGammaL| = 4635182361600; primes [19, 5]
+order 19, 1 fixed points, 0 fixed lines: 22 point orbits, 150 line orbits, lattice rank 21, parameters are multiples of 1; setup 1 s
+   complete with no class: x in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]; 1 s
+order 5, 0 fixed points, 0 fixed lines: 80 point orbits, 570 line orbits, lattice rank 79, parameters are multiples of 5; setup 67 s
+   x=20: not enumerated (about 10^11.0 nodes)
+   x=25: not enumerated (about 10^11.3 nodes)
+   complete with no class: x in [5, 10, 15]; 1030 s

@@ -1,0 +1,4 @@
+PG(3,19) built in 114 s
+generator [[10, 3, 8, 15], [2, 0, 4, 13], [17, 15, 2, 2], [10, 15, 12, 8]]: point orbit lengths {1: 1, 127: 3, 381: 18}; 22 point orbits, 366 line orbits, lattice rank 21, d_H = 1; 123 s
+   base classes (no line on the fixed point, none in the fixed plane): {}; every class is a base class or its union with the star, the plane or both, and all these unions are classes: True
+   complete, no class: 179 parameters; with classes: []; 124 s
